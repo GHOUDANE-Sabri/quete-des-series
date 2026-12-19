@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La quête des séries</title>
+<meta name="claude:search" content="Jeu de révision de mathématiques sur les suites et les séries (niveau L2) : 12 étapes avec le cours complet (définitions, théorèmes), des démonstrations guidées à refaire pas à pas, et des quiz avec vies, combos, étoiles et XP, plus un défi chrono « converge ou diverge ? ». Chaque réponse est expliquée avec le théorème du cours. Style tableau noir et craie, avec une tortue qui avance sur le parcours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css'">
+<style>
+:root{color-scheme:dark;--bd:#1d3a30;--bd2:#24473b;--ch:#f2eee3;--dim:#b9c9bf;--y:#ffd95a;--p:#ff9aa8;--b:#9ad7ff;--wd:#6b4222;--wd2:#8a5a2f;--ink:#1b2a21}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bd);background-image:radial-gradient(ellipse at 15% 0%,#2b5446 0,transparent 55%),radial-gradient(ellipse at 90% 100%,#163027 0,transparent 60%);color:var(--ch);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+header{background:linear-gradient(var(--wd2),var(--wd));border-bottom:5px solid #4a2c14;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+header .in{max-width:1180px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.logo{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;font:700 28px/1 Caveat,cursive;color:#fff4dc}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--y);color:var(--ink);font:700 26px/1 Georgia,serif}
+.logo:focus-visible{outline:3px solid var(--y);outline-offset:4px;border-radius:8px}
+#hx{font-size:14px;color:#fff4dc;background:rgba(0,0,0,.22);padding:6px 12px;border-radius:99px;white-space:nowrap}
+main{max-width:1180px;margin:auto;padding:28px 20px 40px}
+h1,h2{font-family:Caveat,cursive;font-weight:700;line-height:1.05;margin:0 0 12px;color:#fff}
+h1{font-size:clamp(46px,7vw,72px)}
+h2{font-size:clamp(34px,4.5vw,46px)}
+h3{font:600 17px/1.3 Inter,sans-serif;color:var(--y);margin:26px 0 10px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--dim);max-width:58ch}
+.kick{font-size:14px;color:var(--dim);margin-bottom:6px}
+.katex{font-size:1.08em}
+.fb .katex,.recap .katex,.miss .katex{font-size:1.1em}
+.fb p,.recap li,.miss p,.q{line-height:1.9}
+.opt span{flex:1 1 auto;padding:2px 0}
+button{font:inherit;color:inherit}
+.btn{cursor:pointer;border:0;border-radius:12px;background:var(--y);color:var(--ink);font-weight:600;padding:12px 20px;min-height:46px;box-shadow:0 3px 0 #b8952a}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b8952a}
+.btn.ghost{background:transparent;color:var(--ch);border:2px solid rgba(242,238,227,.45);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ch)}
+.btn.sm{padding:6px 12px;min-height:40px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 34px;margin:20px 0 4px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font:700 40px/1 Caveat,cursive;color:var(--y)}
+.stats span{font-size:14px;color:var(--dim)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:center;padding-bottom:30px;border-bottom:2px dashed rgba(242,238,227,.18)}
+.fig{display:flex;flex-direction:column;align-items:center;gap:6px}
+.fig svg.sq{width:100%;max-width:360px;height:auto}
+.fig .cap{font-size:19px;color:var(--ch)}
+.sq text{font-family:Caveat,cursive;font-weight:700;fill:var(--ch)}
+.turtle{color:var(--y);width:96px;height:auto}
+.fig .turtle{width:130px;margin-top:-6px;animation:walk 3.2s ease-in-out infinite alternate}
+@keyframes walk{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+.map{padding-top:26px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.stp,.card{position:relative;width:100%;height:100%;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:16px 16px 14px;border-radius:16px;border:2px solid rgba(242,238,227,.22);background:rgba(255,255,255,.035)}
+.stp:hover,.card:hover:not([disabled]){border-color:rgba(242,238,227,.6);background:rgba(255,255,255,.06)}
+.stp .num{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--ch);font:700 26px/1 Caveat,cursive;margin-bottom:6px}
+.stp.done .num{background:var(--ch);color:var(--bd)}
+.stp.cur{border-color:var(--y);background:rgba(255,217,90,.08)}
+.stp.cur .num{border-color:var(--y);color:var(--y)}
+.stp .turtle{position:absolute;right:10px;top:10px;width:70px;animation:bob 1.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-4px)}}
+.tt{font-weight:600;font-size:17px;line-height:1.3}
+.sub{font-size:14px;color:var(--dim)}
+.st{display:flex;gap:2px;margin-top:6px;font-size:20px;letter-spacing:1px}
+.st i{font-style:normal;color:rgba(242,238,227,.22)}
+.st i.on{color:var(--y)}
+.big .st{font-size:46px;justify-content:flex-start;margin:4px 0 0}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.card.boss{border-color:var(--p);background:rgba(255,154,168,.08)}
+.card.boss .tt{font:700 30px/1.1 Caveat,cursive;color:var(--p)}
+.card[disabled]{cursor:default;opacity:.55}
+.panel,.play{max-width:860px;margin:auto}
+.recap{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.recap li{padding:14px 16px;border-left:4px solid var(--y);background:rgba(255,255,255,.04);border-radius:0 12px 12px 0}
+.hud{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.bar{flex:1 1 160px;height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--y);border-radius:99px;transition:width .4s}
+.bar.t i{background:var(--p);transition:width 1s linear}
+.lives{display:flex;gap:3px;font-size:24px}
+.lives i{font-style:normal;color:rgba(242,238,227,.2)}
+.lives i.on{color:var(--p)}
+.pts{font-weight:600;font-size:15px;white-space:nowrap}
+.q{font:500 clamp(20px,2.6vw,25px)/1.45 Inter,sans-serif;color:#fff;margin:4px 0 22px}
+.q.huge{font-size:clamp(26px,4vw,34px);text-align:center;margin:26px 0 30px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{cursor:pointer;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;min-height:64px;border-radius:14px;border:2px solid rgba(242,238,227,.3);background:rgba(255,255,255,.04);font-size:17px}
+.opt:hover:not([disabled]){border-color:var(--ch);background:rgba(255,255,255,.08)}
+.opt kbd{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:rgba(242,238,227,.14);font:600 14px Inter,sans-serif}
+.opt.good{border-color:var(--y);background:rgba(255,217,90,.16)}
+.opt.good kbd{background:var(--y);color:var(--ink)}
+.opt.bad{border-color:var(--p);background:rgba(255,154,168,.16);animation:sh .35s}
+.opt.bad kbd{background:var(--p);color:var(--ink)}
+.opt.off{opacity:.5}
+.opt[disabled]{cursor:default}
+.bossv .opt{justify-content:center;font:700 32px/1 Caveat,cursive;min-height:84px}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.fb{margin-top:20px;padding:16px 18px;border-radius:14px;border-left:5px solid var(--y);background:rgba(255,217,90,.08)}
+.fb.lose{border-color:var(--p);background:rgba(255,154,168,.08)}
+.fb b{display:block;font:700 28px/1.1 Caveat,cursive;color:var(--y);margin-bottom:6px}
+.fb.lose b{color:var(--p)}
+.fb.slim{font-size:15px}
+.fb.slim b{display:inline;font-size:24px;margin-right:6px}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.miss li{padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(242,238,227,.15)}
+.miss .ans{color:var(--y);font-weight:600}
+.miss .why{color:var(--dim);font-size:15px;margin:0}
+.lesson .lead{margin-top:4px}.lesson .lead b{color:var(--y)}
+.row.top{margin:6px 0 6px}
+.cards{display:grid;gap:14px}
+.lc{padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(242,238,227,.16);border-left:5px solid var(--dim)}
+.lc.k-def{border-left-color:var(--b)}.lc.k-thm,.lc.k-prop,.lc.k-lem{border-left-color:var(--y)}.lc.k-rem,.lc.k-ex,.lc.k-exo{border-left-color:var(--p)}
+.lc .tag{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--dim);margin:0 0 2px}
+.lc .tag .ok{color:var(--y)}
+.lc h4{font:600 18px/1.4 Inter,sans-serif;color:#fff;margin:0 0 8px}
+.lc p,.stmt p{line-height:1.9}
+.lc .btn{margin-top:6px}
+.sub.dm{color:var(--b)}
+.pt{font-size:clamp(28px,3.6vw,38px)}
+.stmt{padding:14px 16px;border-left:4px solid var(--y);background:rgba(255,255,255,.04);border-radius:0 12px 12px 0}
+.stmt p:last-child{margin:0}
+.steps-pf{margin:0 0 6px;padding-left:28px;display:grid;gap:10px}
+.steps-pf li{line-height:1.9;padding:6px 0 6px 6px;border-bottom:1px dashed rgba(242,238,227,.14);animation:in .35s ease-out}
+.steps-pf li::marker{font:700 22px Caveat,cursive;color:var(--y)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.ask{font-weight:600;color:var(--y);margin:14px 0 10px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.pf .opt{line-height:1.8}
+.giveup{margin:16px 0 0}
+.lnk{background:none;border:0;padding:4px 0;cursor:pointer;color:var(--dim);text-decoration:underline;font-size:14px}
+.lnk:hover{color:var(--ch)}
+footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var(--dim)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.fig svg.sq{max-width:260px}.opts{grid-template-columns:minmax(0,1fr)}main{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><button class="logo" data-go="home" aria-label="Retour au parcours"><b>Σ</b>La quête des séries</button><span id="hx"></span></div></header>
+<main id="app"><p class="lead">Chargement du jeu…</p></main>
+<footer>Questions tirées de ton cours de L2 (suites, séries numériques, suites et séries de fonctions, séries entières) et de sa feuille d'exercices. Ta progression reste dans ce navigateur.</footer>
+
+<script type="text/plain" id="data">
+## L1 | Suites croissantes et limites | Semaine 1 · §1.1
+> Une suite croissante et majorée converge vers $\sup\{u_n\}$ ; non majorée, elle tend vers $+\infty$.
+> $\alpha r^n \to 0$ si $|r|<1$ ; vers $\pm\infty$ si $r>1$ (selon le signe de $\alpha$) ; pas de limite si $r\le -1$ et $\alpha\neq 0$.
+> Somme de termes géométriques consécutifs : (premier terme − premier terme absent) / (1 − raison).
+> Si $(u_{2n})$ et $(u_{2n+1})$ convergent, $(u_n)$ converge si et seulement si elles ont la même limite.
+? Une suite réelle croissante et majorée…
++ converge vers la borne supérieure de ses termes
+- tend vers $+\infty$
+- peut ne pas avoir de limite
+- converge vers son premier terme
+= Théorème 1.1.2 : elle converge vers $\sup\{u_n\}$, et chaque terme est inférieur à la limite.
+? Une suite croissante qui n'est pas majorée…
++ tend vers $+\infty$
+- converge
+- n'a pas de limite
+- finit par être constante
+= Proposition 1.1.2 : toute suite croissante a une limite, finie si elle est majorée, $+\infty$ sinon.
+? Que vaut $\sup([0;1[)$ ?
++ $1$
+- $0$
+- Elle n'existe pas
+- Le plus grand élément de $[0;1[$
+= Remarque 1.1.1 : $[0;1[$ n'a pas de plus grand élément, mais l'ensemble de ses majorants est $[1;+\infty[$, dont le plus petit élément est $1$.
+? Vrai ou faux : toute partie non vide et majorée de $\mathbb{R}$ possède un plus grand élément.
++ Faux
+- Vrai
+= Elle possède une borne supérieure (théorème 1.1.1), pas forcément un plus grand élément : $[0;1[$ en est l'exemple.
+? Quelle est la limite de $u_n = 5\left(\tfrac{2}{3}\right)^n$ ?
++ $0$
+- $5$
+- $+\infty$
+- Elle n'existe pas
+= Suite géométrique de raison $r=\tfrac23$ avec $|r|<1$ : la limite est $0$ (proposition 1.1.4).
+? Quelle est la limite de $u_n = -2\cdot 3^n$ ?
++ $-\infty$
+- $+\infty$
+- $0$
+- Elle n'existe pas
+= Raison $r=3>1$ et $\alpha=-2<0$ : la suite tend vers $-\infty$ (proposition 1.1.4).
+? La suite $u_n = 4\cdot(-1)^n$…
++ n'a pas de limite
+- tend vers $0$
+- tend vers $4$
+- tend vers $+\infty$
+= Raison $r=-1\le -1$ et $\alpha\neq 0$ : pas de limite (proposition 1.1.4).
+? Que vaut $1 + \tfrac12 + \tfrac14 + \dots + \tfrac{1}{2^n}$ ?
++ $2 - \dfrac{1}{2^n}$
+- $2$
+- $2 - \dfrac{1}{2^{n+1}}$
+- $\dfrac{1}{2^{n+1}}$
+= (premier terme − premier terme absent) / (1 − raison) $= \dfrac{1 - 1/2^{n+1}}{1/2} = 2 - \dfrac{1}{2^n}$.
+? On sait que $u_{2n}\to 1$ et $u_{2n+1}\to -1$. Alors $(u_n)$…
++ diverge
+- converge vers $0$
+- converge vers $1$
+- converge vers $-1$
+= Proposition 1.1.3 : $(u_n)$ converge si et seulement si les deux sous-suites ont la même limite. Ici $1\neq -1$.
+? Quelle phrase traduit « $u_n \to l$ » ?
++ $\forall \varepsilon>0,\ \exists N,\ \forall n>N,\ |u_n-l|<\varepsilon$
+- $\exists \varepsilon>0,\ \forall N,\ \exists n>N,\ |u_n-l|<\varepsilon$
+- $\forall N,\ \exists \varepsilon>0,\ |u_N-l|<\varepsilon$
+- $\exists N,\ \forall \varepsilon>0,\ |u_N - l| = 0$
+= Définition 1.1.1 : pour tout $\varepsilon$, à partir d'un certain rang, $u_n$ reste à moins de $\varepsilon$ de $l$.
+
+## L2 | Suites équivalentes | Semaine 2 · §1.2
+> $u_n \sim v_n$ s'il existe $\varepsilon_n\to 0$ avec $v_n = u_n(1+\varepsilon_n)$. Si $v_n\neq 0$ : $u_n\sim v_n \iff \lim \frac{u_n}{v_n}=1$.
+> Les équivalents se multiplient et se divisent, mais ne s'additionnent pas.
+> Pour $l\neq 0$ : $u_n\sim l \iff \lim u_n = l$.
+> Un DL de partie principale non nulle donne un équivalent : le terme de plus bas degré.
+? Si $v_n\neq 0$ à partir d'un certain rang, $u_n \sim v_n$ équivaut à…
++ $\lim \dfrac{u_n}{v_n} = 1$
+- $\lim (u_n - v_n) = 0$
+- $\lim \dfrac{u_n}{v_n} = 0$
+- $u_n$ et $v_n$ ont la même limite
+= Proposition 1.2.2. Attention : $\frac1n$ et $\frac1{n^2}$ ont la même limite sans être équivalentes.
+? Laquelle de ces suites est équivalente à $\dfrac1n$ ?
++ $\dfrac{n}{n^2+1}$
+- $\dfrac{1}{n^2}$
+- $\dfrac{1}{\sqrt n}$
+- $\dfrac{2}{n}$
+= Exemple 1.2.2 : $\dfrac{n}{n^2+1} = \dfrac1n\left(1-\dfrac{1}{n^2+1}\right)$.
+? Vrai ou faux : si $u_n\sim v_n$ et $x_n\sim y_n$, alors $u_n+x_n \sim v_n+y_n$.
++ Faux
+- Vrai
+= Proposition 1.2.4 : en général les équivalents ne se somment pas. Ils se multiplient et se divisent.
+? Avec $u_n=\frac{n+1}{n}$ et $v_n=\frac{n+2}{n}$, a-t-on $u_n-1 \sim v_n-1$ ?
++ Non
+- Oui
+= $u_n\sim v_n$ (les deux tendent vers $1$), mais $u_n-1=\frac1n$ et $v_n-1=\frac2n$ : leur quotient tend vers $\frac12$ (exemple 1.2.3).
+? Un équivalent en $0$ de $e^x-\sqrt{1+2x}$ est…
++ $x^2$
+- $x$
+- $2x$
+- $-\dfrac{x^3}{3}$
+= Exemple 1.2.4 : le DL donne $x^2 - \frac{x^3}{3} + \dots$, on garde le terme de plus bas degré.
+? Un équivalent simple de $n^2 - 5n\ln n + \dfrac{2}{\sqrt n}$ est…
++ $n^2$
+- $-5n\ln n$
+- $n^2 - 5n\ln n$
+- $\dfrac{2}{\sqrt n}$
+= $n\ln n = o(n^2)$ et $\frac{2}{\sqrt n} = o(n^2)$ : le terme dominant est $n^2$ (exercice 8).
+? Un équivalent de $\ln(n+1)-\ln n$ est…
++ $\dfrac1n$
+- $\ln n$
+- $\dfrac{1}{n^2}$
+- $1$
+= $\ln(n+1)-\ln n = \ln\left(1+\frac1n\right) \sim \frac1n$ (exercice 9).
+? Un équivalent de $\sin\dfrac1n$ est…
++ $\dfrac1n$
+- $1$
+- $\dfrac{1}{n^2}$
+- $0$
+= $\sin x \sim x$ en $0$, avec $x=\frac1n\to 0$ (exercice 9).
+? Vrai ou faux : « $u_n \sim 0$ » équivaut à « $\lim u_n = 0$ ».
++ Faux
+- Vrai
+= La proposition 1.2.3 demande $l\neq 0$. Être équivalent à $0$ force $u_n=0$ à partir d'un certain rang, alors que $\frac1n\to 0$ sans jamais s'annuler.
+? Un équivalent de $\dfrac{3\sqrt n+1}{1+n^3}$ est…
++ $\dfrac{3}{n^{5/2}}$
+- $\dfrac{3}{n^{3}}$
+- $3\sqrt n$
+- $\dfrac{1}{n^3}$
+= Numérateur $\sim 3\sqrt n$, dénominateur $\sim n^3$ ; on divise les équivalents : $\dfrac{3\sqrt n}{n^3} = \dfrac{3}{n^{5/2}}$ (exercice 8).
+
+## L3 | Notations de Landau o et O | Semaine 2 · §1.3
+> $u_n = o(v_n)$ : $u_n = v_n\,\varepsilon_n$ avec $\varepsilon_n\to 0$ ($u_n$ est négligeable devant $v_n$).
+> $u_n = O(v_n)$ : $|u_n|\le C|v_n|$ à partir d'un certain rang ($u_n$ est dominée par $v_n$).
+> Le signe « = » n'est pas symétrique : on écrit $o(n)=o(n^2)$, jamais l'inverse.
+> $(u_n)$ converge plus vite que $(v_n)$ vers $l$ si $u_n-l = o(v_n-l)$.
+? $u_n = o(v_n)$ signifie qu'à partir d'un certain rang…
++ $u_n = v_n\,\varepsilon_n$ avec $\varepsilon_n \to 0$
+- $|u_n| \le C|v_n|$ pour une constante $C$
+- $u_n - v_n \to 0$
+- $\dfrac{u_n}{v_n} \to 1$
+= Définition 1.3.1 (suite négligeable). La deuxième réponse est la définition de $O$.
+? Vrai ou faux : si $u_n = o(v_n)$ alors $u_n = O(v_n)$.
++ Vrai
+- Faux
+= $(\varepsilon_n)$ converge donc est bornée par un $C$ : $|u_n| \le C|v_n|$ (exercice 1 du cours).
+? Laquelle de ces écritures est correcte ?
++ $o(n) = o(n^2)$
+- $o(n^2) = o(n)$
+- $O(n^2) = o(n^2)$
+- $O(n^3) = O(n^2)$
+= Remarque 1.3.2 : si $u_n = n\varepsilon_n$, alors $u_n = n^2\cdot\frac{\varepsilon_n}{n}$. Le « = » se lit comme « $\in$ ».
+? Si $u_n = O(n^2)$, peut-on en déduire $u_n = o(n^5)$ ?
++ Oui
+- Non
+= $|u_n| \le Cn^2 = n^5\cdot\frac{C}{n^3}$ et $\frac{C}{n^3}\to 0$ (exercice 14, ligne $P_4$).
+? Si $u_n = O(n^2)$, peut-on en déduire $u_n = o(n^2)$ ?
++ Non
+- Oui
+= Contre-exemple : $u_n = n^2$ est un $O(n^2)$ mais pas un $o(n^2)$ (exercice 14, ligne $P_2$).
+? Si $u_n = o(n^2+n^3)$, a-t-on $u_n = o(n^2)$ ?
++ Non
+- Oui
+= $n^2+n^3\sim n^3$, donc $o(n^2+n^3) = o(n^3)$ ; $u_n = n^{5/2}$ est un contre-exemple (exercice 14, ligne $P_5$).
+? Si $u_n = n^2 + o(n)$, alors…
++ $u_n = O(n^2)$
+- $u_n = o(n^2)$
+- $u_n = O(n)$
+- $u_n = o(n)$
+= $u_n \sim n^2$, donc $|u_n|\le 2n^2$ à partir d'un certain rang (exercice 14, ligne $P_{11}$).
+? Le DL usuel de $\ln(1+x)$ en $0$ s'écrit…
++ $x - \frac{x^2}{2} + \frac{x^3}{3} + O(x^4)$
+- $x + \frac{x^2}{2} + \frac{x^3}{3} + O(x^4)$
+- $1 + x + \frac{x^2}{2} + O(x^3)$
+- $x - \frac{x^3}{3!} + O(x^5)$
+= Remarque 1.3.3 : $\ln(1+x)=\sum_{k=1}^{n}\frac{(-1)^{k+1}}{k}x^k + O(x^{n+1})$.
+? Le DL usuel de $\cos x$ en $0$ commence par…
++ $1 - \frac{x^2}{2} + \frac{x^4}{24} + O(x^6)$
+- $x - \frac{x^3}{6} + O(x^5)$
+- $1 + \frac{x^2}{2} + O(x^4)$
+- $1 - x + \frac{x^2}{2} + O(x^3)$
+= Remarque 1.3.3 : $\cos x = \sum_{k=0}^n \frac{(-1)^k}{(2k)!}x^{2k} + O(x^{2n+2})$.
+? $(u_n)$ et $(v_n)$ tendent vers $l$. « $(u_n)$ converge plus vite que $(v_n)$ » signifie…
++ $u_n - l = o(v_n - l)$
+- $u_n \le v_n$ à partir d'un certain rang
+- $v_n - l = o(u_n - l)$
+- $u_n \sim v_n$
+= Définition 1.3.3.
+
+## L4 | Séries : sommes partielles et télescopie | Semaine 3 · §2.1
+> $S_n = \sum_{k=0}^n u_k$. La série converge si $(S_n)$ converge ; sa somme est $\lim S_n$ et son reste $R_n = S - S_n$.
+> Si $\sum u_n$ converge, alors $u_n\to 0$. La réciproque est fausse.
+> Télescopie : $\sum (a_{n}-a_{n+1})$ a pour sommes partielles $a_0 - a_{n+1}$.
+> Modifier un nombre fini de termes ne change pas la nature d'une série.
+? La série $\sum u_n$ est convergente quand…
++ la suite des sommes partielles $(S_n)$ converge
+- le terme général $u_n$ tend vers $0$
+- la suite $(u_n)$ converge
+- la suite $(u_n)$ est bornée
+= Définition 2.1.1.
+? Vrai ou faux : si $\sum u_n$ converge, alors $u_n \to 0$.
++ Vrai
+- Faux
+= Proposition 2.1.3 : $u_n = S_n - S_{n-1} \to l - l = 0$.
+? Vrai ou faux : si $u_n \to 0$, alors $\sum u_n$ converge.
++ Faux
+- Vrai
+= Exemple 2.1.2 : $\sum(\sqrt{n+1}-\sqrt n)$ diverge (télescopie) alors que son terme général tend vers $0$.
+? Que vaut $\displaystyle\sum_{n=0}^{+\infty}\left(\frac{1}{n+1}-\frac{1}{n+2}\right)$ ?
++ $1$
+- $0$
+- $+\infty$
+- $\ln 2$
+= Télescopie : $S_n = 1 - \frac{1}{n+2} \to 1$, alors que $\sum\frac{1}{n+1}$ et $\sum\frac{1}{n+2}$ divergent (remarque 2.1.3).
+? Que vaut $\displaystyle\sum_{k=1}^{+\infty}\frac{1}{3^k}$ ?
++ $\dfrac12$
+- $\dfrac32$
+- $\dfrac13$
+- $1$
+= Série géométrique : $\dfrac{1/3}{1-1/3} = \dfrac12$ (exercice 19a).
+? Que vaut $\displaystyle\sum_{k=2}^{+\infty}\frac{1}{k(k+1)}$ ?
++ $\dfrac12$
+- $1$
+- $\dfrac14$
+- $+\infty$
+= $\frac{1}{k(k+1)} = \frac1k - \frac{1}{k+1}$, donc $S_n = \frac12 - \frac{1}{n+1} \to \frac12$ (exercice 19c).
+? La série $\sum_{k\ge1}\ln\left(\frac{k+1}{k}\right)$…
++ diverge, car $S_n = \ln(n+1)$
+- converge vers $\ln 2$
+- converge vers $1$
+- converge vers $0$
+= Télescopie : le terme vaut $\ln(k+1)-\ln k$, donc $S_n=\ln(n+1)\to+\infty$ (exercice 19b).
+? Que vaut $\displaystyle\sum_{k=0}^{+\infty}\frac{k}{3^k}$ ?
++ $\dfrac34$
+- $\dfrac32$
+- $\dfrac12$
+- $3$
+= Exercice 20 : $3S_n = S_n - \frac{n}{3^n} + \sum_{t=1}^n \frac{1}{3^{t-1}}$. À la limite $2S = \frac32$, donc $S=\frac34$.
+? Le reste d'indice $n$ d'une série convergente de somme $S$ est…
++ $R_n = S - S_n = \sum_{k\ge n+1} u_k$
+- $R_n = S_n - S_{n-1}$
+- $R_n = u_{n+1}$
+- $R_n = S + S_n$
+= Définition 2.1.1, point 5. La suite des restes tend vers $0$ (remarque 2.1.4).
+? On change les $1000$ premiers termes d'une série convergente. La nouvelle série…
++ converge, mais sa somme peut changer
+- converge vers la même somme
+- diverge
+- peut converger ou diverger
+= Proposition 2.1.2 : la nature ne dépend pas d'un nombre fini de termes ; la somme, si.
+? $\sum u_n$ converge et $\sum v_n$ diverge. Alors $\sum (u_n+v_n)$…
++ diverge
+- converge
+- peut converger ou diverger
+= Exercice 21b : si elle convergeait, $\sum v_n = \sum (u_n+v_n) - \sum u_n$ convergerait (proposition 2.1.1).
+
+## L5 | Séries à termes positifs | Semaine 4 · §2.2.1
+> Pour une série à termes positifs, $(S_n)$ est croissante : elle converge si elle est majorée, sinon $\sum u_n = +\infty$.
+> Comparaison : si $0\le u_k \le v_k$ et $\sum v_k$ converge, alors $\sum u_k$ converge.
+> Équivalents : si $v_k\ge 0$ et $u_k\sim v_k$, les deux séries ont même nature.
+> Toujours vérifier le signe des termes avant d'utiliser ces outils.
+? Pour une série à termes positifs, la suite des sommes partielles est…
++ croissante
+- décroissante
+- toujours convergente
+- toujours bornée
+= Proposition 2.2.1 : $S_{n+1}-S_n = u_{n+1}\ge 0$.
+? On a $0\le u_k\le v_k$. Vrai ou faux : si $\sum u_k$ converge, alors $\sum v_k$ converge.
++ Faux
+- Vrai
+= Théorème 2.2.1 : c'est l'inverse. $\sum v_k$ converge ⇒ $\sum u_k$ converge ; $\sum u_k$ diverge ⇒ $\sum v_k$ diverge.
+? Nature de $\displaystyle\sum \frac{n}{n^3+3n+1}$ ?
++ Converge : $u_n\sim\frac{1}{n^2}$
+- Diverge : $u_n\sim\frac{1}{n}$
+- Diverge : $u_n$ ne tend pas vers $0$
+- On ne peut pas conclure
+= Termes positifs et $u_n\sim\frac{n}{n^3}=\frac1{n^2}$, série de Riemann convergente (exercice 23a).
+? Nature de $\sum \sin\dfrac{1}{n^2}$ ?
++ Converge
+- Diverge
+= $\sin\frac{1}{n^2}\sim\frac1{n^2}\ge 0$ : même nature que $\sum\frac1{n^2}$ (exercice 23e).
+? Nature de $\sum \sin\dfrac{1}{n}$ ?
++ Diverge
+- Converge
+= $\sin\frac1n\sim\frac1n\ge0$ : même nature que la série harmonique (exercice 23n).
+? Nature de $\sum \cos\dfrac{1}{n^2}$ ?
++ Diverge : le terme général tend vers $1$
+- Converge : $\cos\frac1{n^2}\sim\frac1{n^2}$
+- Converge par comparaison à $\frac{1}{n^2}$
+- On ne peut pas conclure
+= $\cos\frac1{n^2}\to 1\neq 0$ : la série diverge grossièrement (exercice 23j).
+? Nature de $\displaystyle\sum\frac{3+(-1)^n}{n}$ ?
++ Diverge
+- Converge
+= $u_n \ge \frac{2}{n} \ge 0$ et $\sum\frac2n$ diverge : théorème de comparaison (exercice 23i).
+? $u_n=\frac{(-1)^n}{\sqrt n}$ et $v_n=\frac{(-1)^n}{\sqrt n+(-1)^n}$ sont équivalentes, mais $\sum u_n$ converge et $\sum v_n$ diverge. Quelle hypothèse manque ?
++ Les termes doivent être de signe constant (positifs)
+- Les suites doivent tendre vers $0$
+- Les suites doivent être décroissantes
+- Il faut $u_n = O(v_n)$
+= Proposition 2.2.2 : le critère des équivalents exige $v_k \ge 0$ (exercice 39).
+? Nature de $\displaystyle\sum\left(\frac1n - \sin\frac1n\right)$ ?
++ Converge
+- Diverge
+= $\sin x = x - \frac{x^3}{6} + O(x^5)$, donc $u_n\sim\frac{1}{6n^3}\ge0$ (exercice 23p).
+? Nature de $\displaystyle\sum\frac{\sqrt{n+1}-\sqrt n}{n}$ ?
++ Converge
+- Diverge
+= Quantité conjuguée : $\sqrt{n+1}-\sqrt n = \frac{1}{\sqrt{n+1}+\sqrt n}\sim\frac{1}{2\sqrt n}$, donc $u_n\sim\frac{1}{2n^{3/2}}$ (exercice 23q).
+? Si $u_n\ge0$, $v_n\ge0$, $u_n = O(v_n)$ et $\sum v_n$ converge, alors…
++ $\sum u_n$ converge
+- $\sum u_n$ diverge
+- on ne peut rien dire
+= Proposition 2.2.2, point 2 : $0\le u_k\le K v_k$ puis comparaison.
+
+## L6 | Séries de Riemann | Semaine 4 · §2.2.2
+> $\displaystyle\sum\frac{1}{n^\alpha}$ converge si et seulement si $\alpha>1$.
+> Preuve par comparaison avec $\int \frac{dt}{t^\alpha}$ ; pour $\alpha=1$, $\sum_{k=1}^n\frac1k \ge \ln(n+1)$.
+> Méthode : trouver un équivalent positif de la forme $\frac{C}{n^\alpha}$, puis lire $\alpha$.
+? $\sum \dfrac{1}{n^\alpha}$ converge si et seulement si…
++ $\alpha > 1$
+- $\alpha \ge 1$
+- $\alpha > 0$
+- $\alpha < 1$
+= Théorème 2.2.2.
+? La série harmonique $\sum\frac1n$…
++ diverge
+- converge vers $\ln 2$
+- converge vers $1$
+- converge vers $\frac{\pi^2}{6}$
+= $\alpha=1$ : $\sum_{k=1}^n \frac1k \ge \ln(n+1)\to+\infty$.
+? Nature de $\sum \dfrac{1}{\sqrt n}$ ?
++ Diverge
+- Converge
+= Série de Riemann avec $\alpha=\frac12\le 1$.
+? Nature de $\sum \dfrac{1}{n\sqrt n}$ ?
++ Converge
+- Diverge
+= $\frac{1}{n\sqrt n} = \frac{1}{n^{3/2}}$ et $\alpha = \frac32 > 1$.
+? Nature de $\displaystyle\sum\frac{\ln n}{n^3}$ ?
++ Converge
+- Diverge
+= $\frac{\ln n}{n^3} = o\left(\frac{1}{n^2}\right)$ et $\sum\frac1{n^2}$ converge (exercice 23g).
+? Nature de $\displaystyle\sum\frac{\sqrt n}{n^2+3n}$ ?
++ Converge
+- Diverge
+= $u_n\sim\frac{\sqrt n}{n^2} = \frac{1}{n^{3/2}}$ (exercice 23h).
+? Nature de $\displaystyle\sum\left(\frac12\right)^{\ln n}$ ?
++ Diverge
+- Converge
+= $\left(\frac12\right)^{\ln n} = e^{-\ln n\ln 2} = \frac{1}{n^{\ln 2}}$ et $\ln 2 \approx 0{,}69 < 1$ (exercice 23o).
+? Nature de $\displaystyle\sum\frac{n^7-6n^2-21}{n^8+31n}$ ?
++ Diverge
+- Converge
+= $u_n\sim\frac{n^7}{n^8}=\frac1n$, positif à partir d'un certain rang (exercice 23b).
+? Pour quels $\alpha$ la série $\displaystyle\sum\frac{n^\alpha}{1+n^3}$ converge-t-elle ?
++ $\alpha < 2$
+- $\alpha < 3$
+- $\alpha > 2$
+- $\alpha < 4$
+= $u_n\sim n^{\alpha-3}$, il faut $3-\alpha > 1$ (exercice 26 avec $\beta=3$).
+? Nature de $\displaystyle\sum\ln\left(\frac{n^2}{n^2+1}\right)$ ?
++ Converge
+- Diverge
+= $u_n = -\ln\left(1+\frac{1}{n^2}\right)\sim-\frac1{n^2}$, de signe constant (exercice 24g).
+
+## L7 | Critères de Cauchy et de D'Alembert | Semaine 5 · §2.3
+> Cauchy : si $u_n\ge0$ et $\sqrt[n]{u_n}\to l$ : $l<1$ converge, $l>1$ diverge, $l=1$ on ne peut pas conclure.
+> D'Alembert : si $u_n>0$ et $\frac{u_{n+1}}{u_n}\to l$ : mêmes conclusions.
+> Les deux critères comparent la série à une série géométrique $\sum aq^n$.
+? Critère de Cauchy : $\sqrt[n]{u_n}\to l$. Si $l=1$…
++ on ne peut pas conclure
+- la série converge
+- la série diverge
+- la somme vaut $1$
+= Proposition 2.3.1 : $\sum\frac1n$ et $\sum\frac1{n^2}$ donnent toutes deux $l=1$.
+? Nature de $\displaystyle\sum\left(\frac12+\frac1n\right)^n$ ?
++ Converge, par Cauchy avec $l=\frac12$
+- Diverge, car $l=1$
+- Converge, par Riemann
+- Diverge grossièrement
+= Exemple 2.3.1 : $\sqrt[n]{u_n} = \frac12 + \frac1n \to \frac12 < 1$.
+? Nature de $\displaystyle\sum\frac{n}{2^n}$ ?
++ Converge
+- Diverge
+= D'Alembert : $\frac{u_{n+1}}{u_n} = \frac{n+1}{2n}\to\frac12<1$ (exercice 33a).
+? Nature de $\displaystyle\sum\frac{2^n}{n!}$ ?
++ Converge
+- Diverge
+= D'Alembert : $\frac{u_{n+1}}{u_n} = \frac{2}{n+1}\to 0$ (exercice 34c).
+? Nature de $\displaystyle\sum\frac{n!}{n^n}$ ?
++ Converge
+- Diverge
+= D'Alembert : $\frac{u_{n+1}}{u_n} = \left(\frac{n}{n+1}\right)^n \to \frac1e < 1$ (exercice 34j).
+? Nature de $\displaystyle\sum\left(\frac{n+1}{2n+5}\right)^n$ ?
++ Converge
+- Diverge
+= Cauchy : $\sqrt[n]{u_n}=\frac{n+1}{2n+5}\to\frac12$ (exercice 34i).
+? Nature de $\displaystyle\sum\left(1-\frac1n\right)^{n^2}$ ?
++ Converge
+- Diverge
+= Cauchy : $\sqrt[n]{u_n} = \left(1-\frac1n\right)^n\to\frac1e<1$ (exercice 34k).
+? Nature de $\displaystyle\sum\left(1+\frac1{n^2}\right)^n$ ?
++ Diverge
+- Converge
+= $n\ln\left(1+\frac1{n^2}\right)\sim\frac1n\to0$, donc $u_n\to1$ : divergence grossière (exercice 34l).
+? Vrai ou faux : le critère de D'Alembert montre que $\sum\frac1n$ diverge.
++ Faux
+- Vrai
+= $\frac{u_{n+1}}{u_n} = \frac{n}{n+1}\to 1$ : le critère ne conclut pas. C'est Riemann qui répond.
+? Nature de $\displaystyle\sum\frac{n!}{n^7\,2^n}$ ?
++ Diverge
+- Converge
+= D'Alembert : $\frac{u_{n+1}}{u_n} = \frac{n+1}{2}\left(\frac{n}{n+1}\right)^7 \to +\infty$ (exercice 34d).
+
+## L8 | Convergence absolue et séries alternées | Semaine 6 · §2.4
+> Si $\sum|u_n|$ converge, alors $\sum u_n$ converge et $\left|\sum u_k\right|\le\sum|u_k|$. La réciproque est fausse.
+> Séries alternées : si $(u_n)$ est positive, décroissante et tend vers $0$, alors $\sum(-1)^n u_n$ converge et $|S-S_n|\le u_{n+1}$.
+> Si $u_n = O(v_n)$ et $\sum|v_n|$ converge, alors $\sum u_n$ converge.
+? Vrai ou faux : si $\sum u_n$ converge, alors $\sum |u_n|$ converge.
++ Faux
+- Vrai
+= Théorème 2.4.1 : la réciproque est fausse, par exemple avec $\sum\frac{(-1)^n}{n}$.
+? La série $\displaystyle\sum\frac{(-1)^n}{n}$…
++ converge, mais pas absolument
+- converge absolument
+- diverge
+- diverge grossièrement
+= Critère des séries alternées ($\frac1n$ décroît vers $0$) ; mais $\sum\frac1n$ diverge.
+? Le critère des séries alternées pour $\sum(-1)^n u_n$ demande que $(u_n)$ soit…
++ positive, décroissante, de limite $0$
+- positive et de limite $0$
+- croissante et majorée
+- bornée et de limite $0$
+= Proposition 2.4.2 : les trois hypothèses servent dans la preuve.
+? Pour $S=\sum_{n\ge0}\frac{(-1)^n}{n+1}$, quelle majoration de l'erreur $|S-S_9|$ donne le cours ?
++ $\dfrac{1}{11}$
+- $\dfrac{1}{10}$
+- $\dfrac{1}{9}$
+- $\dfrac{1}{100}$
+= $|S-S_n|\le u_{n+1}$ avec $u_n=\frac{1}{n+1}$, donc $|S-S_9|\le u_{10}=\frac{1}{11}$.
+? Nature de $\displaystyle\sum\frac{(-1)^n}{n^2}$ ?
++ Converge absolument
+- Converge, mais pas absolument
+- Diverge
+= $\sum\left|\frac{(-1)^n}{n^2}\right| = \sum\frac1{n^2}$ converge (exercice 40, $a_n$).
+? Nature de $\displaystyle\sum\frac{(-1)^n}{\sqrt n}$ ?
++ Converge, mais pas absolument
+- Converge absolument
+- Diverge
+= Série alternée ($\frac1{\sqrt n}$ décroît vers $0$), mais $\sum\frac1{\sqrt n}$ diverge (exercice 39).
+? Nature de $\displaystyle\sum\sin\left(\frac{(-1)^n}{n}\right)$ ?
++ Converge
+- Diverge
+= $\sin$ est impaire : $u_n = (-1)^n\sin\frac1n$, et $\sin\frac1n$ décroît vers $0$ (exercice 40, $b_n$).
+? Nature de $\displaystyle\sum\frac{(-1)^n}{2^n-3^n}$ ?
++ Converge absolument
+- Diverge
+- Converge, mais pas absolument
+= $|u_n|\sim\frac{1}{3^n}$, série géométrique convergente (exercice 40, $h_n$).
+? Si $u_n=O(v_n)$ et $\sum |v_n|$ converge, alors…
++ $\sum u_n$ converge
+- $\sum u_n$ diverge
+- $\sum u_n$ converge seulement si $u_n\ge0$
+= Proposition 2.4.1 : $|u_n|\le K|v_n|$, donc convergence absolue.
+? Nature de $\displaystyle\sum\frac{(-1)^n}{n+\sqrt n}$ ?
++ Converge, mais pas absolument
+- Converge absolument
+- Diverge
+= Alternée : $\frac{1}{n+\sqrt n}$ décroît vers $0$ ; mais $\frac{1}{n+\sqrt n}\sim\frac1n$ (exercice 40, $e_n$).
+
+## L9 | Produit de Cauchy | Semaine 7 · §2.4.2
+> Si $\sum a_n$ et $\sum b_n$ convergent absolument, on pose $c_n=\sum_{k=0}^{n}a_kb_{n-k}$.
+> Alors $\sum c_n$ converge et $\sum c_n = \left(\sum a_n\right)\left(\sum b_n\right)$.
+> Exemples : $\frac{1}{(1-a)^2}=\sum(n+1)a^n$ et $e^ae^b=e^{a+b}$ avec les séries $\sum\frac{a^n}{n!}$.
+? Le terme général du produit de Cauchy de $\sum a_n$ et $\sum b_n$ est…
++ $c_n=\sum_{k=0}^{n}a_k b_{n-k}$
+- $c_n = a_n b_n$
+- $c_n = \left(\sum_{k=0}^n a_k\right)\left(\sum_{k=0}^n b_k\right)$
+- $c_n = a_n + b_n$
+= Théorème 2.4.2 : on regroupe les produits $a_pb_q$ tels que $p+q=n$.
+? Quelle hypothèse le théorème du produit de Cauchy demande-t-il ?
++ Les deux séries convergent absolument
+- Les deux séries convergent
+- Les deux séries sont alternées
+- Une des deux séries converge
+= Théorème 2.4.2 : convergence absolue des deux séries.
+? Avec $|a|<1$, $\dfrac{1}{(1-a)^2} = \sum c_n a^n$. Que vaut $c_3$ ?
++ $4$
+- $3$
+- $9$
+- $1$
+= Produit de Cauchy de $\sum a^n$ par elle-même : $c_n = \sum_{k=0}^n 1 = n+1$ (exercice 43).
+? Que vaut $\displaystyle\left(\sum_{n\ge0}\frac{a^n}{n!}\right)\left(\sum_{n\ge0}\frac{b^n}{n!}\right)$ ?
++ $\displaystyle\sum_{n\ge0}\frac{(a+b)^n}{n!}$
+- $\displaystyle\sum_{n\ge0}\frac{(ab)^n}{n!}$
+- $\displaystyle\sum_{n\ge0}\frac{a^nb^n}{(n!)^2}$
+- $\displaystyle\sum_{n\ge0}\frac{a^n+b^n}{n!}$
+= Exercice 44 : $c_n = \sum_{k=0}^n \frac{a^k}{k!}\frac{b^{n-k}}{(n-k)!} = \frac{(a+b)^n}{n!}$ (binôme de Newton).
+? Que vaut $\displaystyle\sum_{n\ge0}\frac{n+1}{2^n}$ ?
++ $4$
+- $2$
+- $3$
+- $8$
+= C'est le produit de Cauchy de $\sum\frac{1}{2^n}$ par elle-même : $2\times2=4$.
+? Dans la preuve, $A_nB_n - C_n$ est égal à…
++ la somme des $a_kb_l$ avec $k,l\le n$ et $k+l>n$
+- $0$
+- la somme des $a_kb_l$ avec $k+l\le n$
+- $a_nb_n$
+= Preuve du théorème 2.4.2 : ce sont les termes du carré $k,l\le n$ qui ne sont pas dans le triangle $k+l\le n$.
+
+## L10 | Suites et séries de fonctions | Semaines 8 et 9 · §3.1 et §3.2
+> Convergence simple : pour tout $x$ fixé, $f_n(x)\to f(x)$. Elle ne conserve pas la continuité.
+> Convergence normale de $\sum f_n$ sur $I$ : $\sum\sup_I|f_n|$ converge. Elle entraîne la convergence simple.
+> CN et $f_n$ continues ⇒ somme continue, et on peut intégrer terme à terme sur $[a,b]$.
+> $\sum f_n$ CS, $f_n$ de classe $C^1$, $\sum f_n'$ CN ⇒ $S$ de classe $C^1$ et $S'=\sum f_n'$.
+? Sur $[0;1]$, la limite simple de $f_n(x)=x^n$ est…
++ $0$ sur $[0;1[$ et $1$ en $x=1$
+- la fonction nulle
+- la fonction constante $1$
+- elle n'existe pas
+= Des fonctions continues dont la limite n'est pas continue : la CS ne conserve pas la continuité (remarque 3.1.2).
+? Vrai ou faux : une limite simple de fonctions continues est continue.
++ Faux
+- Vrai
+= Remarque 3.1.2 : contre-exemples $x^n$ sur $[0;1]$ ou $\cos^{2n}x$ (exemple 3.1.2).
+? Vrai ou faux : une limite simple de fonctions croissantes est croissante.
++ Vrai
+- Faux
+= Remarque 3.1.2 : les inégalités larges passent à la limite point par point.
+? La limite simple de $f_n(x)=\sin\left(\dfrac{nx+\pi}{n+1}\right)$ est…
++ $\sin x$
+- $0$
+- $\sin(x+\pi)$
+- $1$
+= Exemple 3.1.1 : pour $x$ fixé, $\frac{nx+\pi}{n+1}\to x$.
+? $\sum f_n$ converge normalement sur $I$ quand…
++ $\sum\sup_{x\in I}|f_n(x)|$ converge
+- $\sum f_n(x)$ converge pour tout $x\in I$
+- $\sup_{x\in I}|f_n(x)|\to 0$
+- chaque $f_n$ est bornée
+= Définition 3.2.1 et proposition 3.2.2.
+? $\displaystyle\sum\frac{\cos(nx)}{1+n^2}$ converge-t-elle normalement sur $\mathbb{R}$ ?
++ Oui
+- Non
+= $\left|\frac{\cos(nx)}{1+n^2}\right|\le\frac{1}{1+n^2}$ et $\sum\frac{1}{1+n^2}$ converge (exercice 51).
+? $\sum\sin\left(\dfrac{x}{n^2}\right)$ converge-t-elle normalement sur $\mathbb{R}$ ?
++ Non
+- Oui
+= $\sup_{\mathbb{R}}\left|\sin\frac{x}{n^2}\right| = 1$ : la série des sup diverge. Elle converge pourtant simplement, et normalement sur tout $[-R;R]$ (exercice 51).
+? Si $\sum f_n$ converge normalement sur $I$ et que chaque $f_n$ est continue, alors…
++ la somme est continue sur $I$
+- la somme est dérivable sur $I$
+- la somme est nulle
+- on ne peut rien dire
+= Théorème 3.2.1 (preuve en $\frac\varepsilon3$).
+? Pour dériver terme à terme $S=\sum f_n$, le cours demande…
++ $\sum f_n$ CS, $f_n$ de classe $C^1$ et $\sum f_n'$ CN
+- $\sum f_n$ CN, rien de plus
+- $f_n$ dérivables et $\sum f_n$ CS
+- $\sum f_n'$ CS
+= Théorème 3.2.2.
+? Vrai ou faux : si $\sum f_n$ converge simplement sur $I$, alors $(f_n)$ converge simplement vers $0$.
++ Vrai
+- Faux
+= Proposition 3.2.1 : pour chaque $x$, le terme général $f_n(x)$ d'une série convergente tend vers $0$.
+? Pour quels $x$ la série $\sum n e^{-nx}$ converge-t-elle ?
++ $x>0$
+- $x\ge0$
+- tout $x\in\mathbb{R}$
+- $x<0$
+= Pour $x\le 0$, $ne^{-nx}$ ne tend pas vers $0$ ; pour $x>0$, D'Alembert donne $e^{-x}<1$ (exercice 57).
+
+## L11 | Séries entières et rayon de convergence | Semaines 10 et 11 · §3.3.1 à §3.3.4
+> Rayon $R$ : $\sum|a_nx^n|$ converge pour $|x|<R$, $\sum a_nx^n$ diverge pour $|x|>R$. En $|x|=R$, tout peut arriver.
+> $\sum a_nx^n$ et $\sum na_nx^n$ ont le même rayon ; sur $[a;b]\subset\,]-R;R[$ la convergence est normale.
+> Sur $]-R;R[$ la somme $S$ est $C^\infty$, se dérive terme à terme et $S^{(k)}(0)=k!\,a_k$.
+> $\exp(x)=\sum\frac{x^n}{n!}$, de rayon infini, vérifie $\exp'=\exp$.
+? Rayon de convergence de $\sum 2^n x^n$ ?
++ $\dfrac12$
+- $2$
+- $1$
+- $+\infty$
+= Série géométrique de raison $2x$ : convergence si et seulement si $|2x|<1$ (exercice 63a).
+? Rayon de convergence de $\sum n^n x^n$ ?
++ $0$
+- $1$
+- $\dfrac1e$
+- $+\infty$
+= Pour $x\neq0$, $|n^nx^n| = (n|x|)^n\to+\infty$ : la suite n'est pas bornée (exercice 63b).
+? Rayon de convergence de $\displaystyle\sum\frac{x^n}{n!}$ ?
++ $+\infty$
+- $1$
+- $0$
+- $e$
+= Proposition 3.3.7 : D'Alembert donne $\frac{|x|}{n+1}\to 0$.
+? Rayon de convergence de $\sum n x^n$ ?
++ $1$
+- $0$
+- $+\infty$
+- $\dfrac12$
+= Proposition 3.3.4 : même rayon que $\sum x^n$.
+? Rayon de convergence de $\sum 2^n x^{2n}$ ?
++ $\dfrac{1}{\sqrt2}$
+- $\dfrac12$
+- $\sqrt2$
+- $2$
+= Série géométrique de raison $2x^2$ : convergence si et seulement si $x^2<\frac12$ (exercice 63h).
+? Rayon de convergence de $\sum \cos(n)\, x^n$ ?
++ $1$
+- $0$
+- $+\infty$
+- $\dfrac{\pi}{2}$
+= $(\cos(n)x^n)$ est bornée pour $|x|\le1$ ; pour $|x|>1$ elle ne l'est pas, car $\cos n$ ne tend pas vers $0$ (exercice 63i).
+? $S(x)=\sum a_nx^n$, de rayon $R>0$. Que vaut $S''(0)$ ?
++ $2a_2$
+- $a_2$
+- $2a_1$
+- $\dfrac{a_2}{2}$
+= Proposition 3.3.6 : $S^{(k)}(0)=k!\,a_k$.
+? Que se passe-t-il en $x=R$, au bord de l'intervalle ?
++ Tout dépend de la série
+- La série converge toujours
+- La série diverge toujours
+- La série converge absolument
+= Exercice 68 : $\sum x^n$ diverge en $\pm1$, $\sum\frac{x^n}{n}$ converge en $-1$ mais pas en $1$, $\sum\frac{x^n}{n^2}$ converge en $\pm1$.
+? Somme de $\displaystyle\sum_{n\ge1}\frac{x^n}{n}$ sur $]-1;1[$ ?
++ $-\ln(1-x)$
+- $\ln(1+x)$
+- $\dfrac{1}{1-x}$
+- $e^x-1$
+= On intègre $\sum x^{n} = \frac{1}{1-x}$ terme à terme (exercice 64a).
+? Somme de $\sum_{n\ge0} n x^n$ sur $]-1;1[$ ?
++ $\dfrac{x}{(1-x)^2}$
+- $\dfrac{1}{(1-x)^2}$
+- $\dfrac{x}{1-x}$
+- $-\ln(1-x)$
+= On dérive $\sum x^n$ : $\sum nx^{n-1}=\frac{1}{(1-x)^2}$, puis on multiplie par $x$ (exercice 64c).
+? Pourquoi a-t-on $\exp' = \exp$ ?
++ En dérivant $\sum\frac{x^n}{n!}$ terme à terme, on obtient $\sum\frac{x^{n-1}}{(n-1)!}$
+- Par définition du nombre $e$
+- Parce que $\exp$ est croissante
+- Par le critère de Cauchy
+= Proposition 3.3.7 : rayon infini, puis dérivation terme à terme.
+? Sur un segment $[a;b]\subset\,]-R;R[$, une série entière converge…
++ normalement
+- seulement simplement
+- uniquement en $0$
+- vers $0$
+= Proposition 3.3.2 : $\sup_{[a;b]}|a_nx^n|\le|a_n\gamma^n|$ avec $\gamma<R$.
+
+## L12 | Développement en série entière | Semaine 12 · §3.3.5
+> $f$ est DSE en $0$ si $f(x)=\sum a_nx^n$ sur un $]-r;r[$. Alors $a_n=\frac{f^{(n)}(0)}{n!}$ : le DSE est unique.
+> Taylor avec reste intégral : $f(x)=\sum_{k=0}^n\frac{f^{(k)}(0)}{k!}x^k+\int_0^x\frac{(x-t)^n}{n!}f^{(n+1)}(t)\,dt$.
+> Une fonction $C^\infty$ n'est pas forcément DSE : $e^{-1/x^2}$ en est l'exemple.
+> DSE usuels : $\frac{1}{1-x}$, $\ln(1-x)$, $(1+x)^\alpha$ sur $]-1;1[$ ; $\cos$, $\sin$, $\exp$ sur $\mathbb{R}$.
+? DSE de $\dfrac{1}{1+x^2}$ sur $]-1;1[$ ?
++ $\sum(-1)^nx^{2n}$
+- $\sum x^{2n}$
+- $\sum(-1)^nx^n$
+- $\sum\frac{x^{2n}}{n!}$
+= On remplace $x$ par $-x^2$ dans $\frac{1}{1-x}=\sum x^n$ (exercice 73).
+? DSE de $\ln(1-x)$ sur $]-1;1[$ ?
++ $-\sum_{n\ge1}\frac{x^n}{n}$
+- $\sum_{n\ge1}\frac{x^n}{n}$
+- $\sum_{n\ge1}\frac{(-1)^nx^n}{n}$
+- $\sum_{n\ge0}x^n$
+= Proposition 3.3.12 : on intègre la série géométrique.
+? DSE de $\arctan x$ ?
++ $\sum\frac{(-1)^nx^{2n+1}}{2n+1}$
+- $\sum\frac{(-1)^nx^{2n+1}}{(2n+1)!}$
+- $\sum\frac{x^{2n+1}}{2n+1}$
+- $\sum(-1)^nx^{2n}$
+= Primitive nulle en $0$ du DSE de $\frac{1}{1+x^2}$ (proposition 3.3.11, exercice 73).
+? DSE de $e^{2x}$ ?
++ $\sum\frac{2^n x^n}{n!}$
+- $\sum\frac{x^{2n}}{n!}$
+- $\sum\frac{2x^n}{n!}$
+- $\sum 2^nx^n$
+= $e^{y}=\sum\frac{y^n}{n!}$ avec $y=2x$ (exercice 73).
+? DSE de $\operatorname{ch}x$ ?
++ $\sum\frac{x^{2n}}{(2n)!}$
+- $\sum\frac{(-1)^nx^{2n}}{(2n)!}$
+- $\sum\frac{x^{2n+1}}{(2n+1)!}$
+- $\sum\frac{x^{n}}{n!}$
+= $\operatorname{ch}x=\frac{e^x+e^{-x}}{2}$ : les termes impairs s'annulent (exercice 73).
+? Vrai ou faux : toute fonction de classe $C^\infty$ est développable en série entière en $0$.
++ Faux
+- Vrai
+= Remarque 3.3.1 : $e^{-1/x^2}$ (prolongée par $0$) a toutes ses dérivées nulles en $0$ sans être nulle.
+? Si $f(x)=\sum a_nx^n$ près de $0$, alors $a_n=$…
++ $\dfrac{f^{(n)}(0)}{n!}$
+- $f^{(n)}(0)$
+- $n!\,f^{(n)}(0)$
+- $\dfrac{f(n)}{n!}$
+= Proposition 3.3.9 ; c'est ce qui donne l'unicité du DSE (proposition 3.3.8).
+? Le reste intégral de Taylor à l'ordre $n$ est…
++ $\displaystyle\int_0^x\frac{(x-t)^n}{n!}f^{(n+1)}(t)\,dt$
+- $\displaystyle\int_0^x\frac{t^n}{n!}f^{(n)}(t)\,dt$
+- $\displaystyle\frac{f^{(n+1)}(0)}{(n+1)!}x^{n+1}$
+- $\displaystyle\int_0^x(x-t)^nf^{(n)}(t)\,dt$
+= Proposition 3.3.10, obtenue par intégrations par parties successives.
+? Rayon du DSE de $(1+x)^\alpha$ pour $\alpha\notin\mathbb{N}$ ?
++ $1$
+- $+\infty$
+- $\alpha$
+- $\dfrac1\alpha$
+= D'Alembert : $\frac{|\alpha-n|}{n+1}|x|\to|x|$ ; l'égalité a lieu sur $]-1;1[$ (proposition 3.3.12).
+? Si $f$ et $g$ sont DSE en $0$, lesquelles de ces fonctions le sont aussi ?
++ $f+g$, $fg$, $f'$ et les primitives de $f$
+- seulement $f+g$
+- $f+g$ et $fg$, mais pas $f'$
+- seulement $f'$
+= Proposition 3.3.11 ; le produit vient du produit de Cauchy.
+? Avec la suite de Fibonacci ($a_0=a_1=1$), la somme $f(x)=\sum a_nx^n$ vaut…
++ $\dfrac{1}{1-x-x^2}$
+- $\dfrac{1}{1+x+x^2}$
+- $\dfrac{x}{1-x-x^2}$
+- $\dfrac{1}{(1-x)^2}$
+= Exercice 79 : $f = 1 + xf + x^2f$.
+
+## boss | Converge ou diverge ? | Défi chrono
+? $\displaystyle\sum\frac{1}{n^2}$
++ Converge
+- Diverge
+= Riemann avec $\alpha=2>1$
+? $\displaystyle\sum\frac{1}{n}$
++ Diverge
+- Converge
+= série harmonique, Riemann avec $\alpha=1$
+? $\displaystyle\sum\frac{1}{\sqrt n}$
++ Diverge
+- Converge
+= Riemann avec $\alpha=\frac12$
+? $\displaystyle\sum\frac{n}{2^n}$
++ Converge
+- Diverge
+= D'Alembert, $l=\frac12$
+? $\displaystyle\sum\frac{2^n}{n!}$
++ Converge
+- Diverge
+= D'Alembert, $l=0$
+? $\displaystyle\sum\frac{(-1)^n}{n}$
++ Converge
+- Diverge
+= série alternée
+? $\displaystyle\sum\sin n$
++ Diverge
+- Converge
+= le terme général ne tend pas vers $0$
+? $\displaystyle\sum\cos\frac1n$
++ Diverge
+- Converge
+= le terme général tend vers $1$
+? $\displaystyle\sum\ln\frac{n+1}{n}$
++ Diverge
+- Converge
+= télescopie, $S_n=\ln(n+1)$
+? $\displaystyle\sum e^{1/n}$
++ Diverge
+- Converge
+= le terme général tend vers $1$
+? $\displaystyle\sum\frac{1}{n^3+n\cos n}$
++ Converge
+- Diverge
+= équivalent à $\frac1{n^3}$
+? $\displaystyle\sum\frac{n+5(-1)^n}{n^3}$
++ Converge
+- Diverge
+= équivalent à $\frac1{n^2}$
+? $\displaystyle\sum\frac{7+3(-1)^n}{\sqrt n}$
++ Diverge
+- Converge
+= minorée par $\frac{4}{\sqrt n}$
+? $\displaystyle\sum\frac{n!}{n^n}$
++ Converge
+- Diverge
+= D'Alembert, $l=\frac1e$
+? $\displaystyle\sum\left(\frac12\right)^{\sqrt n}$
++ Converge
+- Diverge
+= c'est un $o\left(\frac{1}{n^2}\right)$
+? $\displaystyle\sum e^{-\sqrt n}$
++ Converge
+- Diverge
+= $n^2e^{-\sqrt n}\to0$, donc $o\left(\frac1{n^2}\right)$
+? $\displaystyle\sum\left(1-\frac1n\right)^{n^2}$
++ Converge
+- Diverge
+= Cauchy, $l=\frac1e$
+? $\displaystyle\sum\left(1+\frac1{n^2}\right)^n$
++ Diverge
+- Converge
+= le terme général tend vers $1$
+? $\displaystyle\sum\frac{n}{n^2+\cos n}$
++ Diverge
+- Converge
+= équivalent à $\frac1n$
+? $\displaystyle\sum\frac{(-1)^n}{n+\sqrt n}$
++ Converge
+- Diverge
+= série alternée
+? $\displaystyle\sum\frac{1}{n\ln n}$
++ Diverge
+- Converge
+= série de Bertrand avec $\alpha=\beta=1$ (exercice 45)
+? $\displaystyle\sum\frac{1}{n\ln^2 n}$
++ Converge
+- Diverge
+= série de Bertrand avec $\alpha=1$, $\beta=2>1$ (exercice 45)
+? $\displaystyle\sum\frac{n^5}{n!}$
++ Converge
+- Diverge
+= D'Alembert, $l=0$
+? $\displaystyle\sum\frac{(-1)^n}{\ln(n+2)}$
++ Converge
+- Diverge
+= série alternée
+? $\displaystyle\sum\left(e^{1/n}-\frac{1+n}{n}\right)$
++ Converge
+- Diverge
+= équivalent à $\frac{1}{2n^2}$ par DL
+? $\displaystyle\sum\frac{n^7e^n}{n!}$
++ Converge
+- Diverge
+= D'Alembert, $l=0$
+? $\displaystyle\sum\frac{2+3\sqrt n}{n+3n^2}$
++ Converge
+- Diverge
+= équivalent à $\frac{1}{n^{3/2}}$
+? $\displaystyle\sum\frac{n^3+n^2+2}{5+n^2}$
++ Diverge
+- Converge
+= le terme général tend vers $+\infty$
+? $\displaystyle\sum\frac{3-7n}{n^2}$
++ Diverge
+- Converge
+= de signe constant et équivalent à $-\frac7n$
+? $\displaystyle\sum\frac{n^2+1}{2^n+n}$
++ Converge
+- Diverge
+= équivalent à $\frac{n^2}{2^n}$, D'Alembert
+? $\displaystyle\sum(-1)^n$
++ Diverge
+- Converge
+= le terme général ne tend pas vers $0$
+? $\displaystyle\sum\frac{(-1)^n}{n^2}$
++ Converge
+- Diverge
+= convergence absolue
+? $\displaystyle\sum\left(\frac1n-\sin\frac1n\right)$
++ Converge
+- Diverge
+= équivalent à $\frac{1}{6n^3}$
+? $\displaystyle\sum\left(\frac12\right)^{\ln n}$
++ Diverge
+- Converge
+= égal à $\frac{1}{n^{\ln 2}}$ avec $\ln2<1$
+</script>
+
+<script type="text/plain" id="cours">
+## L1
+# def | Définition 1.1.1 · Limite d'une suite
+. $(u_n)$ converge vers $l$ lorsque : $\forall\varepsilon>0,\ \exists N\in\mathbb{N},\ \forall n\in\mathbb{N},\ n>N\Rightarrow|u_n-l|<\varepsilon$. On note $\lim u_n=l$.
+. $(u_n)$ diverge vers $+\infty$ lorsque : $\forall A\in\mathbb{R},\ \exists N\in\mathbb{N},\ \forall n\ge N,\ u_n\ge A$.
+# prop | Proposition 1.1.1 · Encadrement à partir d'un rang
+. Si $l'<l<l''$ et $\lim u_n=l$, alors à partir d'un certain rang $l'<u_n<l''$.
+* On applique la définition de la limite avec $\varepsilon=\min(l''-l\,;\,l-l')$, qui est strictement positif.
+~ On applique la définition de la limite avec $\varepsilon=l''-l'$. @@ Trop grand : avec cet $\varepsilon$, $u_n$ pourrait sortir de $]l';l''[$.
+~ On applique la définition avec $\varepsilon=0$. @@ La définition exige $\varepsilon>0$.
+* Il existe $N$ tel que pour tout $n>N$ : $l-\varepsilon<u_n<l+\varepsilon$.
+* Or $\varepsilon\le l-l'$ donne $l-\varepsilon\ge l'$, et $\varepsilon\le l''-l$ donne $l+\varepsilon\le l''$ : donc $l'<u_n<l''$ pour $n>N$.
+~ Or $l-\varepsilon\le l'$, donc $u_n<l'$. @@ C'est l'inverse : $\varepsilon\le l-l'$ donne $l-\varepsilon\ge l'$.
+# def | Définition 1.1.2 · Borne supérieure
+. Pour $A\subset\mathbb{R}$ non vide et majorée, la borne supérieure $\sup A$ est le plus petit majorant de $A$.
+. Théorème 1.1.1 (admis) : toute partie non vide majorée de $\mathbb{R}$ possède une borne supérieure. Exemple : $[0;1[$ n'a pas de plus grand élément, mais l'ensemble de ses majorants est $[1;+\infty[$, donc $\sup[0;1[=1$.
+# thm | Théorème 1.1.2 · Suite croissante et majorée
+. Une suite croissante et majorée converge vers $\sup\{u_n,\ n\in\mathbb{N}\}$, et chaque terme est inférieur à la limite.
+* Posons $l=\sup\{u_n,\ n\in\mathbb{N}\}$ : c'est le plus petit majorant des $u_n$, il existe par le théorème 1.1.1.
+~ Posons $l=\max\{u_n,\ n\in\mathbb{N}\}$. @@ Une suite croissante n'a pas toujours de plus grand terme (pensez à $1-\frac1n$).
+* Soit $\varepsilon>0$. $l-\varepsilon$ n'est pas un majorant, donc il existe $N$ tel que $l-\varepsilon\le u_N\le l$.
+~ Soit $\varepsilon>0$. $l-\varepsilon$ est un majorant, donc $u_n\le l-\varepsilon$ pour tout $n$. @@ $l$ est le plus petit majorant : $l-\varepsilon<l$ ne peut pas en être un.
+* La suite est croissante : pour tout $n\ge N$, $l-\varepsilon\le u_N\le u_n\le l$.
+~ La suite est majorée : pour tout $n\ge N$, $u_n\le u_N$. @@ C'est la croissance qu'il faut utiliser ici, et elle donne $u_n\ge u_N$.
+* Donc $\forall\varepsilon>0,\ \exists N,\ \forall n\ge N,\ |u_n-l|\le\varepsilon$ : $\lim u_n=l$, et $u_n\le l$ pour tout $n$.
+# prop | Proposition 1.1.2 · Toute suite croissante a une limite
+. Toute suite croissante possède une limite : finie si elle est majorée, $+\infty$ sinon.
+* Si elle est majorée, c'est le théorème 1.1.2.
+* Sinon, pour tout réel $A$, $A$ n'est pas un majorant : il existe $N$ tel que $u_N\ge A$.
+~ Sinon, pour tout réel $A$ on a $u_n\ge A$ pour tout $n$. @@ « Non majorée » dit seulement qu'au moins un terme dépasse $A$.
+* Comme la suite est croissante, $\forall n\ge N,\ u_n\ge u_N\ge A$ : c'est exactement la définition de $\lim u_n=+\infty$.
+# prop | Proposition 1.1.3 · Termes pairs et impairs
+. Si $(u_{2n})$ et $(u_{2n+1})$ convergent, alors $(u_n)$ converge si et seulement si $\lim u_{2n}=\lim u_{2n+1}$.
+# prop | Proposition 1.1.4 · Suites géométriques
+. $u_n=\alpha r^n$ tend vers $0$ si $|r|<1$ ; vaut $\alpha$ si $r=1$ ; tend vers $+\infty$ si $r>1$ et $\alpha>0$ ; vers $-\infty$ si $r>1$ et $\alpha<0$ ; n'a pas de limite si $r\le-1$ et $\alpha\neq0$.
+. Somme de termes consécutifs (raison $r\neq1$) : $\dfrac{\text{premier terme}-\text{premier terme absent}}{1-r}$, ou encore $\text{premier terme}\times\dfrac{1-r^{\text{nombre de termes}}}{1-r}$.
+
+## L2
+# def | Définition 1.2.1 · Suites équivalentes
+. $(u_n)$ et $(v_n)$ sont équivalentes s'il existe une suite $(\varepsilon_n)$ qui tend vers 0 telle qu'à partir d'un certain rang $v_n=u_n(1+\varepsilon_n)$. On note $u_n\sim v_n$.
+. Exemple 1.2.2 : $\frac{n}{n^2+1}=\frac1n\left(1-\frac{1}{n^2+1}\right)$, donc $\frac{n}{n^2+1}\sim\frac1n$.
+# def | Définition 1.2.2 · Relation d'équivalence
+. Une relation $\mathcal{R}$ est d'équivalence si elle est réflexive ($x\mathcal{R}x$), symétrique ($x\mathcal{R}x'\Rightarrow x'\mathcal{R}x$) et transitive ($x\mathcal{R}x'$ et $x'\mathcal{R}x''\Rightarrow x\mathcal{R}x''$).
+. Proposition 1.2.1 : « être équivalente » est une relation d'équivalence sur les suites réelles.
+# prop | Propositions 1.2.2 et 1.2.3 · Caractérisations
+. Si $v_n\neq0$ à partir d'un certain rang : $u_n\sim v_n\iff\lim\frac{u_n}{v_n}=1$.
+. Pour un réel $l$ non nul : $u_n\sim l\iff\lim u_n=l$.
+# prop | Proposition 1.2.4 · Opérations sur les équivalents
+. Si $u_n\sim v_n$ alors $|u_n|\sim|v_n|$. Si $u_n\sim v_n$ et $x_n\sim y_n$, alors $u_nx_n\sim v_ny_n$ et, si $y_n\neq0$ à partir d'un rang, $\frac{u_n}{x_n}\sim\frac{v_n}{y_n}$.
+. Attention : en général les équivalents ne se somment pas.
+# ex | Exemple 1.2.3 · On ne soustrait pas des équivalents
+. Avec $u_n=\frac{n+1}{n}$ et $v_n=\frac{n+2}{n}$, montrer que $u_n\sim v_n$ mais que $u_n-1\not\sim v_n-1$.
+* $v_n\neq0$ et $\frac{u_n}{v_n}=\frac{n+1}{n+2}\to1$, donc $u_n\sim v_n$ (proposition 1.2.2).
+~ $u_n-v_n=-\frac1n\to0$, donc $u_n\sim v_n$. @@ Une différence qui tend vers 0 ne suffit pas : c'est le quotient qui doit tendre vers 1.
+* $u_n-1=\frac1n$ et $v_n-1=\frac2n$.
+* $\frac{u_n-1}{v_n-1}=\frac12$ pour tout $n$ : ce quotient ne tend pas vers 1, donc $u_n-1\not\sim v_n-1$.
+~ $\frac{u_n-1}{v_n-1}=\frac12$, et la limite d'un quotient de deux suites qui tendent vers 0 vaut 1. @@ Il n'y a pas de telle règle : ici le quotient vaut toujours $\frac12$.
+# def | Définition 1.2.3 · Fonctions équivalentes en a
+. $f\sim g$ en $a$ s'il existe $\varepsilon$ avec $\lim_a\varepsilon=0$ et $f(x)=g(x)(1+\varepsilon(x))$ au voisinage de $a$. Si $g$ ne s'annule pas près de $a$ : $f\sim g$ en $a$ $\iff\lim_{x\to a}\frac{f(x)}{g(x)}=1$.
+. Proposition 1.2.6 : si $f$ a un développement limité en $a$ de partie principale non nulle, $f$ est équivalente en $a$ au terme de plus petit degré de cette partie principale.
+# ex | Exemple 1.2.4 · Un équivalent par développement limité
+. Trouver un équivalent de $e^x-\sqrt{1+2x}$ en 0.
+* DL à l'ordre 4 en 0 : $e^x-\sqrt{1+2x}=x^2-\frac{x^3}{3}+\frac{2x^4}{3}+x^4\varepsilon(x)$.
+* Le terme de plus petit degré de la partie principale est $x^2$, qui est non nul.
+~ Le terme de plus petit degré est $1$. @@ Les termes constants $1-1$ s'annulent : le premier terme non nul est $x^2$.
+* Par la proposition 1.2.6 : $e^x-\sqrt{1+2x}\sim x^2$ en 0.
+
+## L3
+# def | Définition 1.3.1 · Négligeable : o
+. $u_n=o(v_n)$ s'il existe une suite $(\varepsilon_n)$ qui tend vers 0 telle qu'à partir d'un certain rang $u_n=v_n\varepsilon_n$.
+. Quand $u_n-v_n=o(w_n)$, on écrit souvent $u_n=v_n+o(w_n)$.
+# def | Définition 1.3.2 · Dominée : O
+. $u_n=O(v_n)$ s'il existe une constante $C$ telle qu'à partir d'un certain rang $|u_n|\le C|v_n|$.
+# exo | Exercice 1 · Un o est un O
+. Montrer que si $u_n=o(v_n)$ alors $u_n=O(v_n)$.
+* Il existe $(\varepsilon_n)$ qui tend vers 0 avec $u_n=v_n\varepsilon_n$ à partir d'un certain rang.
+* Comme $\varepsilon_n\to0$, à partir d'un certain rang $|\varepsilon_n|\le1$.
+~ Comme $\varepsilon_n\to0$, on a $\varepsilon_n=0$ à partir d'un certain rang. @@ Tendre vers 0 ne veut pas dire valoir 0.
+* Donc à partir d'un certain rang $|u_n|=|\varepsilon_n|\,|v_n|\le1\cdot|v_n|$ : $u_n=O(v_n)$ avec $C=1$.
+# rem | Remarque 1.3.2 · Le signe = n'est pas symétrique
+. On peut écrire $o(n)=o(n^2)$, mais pas $o(n^2)=o(n)$ : il faudrait plutôt écrire $u_n\in o(n)$.
+* Si $u_n=o(n)$, il existe $(\varepsilon_n)$ qui tend vers 0 telle que $u_n=n\varepsilon_n$.
+* On écrit alors $u_n=n^2\cdot\frac{\varepsilon_n}{n}$.
+~ On écrit alors $u_n=n^2\varepsilon_n$. @@ Faux : $n^2\varepsilon_n\neq n\varepsilon_n$.
+* La suite $\left(\frac{\varepsilon_n}{n}\right)$ tend vers 0, donc $u_n=o(n^2)$.
+# rem | Remarque 1.3.3 · Développements limités usuels en 0
+. $e^x=\sum_{k=0}^{n}\frac{x^k}{k!}+O(x^{n+1})$ et $\frac{1}{1-x}=\sum_{k=0}^{n}x^k+O(x^{n+1})$.
+. $\ln(1+x)=\sum_{k=1}^{n}\frac{(-1)^{k+1}}{k}x^k+O(x^{n+1})$ et $(1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\frac{\alpha(\alpha-1)(\alpha-2)}{3!}x^3+O(x^4)$.
+. $\sin x=\sum_{k=0}^{n}\frac{(-1)^k}{(2k+1)!}x^{2k+1}+O(x^{2n+3})$ et $\cos x=\sum_{k=0}^{n}\frac{(-1)^k}{(2k)!}x^{2k}+O(x^{2n+2})$.
+# def | Définition 1.3.3 · Vitesse de convergence
+. Si $(u_n)$ et $(v_n)$ convergent vers le même réel $l$, $(u_n)$ converge plus vite que $(v_n)$ lorsque $u_n-l=o(v_n-l)$.
+
+## L4
+# def | Définition 2.1.1 · Série, somme partielle, somme, reste
+. Somme partielle d'indice $n$ : $S_n=\sum_{k=0}^{n}u_k$. La série $\sum u_k$ converge si la suite $(S_n)$ converge ; sa somme est alors $\sum_{k=0}^{+\infty}u_k=\lim S_n$.
+. Reste d'une série convergente : $R_n=S-S_n=\sum_{k=n+1}^{+\infty}u_k$. La nature d'une série, c'est le fait qu'elle converge ou diverge.
+. Ne pas confondre la série $\sum u_k$, qui converge ou non, et sa somme, un réel qui n'a de sens que si la série converge.
+# ex | Exemple 2.1.1 · Série géométrique
+. Si $u_n=ar^n$ avec $r\neq1$, alors $S_n=\frac{a-ar^{n+1}}{1-r}$ : $(S_n)$ a une limite finie si $|r|<1$.
+# rem | Remarque 2.1.2 · Télescopie
+. Toute suite est la suite des sommes partielles d'une série : avec $a_0=u_0$ et $a_n=u_n-u_{n-1}$, on a $\sum_{k=0}^{n}a_k=u_n$, car les termes se télescopent deux à deux.
+# prop | Proposition 2.1.1 · Linéarité
+. Si $\sum u_n$ et $\sum v_n$ convergent et $\lambda\in\mathbb{R}$, alors $\sum(u_n+v_n)$ et $\sum\lambda u_n$ convergent, avec $\sum_{k=0}^{\infty}(u_k+v_k)=\sum_{k=0}^{\infty}u_k+\sum_{k=0}^{\infty}v_k$ et $\sum_{k=0}^{\infty}\lambda u_k=\lambda\sum_{k=0}^{\infty}u_k$.
+. Remarque 2.1.3 : avant de couper une somme en deux, vérifier que les deux séries convergent. $\sum\left(\frac{1}{n+1}-\frac{1}{n+2}\right)$ converge (somme 1), alors que $\sum\frac{1}{n+1}$ et $\sum\frac{1}{n+2}$ divergent.
+* Notons $S_n=\sum_{k=0}^{n}u_k$, $T_n=\sum_{k=0}^{n}v_k$, $U_n=\sum_{k=0}^{n}(u_k+v_k)$ et $V_n=\sum_{k=0}^{n}\lambda u_k$.
+* Pour tout $n$, $U_n=S_n+T_n$ : c'est une somme finie.
+* $(S_n)$ converge vers $S$ et $(T_n)$ vers $T$, donc $(U_n)$ converge vers $S+T$ : la série $\sum(u_n+v_n)$ converge, de somme $S+T$.
+~ $(U_n)$ converge, donc $(S_n)$ et $(T_n)$ convergent. @@ C'est la réciproque, et elle est fausse (remarque 2.1.3).
+* De même $V_n=\lambda S_n$, donc $\lim V_n=\lambda S$.
+# prop | Proposition 2.1.2 · Un nombre fini de termes ne compte pas
+. S'il existe $N$ tel que $u_n=v_n$ pour tout $n>N$, alors $\sum u_n$ et $\sum v_n$ ont la même nature.
+* Posons $S_n=\sum_{k=0}^{n}u_k$ et $S'_n=\sum_{k=0}^{n}v_k$.
+* Pour $n>N$, $S'_n-S_n=\sum_{k=0}^{N}(v_k-u_k)$ : c'est une constante $C$.
+~ Pour $n>N$, $S'_n-S_n=0$. @@ Les termes d'indice $\le N$ peuvent différer : la différence est constante, pas forcément nulle.
+* Donc $(S_n)$ converge si et seulement si $(S'_n)=(S_n+C)$ converge.
+# prop | Proposition 2.1.3 · Le terme général tend vers 0
+. Si $\sum u_n$ converge alors $u_n\to0$. Attention, la réciproque est fausse.
+* Soit $S_n=\sum_{k=0}^{n}u_k$. Par hypothèse $\lim S_n=l\in\mathbb{R}$, donc aussi $\lim S_{n-1}=l$.
+* Or $u_n=S_n-S_{n-1}$.
+~ Or $u_n=S_n+S_{n-1}$. @@ $S_n=S_{n-1}+u_n$, donc $u_n=S_n-S_{n-1}$.
+* En passant à la limite : $\lim u_n=l-l=0$.
+# ex | Exemple 2.1.2 · La réciproque est fausse
+. $\sum(\sqrt{n+1}-\sqrt n)$ diverge alors que son terme général tend vers 0.
+* Télescopie : $S_n=\sum_{k=0}^{n}(\sqrt{k+1}-\sqrt k)=\sqrt{n+1}\to+\infty$, donc la série diverge.
+* Quantité conjuguée : $\sqrt{n+1}-\sqrt n=\frac{1}{\sqrt{n+1}+\sqrt n}\to0$.
+~ Quantité conjuguée : $\sqrt{n+1}-\sqrt n=\sqrt{n+1}+\sqrt n$. @@ Multiplier et diviser par $\sqrt{n+1}+\sqrt n$ donne $\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}$.
+# rem | Remarque 2.1.4 · Somme et reste
+. Si $\sum u_n$ converge de somme $S$ : pour tout $n$, $S=S_n+R_n$, et la suite des restes $(R_n)$ tend vers 0.
+
+## L5
+# def | Définition 2.2.1 · Série à termes positifs
+. $\sum u_n$ est à termes positifs si $u_n\ge0$ pour tout $n$. Avant d'utiliser les résultats de cette étape, toujours vérifier la positivité.
+# prop | Proposition 2.2.1 · Sommes partielles croissantes
+. Si $\sum u_k$ est à termes positifs, $(S_n)$ est croissante : elle converge si elle est majorée, sinon elle tend vers $+\infty$.
+. Remarque 2.2.1 : pour une série à termes positifs, soit elle diverge et $\sum_{k=0}^{+\infty}u_k=+\infty$, soit elle converge et on note $\sum u_k<+\infty$.
+* $S_{n+1}-S_n=u_{n+1}\ge0$, donc $(S_n)$ est croissante.
+~ $(S_n)$ est croissante car $(u_n)$ est croissante. @@ Rien ne dit que $(u_n)$ est croissante : ce qui compte, c'est $u_{n+1}\ge0$.
+* La proposition 1.1.2 conclut : croissante et majorée, elle converge ; croissante non majorée, elle tend vers $+\infty$.
+# thm | Théorème 2.2.1 · Comparaison
+. Si $0\le u_k\le v_k$ pour tout $k$ : si $\sum v_k$ converge alors $\sum u_k$ converge ; si $\sum u_k$ diverge alors $\sum v_k$ diverge.
+* Posons $S_n=\sum_{k=0}^{n}u_k$ et $T_n=\sum_{k=0}^{n}v_k$ : on a $S_n\le T_n$.
+* $(T_n)$ est croissante et converge, donc chacun de ses termes est inférieur à sa limite : $T_n\le\sum_{k=0}^{\infty}v_k$.
+~ $(T_n)$ converge, donc elle est décroissante. @@ $(T_n)$ est croissante (termes positifs), et c'est pour cela qu'elle reste sous sa limite.
+* Donc $S_n\le\sum_{k=0}^{\infty}v_k$ : $(S_n)$ est majorée, et $\sum u_k$ converge (proposition 2.2.1).
+* Si $\sum u_k$ diverge, $S_n\to+\infty$ ; comme $T_n\ge S_n$, $T_n\to+\infty$ aussi.
+# prop | Proposition 2.2.2 · Équivalents et O
+. 1) Si $v_k\ge0$ et $u_k\sim v_k$, alors $\sum u_k$ converge si et seulement si $\sum v_k$ converge.
+. 2) Si $u_k\ge0$, $v_k\ge0$, $u_n=O(v_n)$ et $\sum v_n$ converge, alors $\sum u_n$ converge.
+* 1) Comme $u_k\sim v_k$, pour $k$ assez grand $\frac12u_k\le v_k\le2u_k$.
+~ 1) Comme $u_k\sim v_k$, on a $u_k=v_k$ pour $k$ assez grand. @@ Équivalent ne veut pas dire égal : on a seulement un encadrement.
+* Comme $v_k\ge0$, $u_k$ est aussi positif, et le théorème 2.2.1 de comparaison s'applique dans les deux sens.
+* 2) Il existe une constante $K$ telle que $0\le u_k\le Kv_k$ ; $\sum Kv_k$ converge, donc $\sum u_k$ converge (théorème 2.2.1).
+# exo | Exercice 2 · Restes et sommes partielles
+. Si $v_k\ge0$ et $u_k\sim v_k$ : quand les séries convergent, leurs restes sont équivalents, $\sum_{k=n+1}^{\infty}u_k\sim\sum_{k=n+1}^{\infty}v_k$ ; quand elles divergent, leurs sommes partielles sont équivalentes, $\sum_{k=0}^{n}u_k\sim\sum_{k=0}^{n}v_k$.
+
+## L6
+# thm | Théorème 2.2.2 · Séries de Riemann
+. La série $\sum\frac{1}{n^\alpha}$ converge si et seulement si $\alpha>1$.
+* Si $\alpha\le0$, le terme général ne tend pas vers 0 : la série diverge.
+~ Si $\alpha\le0$, le terme général tend vers 0, donc la série converge. @@ $\frac{1}{n^\alpha}=n^{-\alpha}\ge1$ ne tend pas vers 0 ; et de toute façon $u_n\to0$ ne suffit jamais.
+* Si $\alpha>0$, $t\mapsto\frac{1}{t^\alpha}$ est décroissante, donc pour $k\ge1$ : $\frac{1}{(k+1)^\alpha}\le\int_k^{k+1}\frac{dt}{t^\alpha}\le\frac{1}{k^\alpha}$.
+~ Si $\alpha>0$ : $\frac{1}{k^\alpha}\le\int_k^{k+1}\frac{dt}{t^\alpha}\le\frac{1}{(k+1)^\alpha}$. @@ La fonction est décroissante : l'intégrale est entre la valeur au bord droit (la plus petite) et celle au bord gauche.
+* En sommant : $\int_1^{n+1}\frac{dt}{t^\alpha}\le\sum_{k=1}^{n}\frac{1}{k^\alpha}\le1+\int_1^{n}\frac{dt}{t^\alpha}$.
+* Pour $\alpha\neq1$ : $\frac{(n+1)^{1-\alpha}-1}{1-\alpha}\le\sum_{k=1}^{n}\frac{1}{k^\alpha}\le1+\frac{n^{1-\alpha}-1}{1-\alpha}$.
+* Si $\alpha>1$, le majorant tend vers $1+\frac{1}{\alpha-1}$ : $(S_n)$ est majorée, et la série, à termes positifs, converge.
+~ Si $\alpha>1$, le minorant tend vers $+\infty$, donc la série diverge. @@ Pour $\alpha>1$, $1-\alpha<0$ donc $(n+1)^{1-\alpha}\to0$ : le minorant reste borné.
+* Si $\alpha<1$, le minorant tend vers $+\infty$ : la série diverge.
+* Si $\alpha=1$ : $\ln(n+1)\le\sum_{k=1}^{n}\frac1k$ et $\ln(n+1)\to+\infty$, donc la série harmonique diverge.
+# exo | Exercice 3 · Comparer les restes
+. Pour deux séries à termes positifs convergentes, de restes $Q_n$ et $R_n$ : si $u_n\sim v_n$ alors $Q_n\sim R_n$ ; si $u_n=o(v_n)$ alors $Q_n=o(R_n)$ ; si $u_n=O(v_n)$ alors $Q_n=O(R_n)$.
+
+## L7
+# def | Définition 2.3.1 · Série géométrique
+. Une série géométrique est une série de la forme $\sum aq^n$, avec $a,q\in\mathbb{R}$. Pour $a\neq0$, elle converge si et seulement si $|q|<1$ (exemple 2.1.1).
+# prop | Proposition 2.3.1 · Critère de Cauchy
+. Soit $\sum u_n$ à termes positifs telle que $\sqrt[n]{u_n}\to l$. Si $l<1$, la série converge ; si $l>1$, elle diverge ; si $l=1$, on ne peut pas conclure.
+. Exemple 2.3.1 : $\sum\left(\frac12+\frac1n\right)^n$ converge, car $\sqrt[n]{u_n}=\frac12+\frac1n\to\frac12<1$.
+* Cas $l>1$ : à partir d'un certain rang $N$, $\sqrt[n]{u_n}>1$ ; en élevant à la puissance $n$, $u_n>1$.
+* La série $\sum1$ diverge, donc par comparaison $\sum u_n$ diverge.
+* Cas $l<1$ : on choisit un réel strictement entre $l$ et 1, à savoir $\frac{1+l}{2}$.
+~ Cas $l<1$ : on compare directement à la série $\sum l^n$. @@ On sait seulement que $\sqrt[n]{u_n}$ s'approche de $l$ : il peut rester au-dessus. Il faut une marge, d'où $\frac{1+l}{2}$.
+* À partir d'un certain rang, $\sqrt[n]{u_n}<\frac{1+l}{2}$, d'où $u_n<\left(\frac{1+l}{2}\right)^n$.
+* Comme $0<\frac{1+l}{2}<1$, la série géométrique $\sum\left(\frac{1+l}{2}\right)^n$ converge, donc $\sum u_n$ converge par comparaison.
+# lem | Lemme 1 · Comparaison des quotients
+. Soient $(u_n)$, $(v_n)$ strictement positives telles qu'à partir d'un rang $N$ : $\frac{u_{n+1}}{u_n}\le\frac{v_{n+1}}{v_n}$. Si $\sum v_n$ converge, alors $\sum u_n$ converge.
+* Pour $n\ge N$ : $\frac{u_{n+1}}{v_{n+1}}\le\frac{u_n}{v_n}$.
+* Par récurrence, $\left(\frac{u_n}{v_n}\right)_{n\ge N}$ est décroissante : $\frac{u_n}{v_n}\le\frac{u_N}{v_N}$.
+~ Par récurrence, $\frac{u_n}{v_n}\ge\frac{u_N}{v_N}$ pour $n\ge N$. @@ Le quotient décroît : il reste en dessous de sa valeur au rang $N$.
+* Donc $0\le u_n\le\frac{u_N}{v_N}v_n$, où $\frac{u_N}{v_N}$ est une constante ; $\sum v_n$ converge, donc $\sum u_n$ converge (théorème 2.2.1).
+# prop | Proposition 2.3.2 · Critère de D'Alembert
+. Soit $\sum u_n$ à termes strictement positifs telle que $\frac{u_{n+1}}{u_n}\to l$. Si $l<1$, la série converge ; si $l>1$, elle diverge ; si $l=1$, on ne peut pas conclure.
+* Cas $l>1$ : à partir d'un certain rang $\frac{u_{n+1}}{u_n}\ge1$, donc $u_{n+1}\ge u_n$.
+* $(u_n)$ est alors croissante et strictement positive : elle ne tend pas vers 0, donc la série diverge.
+* Cas $l<1$ : posons $t=\frac{l+1}{2}$, avec $l<t<1$. À partir d'un certain rang, $\frac{u_{n+1}}{u_n}\le t$.
+~ Cas $l<1$ : à partir d'un certain rang, $\frac{u_{n+1}}{u_n}\le l$. @@ Le quotient tend vers $l$ mais peut rester au-dessus : il faut une marge $t$ entre $l$ et 1.
+* Avec $v_n=t^n$, on a $\frac{v_{n+1}}{v_n}=t$, donc $\frac{u_{n+1}}{u_n}\le\frac{v_{n+1}}{v_n}$ à partir d'un certain rang.
+* $\sum t^n$ converge car $0<t<1$ : le lemme 1 donne la convergence de $\sum u_n$.
+
+## L8
+# thm | Théorème 2.4.1 · Convergence absolue
+. Si $\sum|u_n|$ converge, alors $\sum u_n$ converge et $\left|\sum_{k=0}^{\infty}u_k\right|\le\sum_{k=0}^{\infty}|u_k|$. Attention, la réciproque est fausse.
+* On sépare les termes positifs et négatifs : $u_k^+=\max(u_k,0)$ et $u_k^-=\max(-u_k,0)$.
+* $0\le u_k^+\le|u_k|$ et $0\le u_k^-\le|u_k|$ ; comme $\sum|u_k|$ converge, $\sum u_k^+$ et $\sum u_k^-$ convergent (théorème 2.2.1).
+~ $u_k^+\le u_k$, donc $\sum u_k^+$ converge. @@ On ne sait encore rien de $\sum u_k$ : il faut comparer à $\sum|u_k|$.
+* Or $u_k=u_k^+-u_k^-$, donc $S_n=S_n^+-S_n^-$ converge vers $\sum_{k=0}^{\infty}u_k^+-\sum_{k=0}^{\infty}u_k^-$.
+* Cette limite est, en valeur absolue, inférieure à $\sum_{k=0}^{\infty}u_k^++\sum_{k=0}^{\infty}u_k^-=\sum_{k=0}^{\infty}|u_k|$.
+# def | Définition 2.4.1 · Convergence absolue
+. Lorsque $\sum|u_n|$ converge, on dit que $\sum u_n$ converge absolument.
+# prop | Proposition 2.4.1 · Domination
+. Si $u_n=O(v_n)$ et si $\sum|v_n|$ converge, alors $\sum u_n$ converge.
+* Il existe une constante $K$ telle qu'à partir d'un certain rang $|u_n|\le K|v_n|$.
+* $\sum K|v_n|$ converge, donc $\sum|u_n|$ converge (comparaison de séries à termes positifs).
+* Donc $\sum u_n$ converge absolument, donc converge (théorème 2.4.1).
+~ Donc $u_n\sim v_n$, et les deux séries ont même nature. @@ Un $O$ ne donne pas d'équivalent : on passe par la convergence absolue.
+# prop | Proposition 2.4.2 · Séries alternées
+. Si $(u_n)$ est positive, décroissante et tend vers 0, alors $\sum(-1)^nu_n$ converge, et avec $S$ sa somme et $S_n$ ses sommes partielles : $|S-S_n|\le u_{n+1}$.
+* $S_{2n+2}-S_{2n}=-u_{2n+1}+u_{2n+2}\le0$ : $(S_{2n})$ est décroissante.
+~ $S_{2n+2}-S_{2n}=u_{2n+1}-u_{2n+2}\ge0$ : $(S_{2n})$ est croissante. @@ Le terme d'indice impair arrive avec le signe $(-1)^{2n+1}=-1$.
+* $S_{2n+3}-S_{2n+1}=u_{2n+2}-u_{2n+3}\ge0$ : $(S_{2n+1})$ est croissante.
+* $S_{2n+1}-S_{2n}=-u_{2n+1}\le0$, et cette différence tend vers 0.
+* Donc $S_1\le S_3\le\dots\le S_{2N+1}\le S_{2N}\le\dots\le S_2\le S_0$ : les deux suites sont monotones et bornées, donc convergent, et ont la même limite $S$. Ainsi $(S_n)$ converge vers $S$.
+* Enfin $S_{2n+1}\le S\le S_{2n+2}\le S_{2n}$ donne $-u_{2n+1}\le S-S_{2n}\le0$ et $0\le S-S_{2n+1}\le u_{2n+2}$ : $|S-S_n|\le u_{n+1}$.
+
+## L9
+# thm | Théorème 2.4.2 · Produit de Cauchy
+. Soient $\sum a_n$ et $\sum b_n$ absolument convergentes, et $c_n=\sum_{p+q=n}a_pb_q=\sum_{k=0}^{n}a_kb_{n-k}$. Alors $\sum c_n$ converge et $\sum_{k=0}^{\infty}c_k=\left(\sum_{k=0}^{\infty}a_k\right)\left(\sum_{k=0}^{\infty}b_k\right)$.
+* Posons $d_n=\sum_{p+q=n}|a_pb_q|$ : on a $0\le|c_n|\le d_n$.
+* $\sum_{k=0}^{n}d_k\le\sum_{k=0}^{n}|a_k|\sum_{k=0}^{n}|b_k|\le\sum_{k=0}^{\infty}|a_k|\sum_{k=0}^{\infty}|b_k|$.
+~ $\sum_{k=0}^{n}d_k=\sum_{k=0}^{n}|a_k|\sum_{k=0}^{n}|b_k|$. @@ Le produit des sommes contient aussi les couples $(k,l)$ avec $k+l>n$ : on a seulement une inégalité.
+* $\sum d_n$ est à termes positifs et ses sommes partielles sont majorées : elle converge, donc $\sum|c_n|$ converge.
+* Avec $A_n$, $B_n$, $C_n$ les sommes partielles : $|A_nB_n-C_n|=\left|\sum_{k\le n,\ l\le n,\ k+l>n}a_kb_l\right|\le\sum_{k=n}^{2n}d_k$.
+~ $A_nB_n=C_n$ pour tout $n$. @@ Non : $C_n$ ne garde que les couples avec $k+l\le n$, il manque ceux avec $k+l>n$.
+* $\sum_{k=n}^{2n}d_k\le\sum_{k=n}^{\infty}d_k$, reste d'une série convergente, qui tend vers 0 : donc $\lim C_n=\lim A_nB_n$, c'est-à-dire $\sum c_k=\left(\sum a_k\right)\left(\sum b_k\right)$.
+
+## L10
+# def | Définition 3.1.1 · Convergence simple d'une suite de fonctions
+. $(f_n)$ converge simplement vers $f$ sur $I$ si $\forall x\in I,\ \lim_{n\to+\infty}f_n(x)=f(x)$ : pour chaque $x$ fixé, $(f_n(x))_n$ est une suite de réels.
+. Exemple 3.1.1 : $f_n(x)=\sin\left(\frac{nx+\pi}{n+1}\right)$ converge simplement vers la fonction sinus.
+# rem | Remarque 3.1.2 · Ce que la convergence simple ne conserve pas
+. Elle ne conserve ni la continuité, ni la dérivabilité, ni les limites. Exemple 3.1.2 : $f_n(x)=\cos^{2n}x$ converge simplement vers la fonction qui vaut 1 si $x\in\pi\mathbb{Z}$ et 0 sinon, qui n'est pas continue.
+. En revanche, si les $f_n$ sont croissantes, leur limite simple est croissante.
+# def | Séries de fonctions · Convergence simple
+. $\sum f_n$ converge simplement vers $S$ sur $I$ si pour tout $x\in I$ la série numérique $\sum f_n(x)$ converge, de somme $S(x)$.
+. Proposition 3.2.1 : dans ce cas, la suite de fonctions $(f_n)$ converge simplement vers 0.
+# def | Définition 3.2.1 · Convergence normale
+. $\sum f_n$ converge normalement sur $I$ s'il existe une suite de réels $(b_n)$ telle que $\forall n,\ \forall x\in I,\ |f_n(x)|\le b_n$ et $\sum b_n$ converge.
+# prop | Proposition 3.2.2 · Avec le sup
+. Avec $\alpha_n=\sup_{x\in I}|f_n(x)|$ : $\sum f_n$ converge normalement sur $I$ si et seulement si la série numérique $\sum\alpha_n$ converge.
+* Sens direct : pour tout $n$, $b_n$ est un majorant de $|f_n|$ sur $I$, et $\alpha_n$ est le plus petit des majorants.
+* Donc $0\le\alpha_n\le b_n$ ; $\sum b_n$ converge, donc $\sum\alpha_n$ converge par comparaison.
+~ Donc $\alpha_n\ge b_n$, et $\sum\alpha_n$ converge. @@ $\alpha_n$ est le plus petit majorant : il est sous tout autre majorant, dont $b_n$.
+* Réciproque : si $\sum\alpha_n$ converge, on prend $b_n=\alpha_n$ dans la définition.
+# prop | Propositions 3.2.3 et 3.2.4 · Normale implique simple
+. Si $\sum f_n$ converge normalement sur $I$, elle converge simplement sur $I$ (et sur tout intervalle $J\subset I$) vers une fonction $S$.
+* Pour $x$ fixé dans $I$, $|f_n(x)|\le\alpha_n$ et $\sum\alpha_n$ converge.
+* Donc $\sum|f_n(x)|$ converge, et $\sum f_n(x)$ converge (théorème 2.4.1) : c'est ainsi qu'on définit $S(x)$.
+~ Donc $f_n(x)\to0$, ce qui suffit pour que $\sum f_n(x)$ converge. @@ Un terme général qui tend vers 0 ne suffit jamais : c'est la convergence absolue qui conclut.
+# thm | Théorème 3.2.1 · Continuité de la somme
+. Si $\sum f_n$ converge normalement sur $I$ et si chaque $f_n$ est continue, alors la somme $S=\sum_{k=0}^{\infty}f_k$ est continue sur $I$.
+* Soient $a\in I$ et $\varepsilon>0$. Comme $\sum b_n$ converge, il existe $N$ tel que $\sum_{k=N+1}^{\infty}b_k\le\frac{\varepsilon}{3}$.
+~ Comme $\sum b_n$ converge, il existe $N$ tel que $b_N\le\frac{\varepsilon}{3}$. @@ C'est tout le reste $\sum_{k>N}b_k$ qu'il faut rendre petit, pas un seul terme.
+* $g=\sum_{k=0}^{N}f_k$ est une somme finie de fonctions continues : il existe $\eta>0$ tel que $|x-a|\le\eta\Rightarrow|g(x)-g(a)|<\frac{\varepsilon}{3}$.
+* Pour $|x-a|\le\eta$ : $|S(x)-S(a)|\le|g(x)-g(a)|+\sum_{k=N+1}^{\infty}|f_k(x)|+\sum_{k=N+1}^{\infty}|f_k(a)|$.
+* Donc $|S(x)-S(a)|\le|g(x)-g(a)|+2\sum_{k=N+1}^{\infty}b_k\le\frac{\varepsilon}{3}+\frac{\varepsilon}{3}+\frac{\varepsilon}{3}=\varepsilon$ : $S$ est continue en $a$.
+# prop | Proposition 3.2.5 · Intégration terme à terme
+. Si $\sum f_n$ converge normalement sur $I$ et si les $f_n$ sont continues, alors pour $a,b\in I$ : $\int_a^b\sum_{k=0}^{\infty}f_k(t)\,dt=\sum_{k=0}^{\infty}\int_a^bf_k(t)\,dt$.
+* Par le théorème 3.2.1, $S$ est continue sur $[a,b]$, donc intégrable ; et $|f_k(t)|\le\alpha_k$ avec $\sum\alpha_k$ convergente.
+* Par linéarité de l'intégrale : $\left|\int_a^bS(t)\,dt-\sum_{k=0}^{n}\int_a^bf_k(t)\,dt\right|=\left|\int_a^b\sum_{k=n+1}^{\infty}f_k(t)\,dt\right|$.
+* Cette quantité est $\le\int_a^b\sum_{k=n+1}^{\infty}|f_k(t)|\,dt\le\int_a^b\sum_{k=n+1}^{\infty}\alpha_k\,dt=(b-a)\sum_{k=n+1}^{\infty}\alpha_k$.
+~ Cette quantité est $\le\sum_{k=n+1}^{\infty}\alpha_k$. @@ On intègre une constante sur $[a,b]$ : il reste le facteur $(b-a)$.
+* Le reste $\sum_{k=n+1}^{\infty}\alpha_k$ tend vers 0, d'où l'égalité.
+# thm | Théorème 3.2.2 · Dérivation terme à terme
+. Si $\sum f_n$ converge simplement vers $S$ sur $I$, si les $f_n$ sont de classe $C^1$ et si $\sum f'_n$ converge normalement sur $I$, alors $S$ est de classe $C^1$ et $S'(x)=\sum_{n=0}^{\infty}f'_n(x)$.
+* Posons $g(x)=\int_a^x\sum_{k=0}^{\infty}f'_k(t)\,dt$.
+* Par la proposition 3.2.5 : $g(x)=\sum_{k=0}^{\infty}\int_a^xf'_k(t)\,dt=\sum_{k=0}^{\infty}(f_k(x)-f_k(a))=S(x)-S(a)$.
+* $\sum f'_k$ est continue (théorème 3.2.1) et $g$ en est une primitive : $S$ est dérivable et $S'=g'=\sum_{k=0}^{\infty}f'_k$.
+~ $g$ est dérivable parce que chaque $f_k$ l'est. @@ C'est la continuité de $\sum f'_k$, obtenue par convergence normale, qui permet de dériver l'intégrale.
+
+## L11
+# def | Définition 3.3.1 · Série entière
+. Une série entière est une série de fonctions $\sum a_nx^n$ : son terme général est la fonction $x\mapsto a_nx^n$.
+# def | Définition 3.3.2 · Rayon de convergence
+. Il existe $R\in\mathbb{R}^+\cup\{+\infty\}$ tel que : si $|x|<R$, $\sum|a_nx^n|$ converge ; si $|x|>R$, $\sum a_nx^n$ diverge. Pour $|x|=R$, tout peut arriver.
+. Proposition 3.3.1 : $R$ est aussi le sup des $|x|$ tels que $(a_nx^n)$ est bornée, tels que $a_nx^n\to0$, tels que $\sum a_nx^n$ converge, ou tels que $\sum|a_nx^n|$ converge.
+* Notons $R_1=\sup\{|x|,\ (a_nx^n)\text{ bornée}\}$, bien défini car 0 est dans l'ensemble.
+* Si $|x|<R_1$, il existe $x'$ avec $|x|<|x'|<R_1$ et $(a_nx'^n)$ bornée par un réel $M$.
+* Alors $|a_nx^n|=|a_nx'^n|\left|\frac{x}{x'}\right|^n\le M\left|\frac{x}{x'}\right|^n$.
+* Comme $\left|\frac{x}{x'}\right|<1$, la série géométrique converge, donc $\sum|a_nx^n|$ converge.
+~ Comme $\left|\frac{x}{x'}\right|<1$, $a_nx^n\to0$, donc $\sum|a_nx^n|$ converge. @@ Un terme général qui tend vers 0 ne suffit pas : c'est la comparaison à une série géométrique qui conclut.
+* Si $|x|>R_1$, $(a_nx^n)$ n'est pas bornée, donc ne tend pas vers 0 : $\sum a_nx^n$ diverge. Le rayon existe et vaut $R_1$.
+# prop | Proposition 3.3.2 · Convergence normale sur un segment
+. Si $[a;b]\subset]-R;R[$, la série $\sum a_nx^n$ converge normalement sur $[a;b]$.
+* Il existe un réel $\gamma$ tel que $[a;b]\subset[-\gamma;\gamma]\subset]-R;R[$.
+~ On prend $\gamma=R$. @@ Rien ne garantit la convergence au bord, en $R$ ; il faut $\gamma<R$.
+* Pour $x\in[a;b]$, $|x|\le\gamma$, donc $\sup_{x\in[a;b]}|a_nx^n|\le|a_n\gamma^n|$.
+* Comme $|\gamma|<R$, $\sum|a_n\gamma^n|$ converge : c'est la convergence normale.
+# prop | Proposition 3.3.3 · Somme et produit
+. Avec $c_n=\sum_{i+j=n}a_ib_j$ : $R_{a+b}\ge\min(R_a,R_b)$ et $R_{ab}\ge\min(R_a,R_b)$. Sur $]-\min(R_a,R_b);\min(R_a,R_b)[$, $S_{a+b}=S_a+S_b$ et $S_{ab}=S_aS_b$.
+# prop | Proposition 3.3.4 · Même rayon pour la série dérivée
+. Les séries entières $\sum a_nx^n$ et $\sum na_nx^n$ ont le même rayon de convergence.
+* Notons $R$ et $R'$ les deux rayons. Comme $|na_nx^n|\ge|a_nx^n|$, on a $R\ge R'$.
+* Soit $|x|<R$ ; on choisit $t$ tel que $|x|<t<R$ et on écrit $|na_nx^n|=|a_nt^n|\cdot n\left|\frac{x}{t}\right|^n$.
+* Or $n\left|\frac{x}{t}\right|^n\to0$, donc $|na_nx^n|=o(|a_nt^n|)$.
+~ Or $n\left|\frac{x}{t}\right|^n\to+\infty$, car $n\to+\infty$. @@ Une suite géométrique de raison $<1$ l'emporte sur $n$ : le produit tend vers 0.
+* Comme $\sum|a_nt^n|$ converge, $\sum|na_nx^n|$ converge : $R'\ge R$, donc $R=R'$.
+# prop | Propositions 3.3.5 et 3.3.6 · Continuité et dérivées de la somme
+. Sur $]-R;R[$, la somme $S$ est continue et même de classe $C^\infty$ : $S'(x)=\sum_{n=1}^{\infty}na_nx^{n-1}$ et $S^{(k)}(0)=k!\,a_k$.
+* Pour $x$ fixé dans $]-R;R[$, on prend un segment $[a;b]$ qui contient $x$ strictement et qui est inclus dans $]-R;R[$.
+* Sur $[a;b]$ la convergence est normale (proposition 3.3.2), donc $S$ est continue en $x$ (théorème 3.2.1).
+* La série dérivée $\sum na_nx^{n-1}$ a le même rayon (proposition 3.3.4), donc converge normalement sur $[a;b]$ : le théorème 3.2.2 permet de dériver terme à terme, et on recommence.
+# prop | Proposition 3.3.7 · Fonction exponentielle
+. La série entière $\sum\frac{x^n}{n!}$ a un rayon de convergence infini, et sa somme $\exp$ vérifie $\exp'=\exp$.
+* Pour $x\neq0$ : $\left|\frac{u_{n+1}}{u_n}\right|=\frac{|x|^{n+1}}{(n+1)!}\cdot\frac{n!}{|x|^n}=\frac{|x|}{n+1}\to0$.
+~ $\left|\frac{u_{n+1}}{u_n}\right|=|x|$. @@ Les factorielles se simplifient : $\frac{n!}{(n+1)!}=\frac{1}{n+1}$.
+* Par D'Alembert, la série converge pour tout $x$ : le rayon est infini.
+* On dérive terme à terme : $\exp'(x)=\sum_{n=1}^{\infty}\frac{nx^{n-1}}{n!}=\sum_{n=1}^{\infty}\frac{x^{n-1}}{(n-1)!}=\sum_{k=0}^{\infty}\frac{x^k}{k!}=\exp(x)$.
+
+## L12
+# def | Définition 3.3.3 · Fonction développable en série entière
+. $f$ est développable en série entière (DSE) en 0 s'il existe $r>0$ et une suite $(a_n)$ tels que $\forall x\in]-r;r[,\ f(x)=\sum_{n=0}^{\infty}a_nx^n$.
+# prop | Proposition 3.3.8 · Unicité du DSE
+. Si $\sum a_nx^n=\sum b_nx^n$ sur un intervalle $]-\alpha;\alpha[$ avec $\alpha>0$, alors $a_n=b_n$ pour tout $n$.
+* Notons $f$ la somme commune sur $]-\alpha;\alpha[$.
+* Par la proposition 3.3.6, $a_n=\frac{f^{(n)}(0)}{n!}$.
+~ En prenant $x=0$, on obtient $a_n=b_n$ pour tout $n$. @@ $x=0$ ne donne que $a_0=b_0$ : il faut dériver $n$ fois.
+* De même $b_n=\frac{f^{(n)}(0)}{n!}$, donc $a_n=b_n$.
+# prop | Proposition 3.3.9 · Les coefficients sont imposés
+. Si $f$ est DSE en 0, $f$ est de classe $C^\infty$ près de 0 et $f(x)=\sum_{k=0}^{\infty}\frac{f^{(k)}(0)}{k!}x^k$.
+. Remarque 3.3.1 : une fonction $C^\infty$ n'est pas forcément DSE, par exemple $f(x)=e^{-1/x^2}$.
+# prop | Proposition 3.3.10 · Taylor avec reste intégral
+. Si $f$ est $C^\infty$ sur $]-r;r[$ : $f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(0)}{k!}x^k+\int_0^x\frac{(x-t)^n}{n!}f^{(n+1)}(t)\,dt$. Preuve : intégrations par parties successives.
+* Au rang $n=0$ : $f(x)=f(0)+\int_0^xf'(t)\,dt$.
+* Pour passer du rang $n$ au rang $n+1$, on intègre par parties $\int_0^x\frac{(x-t)^n}{n!}f^{(n+1)}(t)\,dt$, en dérivant $f^{(n+1)}$ et en prenant $-\frac{(x-t)^{n+1}}{(n+1)!}$ comme primitive de $\frac{(x-t)^n}{n!}$.
+~ … en prenant $\frac{(x-t)^{n+1}}{(n+1)!}$ comme primitive de $\frac{(x-t)^n}{n!}$. @@ On dérive par rapport à $t$ : $(x-t)^{n+1}$ fait apparaître un signe moins.
+* On obtient $\frac{f^{(n+1)}(0)}{(n+1)!}x^{n+1}+\int_0^x\frac{(x-t)^{n+1}}{(n+1)!}f^{(n+2)}(t)\,dt$ : c'est la formule au rang $n+1$.
+# prop | Proposition 3.3.11 · Opérations sur les DSE
+. Si $f$ et $g$ sont DSE en 0, alors $f+g$, $fg$, $f'$ et les primitives de $f$ sont DSE en 0.
+* Pour $fg$ : pour $|x|<\min(R_f,R_g)$, les deux séries convergent absolument, on peut faire leur produit de Cauchy.
+* $f(x)g(x)=\sum_{n=0}^{\infty}a_nx^n\sum_{n=0}^{\infty}b_nx^n=\sum_{n=0}^{\infty}\left(\sum_{i+j=n}a_ib_j\right)x^n$ : $fg$ est DSE.
+~ $f(x)g(x)=\sum_{n=0}^{\infty}a_nb_nx^n$. @@ Le produit de deux séries ne se fait pas terme à terme : c'est le produit de Cauchy.
+# prop | Proposition 3.3.12 · DSE usuels
+. Sur $]-1;1[$ : $\frac{1}{1-x}=\sum_{n=0}^{\infty}x^n$, $\ln(1-x)=-\sum_{n=1}^{\infty}\frac{x^n}{n}$ et $(1+x)^\alpha=1+\sum_{n=1}^{\infty}\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n$.
+. Sur $\mathbb{R}$ : $\cos x=\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}x^{2n}$ et $\sin x=\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n+1)!}x^{2n+1}$.
+. Preuves : série géométrique ; intégration de la série géométrique ; Taylor avec reste intégral pour les trois autres.
+# ex | Preuve · DSE de ln(1−x)
+. Montrer que $\ln(1-x)=-\sum_{n=1}^{\infty}\frac{x^n}{n}$ sur $]-1;1[$, en intégrant la série géométrique.
+* Sur $]-1;1[$ : $\frac{1}{1-t}=\sum_{n=0}^{\infty}t^n$, série entière de rayon 1.
+* La convergence est normale sur le segment entre 0 et $x$, donc on intègre terme à terme : $\int_0^x\frac{dt}{1-t}=\sum_{n=0}^{\infty}\frac{x^{n+1}}{n+1}$.
+* Or $\int_0^x\frac{dt}{1-t}=-\ln(1-x)$, donc $\ln(1-x)=-\sum_{n=1}^{\infty}\frac{x^n}{n}$.
+~ Or $\int_0^x\frac{dt}{1-t}=\ln(1-x)$, donc $\ln(1-x)=\sum_{n=1}^{\infty}\frac{x^n}{n}$. @@ Une primitive de $\frac{1}{1-t}$ est $-\ln(1-t)$.
+# ex | Preuve · DSE de cos par Taylor
+. Montrer que $\cos x=\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}x^{2n}$ pour tout réel $x$.
+* $\cos$ est $C^\infty$ et toutes ses dérivées sont bornées par 1 : $|\cos^{(n+1)}(t)|\le1$.
+* Reste intégral : $\left|\int_0^x\frac{(x-t)^n}{n!}\cos^{(n+1)}(t)\,dt\right|\le\left|\int_0^x\frac{|x-t|^n}{n!}\,dt\right|=\frac{|x|^{n+1}}{(n+1)!}$.
+* $\frac{|x|^{n+1}}{(n+1)!}\to0$ pour tout réel $x$ (c'est le terme général de la série de l'exponentielle) : la somme de Taylor tend vers $\cos x$.
+~ $\frac{|x|^{n+1}}{(n+1)!}\to0$ seulement si $|x|<1$. @@ La factorielle l'emporte toujours : la série $\sum\frac{x^n}{n!}$ converge pour tout $x$, donc son terme général tend vers 0.
+* Les dérivées de $\cos$ en 0 valent $1,0,-1,0,1,\dots$, d'où $\cos x=\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}x^{2n}$.
+# thm | Preuve · DSE de (1+x) puissance alpha
+. Montrer la formule de $(1+x)^\alpha$ sur $]-1;1[$ avec Taylor reste intégral.
+* $f(x)=(1+x)^\alpha$ est $C^\infty$ sur $]-1;1[$ et $f^{(k)}(x)=\alpha(\alpha-1)\cdots(\alpha-k+1)(1+x)^{\alpha-k}$.
+* Taylor : l'écart entre $(1+x)^\alpha$ et la somme partielle d'ordre $n$ vaut $\frac{\alpha(\alpha-1)\cdots(\alpha-n)}{n!}\int_0^x\left(\frac{x-t}{1+t}\right)^n(1+t)^{\alpha-1}\,dt$.
+* $h(t)=\frac{x-t}{1+t}$ a pour dérivée $\frac{-1-x}{(1+t)^2}<0$ : $h$ est monotone entre $h(0)=x$ et $h(x)=0$, donc $|h(t)|\le|x|$.
+~ On majore seulement $|h(t)|\le1$, ce qui suffit. @@ Avec la borne 1, l'écart ne tend pas vers 0 : il faut $|h|\le|x|<1$.
+* L'écart est donc majoré par $a_n=\frac{|\alpha(\alpha-1)\cdots(\alpha-n)|\,|x|^n}{n!}\cdot\frac{|(1+x)^\alpha-1|}{|\alpha|}$.
+* $\frac{a_{n+1}}{a_n}=\frac{|\alpha-(n+1)|\,|x|}{n+1}\to|x|<1$ : par D'Alembert $\sum a_n$ converge, donc $a_n\to0$ et l'écart tend vers 0.
+~ $\frac{a_{n+1}}{a_n}\to|x|<1$, donc $a_n$ tend vers $|x|$. @@ D'Alembert donne la convergence de $\sum a_n$, et donc $a_n\to0$ (proposition 2.1.3).
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>window.katex||document.write('<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"><\/script>')</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>window.renderMathInElement||document.write('<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"><\/script>')</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const tex=el=>{try{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
+
+// Lecture des questions
+const LV=[],QS={};let cur,q;
+for(const line of $('#data').textContent.split('\n')){
+  const l=line.trim();if(!l)continue;
+  if(l.startsWith('##')){const[id,title,sub]=l.slice(2).split('|').map(s=>s.trim());cur={id,title,sub,recap:[],qs:[]};LV.push(cur);continue}
+  const k=l[0],v=l.slice(1).trim().replace(/\\tfrac/g,'\\frac').replace(/\$([^$]+)\$/g,(m,x)=>'$\\displaystyle '+x.replace(/^\\displaystyle\s*/,'')+'$');
+  if(k==='>')cur.recap.push(v);
+  else if(k==='?'){q={id:cur.id+'.'+cur.qs.length,lv:cur.id,q:v,ok:'',no:[],e:''};cur.qs.push(q);QS[q.id]=q}
+  else if(k==='+')q.ok=v;else if(k==='-')q.no.push(v);else if(k==='=')q.e=v;
+}
+const BOSS=LV.find(l=>l.id==='boss'),STEPS=LV.filter(l=>l!==BOSS);
+
+// Lecture du cours : fiches, énoncés et démonstrations guidées
+const TX=v=>v.replace(/\\tfrac/g,'\\frac').replace(/\$([^$]+)\$/g,(m,x)=>'$\\displaystyle '+x.replace(/^\\displaystyle\s*/,'')+'$');
+const KIND={def:'Définition',thm:'Théorème',prop:'Proposition',lem:'Lemme',rem:'Remarque',ex:'Exemple',exo:'Exercice'};
+{let lv,c;
+for(const line of $('#cours').textContent.split('\n')){
+  const l=line.trim();if(!l)continue;
+  if(l.startsWith('##')){lv=STEPS.find(s=>s.id===l.slice(2).trim());lv.cards=[];continue}
+  const k=l[0],v=l.slice(1).trim();
+  if(k==='#'){const i=v.indexOf('|');c={kind:v.slice(0,i).trim(),title:TX(v.slice(i+1).trim()),txt:[],steps:[]};c.key=lv.id+'.'+lv.cards.length;lv.cards.push(c)}
+  else if(k==='.')c.txt.push(TX(v));
+  else if(k==='*')c.steps.push({t:TX(v),bad:[]});
+  else if(k==='~'){const[t,why]=v.split(' @@ ');c.steps[c.steps.length-1].bad.push({t:TX(t),why:TX(why||'')})}
+}}
+for(const l of STEPS)l.cards=l.cards||[];
+const proofsOf=l=>l.cards.filter(c=>c.steps.length);
+
+// État
+const KEY='quete-series-v1';
+const S={stars:{},xp:0,best:0,errs:[],proofs:{}};
+const load=()=>{try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let R=null,view='home',sel=0,timer=null,shown='';
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const RANKS=[[0,'Apprenti'],[150,'Sommateur'],[400,'Comparateur'],[800,'Critérieux'],[1300,'Maître des séries'],[2000,'Rayon infini']];
+const rank=()=>RANKS.filter(r=>S.xp>=r[0]).pop()[1];
+const totalStars=()=>STEPS.reduce((n,l)=>n+(S.stars[l.id]||0),0);
+const nextStep=()=>{const i=STEPS.findIndex(l=>!S.stars[l.id]);return i>=0?i:STEPS.findIndex(l=>(S.stars[l.id]||0)<3)};
+const starStr=n=>'<span class="st" aria-label="'+n+' étoile'+(n>1?'s':'')+' sur 3">'+[0,1,2].map(i=>`<i class="${i<n?'on':''}">★</i>`).join('')+'</span>';
+const mult=()=>R.streak>=4?3:R.streak>=2?2:1;
+const demoDone=l=>proofsOf(l).filter(c=>S.proofs[c.key]).length;
+
+const TURTLE=`<svg class="turtle" viewBox="0 0 130 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 50Q22 12 60 12Q98 12 102 50Z"/><path d="M38 50L44 30L60 23L76 30L82 50M44 30L60 37L76 30M60 37V50"/><path d="M102 44Q108 40 112 36"/><circle cx="117" cy="32" r="9"/><path d="M30 50v11h9M78 50v11h9M18 47l-9 5"/></g><circle cx="120" cy="30" r="1.8" fill="currentColor"/></svg>`;
+const HERO=`<div class="fig"><svg class="sq" viewBox="-4 -4 208 208" role="img" aria-label="Un carré découpé en 1/2, 1/4, 1/8, 1/16… : la somme vaut 1">
+<rect x="0" y="0" width="100" height="200" fill="#ffd95a" fill-opacity=".16"/><rect x="100" y="0" width="100" height="100" fill="#9ad7ff" fill-opacity=".16"/><rect x="100" y="100" width="50" height="100" fill="#ff9aa8" fill-opacity=".16"/><rect x="150" y="100" width="50" height="50" fill="#ffd95a" fill-opacity=".2"/><rect x="150" y="150" width="25" height="50" fill="#9ad7ff" fill-opacity=".2"/>
+<g fill="none" stroke="#f2eee3" stroke-width="2.4" stroke-linecap="round"><rect x="0" y="0" width="200" height="200" rx="2"/><path d="M100 0V200M100 100H200M150 100V200M150 150H200M175 150V200M175 175H200M187.5 175V200M187.5 187.5H200"/></g>
+<text x="50" y="112" text-anchor="middle" font-size="34">1/2</text><text x="150" y="60" text-anchor="middle" font-size="30">1/4</text><text x="125" y="157" text-anchor="middle" font-size="22">1/8</text><text x="175" y="131" text-anchor="middle" font-size="15">1/16</text></svg>${TURTLE}<p class="cap">$\\displaystyle\\sum_{n\\ge1}\\frac{1}{2^n}=1$</p></div>`;
+
+// Vues
+const V={
+home(){
+  const nx=nextStep();
+  app.innerHTML=`<section class="hero"><div>
+  <h1>La quête des séries</h1>
+  <p class="lead">Ton cours de L2 en 12 étapes : suites, séries numériques, séries de fonctions et séries entières. Chaque étape commence par la leçon et ses démonstrations à refaire pas à pas, puis un quiz : trois vies, et les bonnes réponses enchaînées multiplient les points.</p>
+  <div class="stats"><div><b>${S.xp}</b><span>XP · ${rank()}</span></div><div><b>${totalStars()}/${STEPS.length*3}</b><span>étoiles</span></div><div><b>${S.best}</b><span>record du défi chrono</span></div></div>
+  <div class="row"><button class="btn" data-go="recap" data-i="${Math.max(nx,0)}">${nx<0?'Tout est à 3 étoiles : rejouer l\'étape 1':'Continuer : étape '+(nx+1)}</button><button class="btn ghost" data-go="boss">Défi chrono</button></div>
+  </div>${HERO}</section>
+  <section class="map"><h2>Le parcours</h2><ol class="steps">${STEPS.map((l,i)=>`<li><button class="stp${i===nx?' cur':''}${S.stars[l.id]?' done':''}" data-go="recap" data-i="${i}"><span class="num">${i+1}</span><span class="tt">${esc(l.title)}</span><span class="sub">${esc(l.sub)} · ${l.qs.length} questions</span><span class="sub dm">Démonstrations : ${demoDone(l)}/${proofsOf(l).length}</span>${starStr(S.stars[l.id]||0)}${i===nx?TURTLE:''}</button></li>`).join('')}</ol>
+  <div class="extra"><button class="card boss" data-go="boss"><span class="tt">Défi chrono : converge ou diverge ?</span><span class="sub">60 secondes, ${BOSS.qs.length} séries tirées du cours et des TD. Une erreur coûte 5 secondes. Record : ${S.best}</span></button>
+  <button class="card" data-go="errs" ${S.errs.length?'':'disabled'}><span class="tt">Revoir mes erreurs</span><span class="sub">${S.errs.length?S.errs.length+' question'+(S.errs.length>1?'s':'')+' à retravailler. Une bonne réponse la retire de la liste.':'Aucune erreur enregistrée pour l\'instant.'}</span></button></div></section>`;
+},
+recap(){
+  const l=STEPS[sel],P=proofsOf(l),nq=Math.min(8,l.qs.length);
+  app.innerHTML=`<section class="panel lesson"><p class="kick">Étape ${sel+1} sur ${STEPS.length} · ${esc(l.sub)}</p><h2>Leçon : ${esc(l.title)}</h2>
+  <p class="lead">Lis le cours, refais les démonstrations, puis passe au quiz. Démonstrations faites : <b>${demoDone(l)}/${P.length}</b>.</p>
+  <div class="row top"><button class="btn" data-go="play">Passer au quiz (${nq} questions)</button>${P.length?`<button class="btn ghost" data-go="proof" data-i="${l.cards.indexOf(P.find(c=>!S.proofs[c.key])||P[0])}">Faire une démonstration</button>`:''}</div>
+  <h3>L'essentiel</h3><ul class="recap">${l.recap.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+  <h3>Le cours</h3><div class="cards">${l.cards.map((c,i)=>`<article class="lc k-${c.kind}"><p class="tag">${KIND[c.kind]||''}${S.proofs[c.key]?' · <span class="ok">démontré ✓</span>':''}</p><h4>${esc(c.title)}</h4>${c.txt.map(t=>`<p>${esc(t)}</p>`).join('')}${c.steps.length?`<button class="btn ${S.proofs[c.key]?'ghost ':''}sm" data-go="proof" data-i="${i}">${S.proofs[c.key]?'Refaire la démonstration':'Démontrer pas à pas'} (${c.steps.length} étapes)</button>`:''}</article>`).join('')}</div>
+  <div class="row"><button class="btn" data-go="play">Passer au quiz (${nq} questions)</button><button class="btn ghost" data-go="home">Retour au parcours</button></div></section>`;
+},
+proof(){
+  const l=STEPS[R.lv],c=l.cards[R.ci],st=c.steps,cur=st[R.k],P=proofsOf(l),nx=P[P.indexOf(c)+1];
+  app.innerHTML=`<section class="play pf"><div class="hud"><button class="btn ghost sm" data-go="recap" data-i="${R.lv}">Retour à la leçon</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${st.length}" aria-valuenow="${R.k}"><i style="width:${R.k/st.length*100}%"></i></div><span class="pts">étape ${Math.min(R.k+1,st.length)} sur ${st.length}</span></div>
+  <p class="kick">Démonstration · leçon ${R.lv+1} · ${esc(l.title)}</p><h2 class="pt">${esc(c.title)}</h2>
+  <div class="stmt">${c.txt.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+  <h3>Preuve</h3><ol class="steps-pf">${st.slice(0,R.k).map(s=>`<li>${esc(s.t)}</li>`).join('')}</ol>
+  ${R.k<st.length?(cur.bad.length?`<p class="ask">Quelle est l'étape suivante ?</p><div class="opts one">${R.opts.map((o,i)=>{const t=o<0?cur.t:cur.bad[o].t,tried=R.tried.includes(i);return`<button class="opt${tried?' bad':''}" data-pf="${i}" ${tried?'disabled':''}><kbd>${'ABCD'[i]}</kbd><span>${esc(t)}</span></button>`}).join('')}</div>${R.why?`<div class="fb lose" role="status"><b>Pas tout à fait.</b><p>${esc(R.why)}</p></div>`:''}`
+  :`<div class="row"><button class="btn" data-go="pnext">Étape suivante</button></div>`)+`<p class="giveup"><button class="lnk" data-go="pall">Je bloque : voir toute la preuve</button></p>`
+  :`<div class="fb ${R.peek?'lose':'win'}" role="status"><b>${R.peek?'Preuve affichée':'CQFD ∎'}${R.gain?' +'+R.gain+' XP':''}</b><p>${R.peek?'Relis-la, puis refais-la toi-même pour la valider.':R.errs?R.errs+' mauvais choix pendant la preuve. Refais-la plus tard pour la fixer.':'Aucune erreur : démonstration maîtrisée.'}</p><div class="row">${nx?`<button class="btn" data-go="proof" data-i="${l.cards.indexOf(nx)}">Démonstration suivante</button>`:`<button class="btn" data-go="play">Passer au quiz</button>`}<button class="btn ghost" data-go="recap" data-i="${R.lv}">Retour à la leçon</button></div></div>`}
+  </section>`;
+},
+quiz(){
+  const q=QS[R.ids[R.i]],n=R.ids.length,done=R.pick!==null,okI=R.opts.indexOf(q.ok),L=LV.find(l=>l.id===q.lv),win=done&&R.pick===okI;
+  app.innerHTML=`<section class="play"><div class="hud"><button class="btn ghost sm" data-go="home">Quitter</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${R.i+(done?1:0)}"><i style="width:${(R.i+(done?1:0))/n*100}%"></i></div><span class="lives" aria-label="${R.hearts} vie${R.hearts>1?'s':''}">${[0,1,2].map(i=>`<i class="${i<R.hearts?'on':''}">♥</i>`).join('')}</span><span class="pts">${R.score} pts${R.streak>=2?' · combo ×'+mult():''}</span></div>
+  <p class="kick">${R.mode==='err'?'Mes erreurs · ':''}${esc(L.title)} · question ${R.i+1} sur ${n}</p>
+  <h2 class="q">${esc(q.q)}</h2>
+  <div class="opts">${R.opts.map((o,i)=>`<button class="opt${done?(i===okI?' good':i===R.pick?' bad':' off'):''}" data-pick="${i}" ${done?'disabled':''}><kbd>${'ABCD'[i]}</kbd><span>${esc(o)}</span></button>`).join('')}</div>
+  ${done?`<div class="fb ${win?'win':'lose'}" role="status"><b>${win?'Juste ! +'+R.gain+' XP':'Raté, une vie en moins.'}</b><p>${esc(q.e)}</p><button class="btn" data-go="next">${R.hearts<=0||R.i+1>=n?'Voir le bilan':'Question suivante'}</button></div>`:''}
+  </section>`;
+},
+result(){
+  const n=R.ids.length,dead=R.hearts<=0,lvl=R.mode==='lv',asked=dead?R.i+1:n;
+  app.innerHTML=`<section class="panel"><p class="kick">${lvl?'Étape '+(R.lv+1)+' · '+esc(STEPS[R.lv].title):'Mes erreurs'}</p>
+  <h2>${dead?'Plus de vies…':R.good===n?'Sans faute !':lvl&&R.stars?'Étape validée':'Encore un effort'}</h2>
+  ${lvl?`<div class="big">${starStr(R.stars)}</div>`:''}
+  <div class="stats"><div><b>${R.good}/${asked}</b><span>bonnes réponses</span></div><div><b>${R.score}</b><span>points gagnés</span></div><div><b>${S.xp}</b><span>XP · ${rank()}</span></div></div>
+  ${R.miss.length?`<h3>À revoir</h3><ul class="miss">${R.miss.map(id=>{const q=QS[id];return`<li><p>${esc(q.q)}</p><p class="ans">Réponse : ${esc(q.ok)}</p><p class="why">${esc(q.e)}</p></li>`}).join('')}</ul>`:''}
+  <div class="row"><button class="btn" data-go="${lvl?'play':'errs'}" ${!lvl&&!S.errs.length?'disabled':''}>Rejouer</button>${lvl&&R.lv+1<STEPS.length?`<button class="btn ghost" data-go="recap" data-i="${R.lv+1}">Étape suivante</button>`:''}<button class="btn ghost" data-go="home">Parcours</button></div></section>`;
+},
+boss(){
+  const q=QS[R.ids[R.i%R.ids.length]];
+  app.innerHTML=`<section class="play bossv"><div class="hud"><button class="btn ghost sm" data-go="home">Quitter</button><div class="bar t"><i id="tm" style="width:${R.t/60*100}%"></i></div><span id="tl" class="pts">${R.t} s</span><span class="pts">${R.good} juste${R.good>1?'s':''}</span></div>
+  <p class="kick">Défi chrono · touche C ou D au clavier</p><h2 class="q huge">${esc(q.q)}</h2>
+  <div class="opts"><button class="opt" data-cd="Converge"><kbd>C</kbd><span>Converge</span></button><button class="opt" data-cd="Diverge"><kbd>D</kbd><span>Diverge</span></button></div>
+  ${R.last?`<div class="fb ${R.last.ok?'win':'lose'} slim" role="status"><b>${R.last.ok?'Juste':'Raté (−5 s)'}</b><span>${esc(R.last.q)} ${R.last.a==='Converge'?'converge':'diverge'} : ${esc(R.last.e)}.</span></div>`:''}</section>`;
+},
+bossEnd(){
+  const miss=[...new Set(R.miss)];
+  app.innerHTML=`<section class="panel"><p class="kick">Défi chrono terminé</p><h2>${R.rec?'Nouveau record !':'Temps écoulé'}</h2>
+  <div class="stats"><div><b>${R.good}</b><span>bonnes réponses</span></div><div><b>${R.bad}</b><span>erreurs</span></div><div><b>${S.best}</b><span>record</span></div></div>
+  ${miss.length?`<h3>À revoir</h3><ul class="miss">${miss.map(id=>{const q=QS[id];return`<li><p>${esc(q.q)}</p><p class="ans">${esc(q.ok)}</p><p class="why">${esc(q.e)}</p></li>`}).join('')}</ul>`:''}
+  <div class="row"><button class="btn" data-go="boss">Rejouer</button><button class="btn ghost" data-go="home">Parcours</button></div></section>`;
+}};
+
+function render(){
+  V[view]();tex(app);
+  $('#hx').textContent=S.xp+' XP · '+rank();
+  if(shown!==view){shown=view;window.scrollTo(0,0)}
+  if(view==='proof'){const t=$('.pf .fb,.pf .ask,.pf .row');t&&t.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  if(view==='quiz'&&R.pick!==null){const b=$('.fb .btn');b&&b.focus({preventScroll:true});$('.fb')?.scrollIntoView({block:'nearest',behavior:'smooth'})}
+}
+
+// Partie classique
+function prep(){
+  const q=QS[R.ids[R.i]],FIRST=['Vrai','Oui','Converge'];
+  R.opts=q.no.length===1?(FIRST.includes(q.ok)?[q.ok,q.no[0]]:[q.no[0],q.ok]):shuffle([q.ok,...q.no]);
+  R.pick=null;R.gain=0;
+}
+function startRun(mode){
+  const ids=mode==='lv'?shuffle(STEPS[sel].qs.map(q=>q.id)).slice(0,8):shuffle(S.errs.filter(id=>QS[id])).slice(0,10);
+  if(!ids.length){go('home');return}
+  R={mode,lv:sel,ids,i:0,hearts:3,streak:0,score:0,good:0,miss:[]};
+  prep();view='quiz';render();
+}
+function pick(i){
+  if(R.pick!==null)return;
+  const q=QS[R.ids[R.i]],ok=R.opts[i]===q.ok;R.pick=i;
+  if(ok){R.streak++;R.good++;R.gain=10*mult();R.score+=R.gain;S.xp+=R.gain;S.errs=S.errs.filter(x=>x!==q.id)}
+  else{R.streak=0;R.hearts--;R.miss.push(q.id);if(!S.errs.includes(q.id))S.errs.push(q.id)}
+  save();render();
+}
+function next(){
+  if(R.hearts<=0||R.i+1>=R.ids.length){
+    const r=R.good/R.ids.length;R.stars=R.hearts<=0?0:r>=1?3:r>=.75?2:r>=.5?1:0;
+    if(R.mode==='lv'){const id=STEPS[R.lv].id;S.stars[id]=Math.max(S.stars[id]||0,R.stars)}
+    save();view='result';render();return;
+  }
+  R.i++;prep();render();
+}
+
+// Défi chrono
+function tick(){
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    if(view!=='boss'){clearInterval(timer);return}
+    R.t=Math.max(0,R.t-1);
+    if(R.t<=0){endBoss();return}
+    const b=$('#tm');if(b){b.style.width=R.t/60*100+'%';$('#tl').textContent=R.t+' s'}
+  },1000);
+}
+function startBoss(){R={mode:'boss',ids:shuffle(BOSS.qs.map(q=>q.id)),i:0,t:60,good:0,bad:0,last:null,miss:[]};view='boss';render();tick()}
+function cd(a){
+  const q=QS[R.ids[R.i%R.ids.length]],ok=a===q.ok;
+  if(ok){R.good++;S.xp+=5}else{R.bad++;R.t=Math.max(0,R.t-5);R.miss.push(q.id);if(!S.errs.includes(q.id))S.errs.push(q.id)}
+  R.last={ok,q:q.q,a:q.ok,e:q.e};R.i++;
+  if(R.i%R.ids.length===0)R.ids=shuffle(R.ids);
+  save();
+  if(R.t<=0){endBoss();return}
+  render();
+}
+function endBoss(){clearInterval(timer);R.rec=R.good>S.best;if(R.rec)S.best=R.good;save();view='bossEnd';render()}
+
+// Démonstrations guidées
+function startProof(ci){
+  R={mode:'proof',lv:sel,ci:+ci||0,k:0,opts:[],tried:[],why:'',errs:0,gain:0,peek:false};
+  pfPrep();view='proof';render();
+}
+function pfPrep(){
+  const st=STEPS[R.lv].cards[R.ci].steps,cur=st[R.k];
+  R.tried=[];R.why='';R.opts=cur&&cur.bad.length?shuffle([-1,...cur.bad.map((b,i)=>i)]):[];
+  if(R.k>=st.length)pfEnd();
+}
+function pfEnd(){
+  const c=STEPS[R.lv].cards[R.ci];
+  if(!R.peek&&!S.proofs[c.key]){R.gain=15+(R.errs?0:5);S.xp+=R.gain;S.proofs[c.key]=true;save()}
+}
+function pfPick(i){
+  const cur=STEPS[R.lv].cards[R.ci].steps[R.k],o=R.opts[i];
+  if(o===undefined||R.tried.includes(i))return;
+  if(o<0){R.k++;pfPrep()}else{R.tried.push(i);R.errs++;R.why=cur.bad[o].why}
+  render();
+}
+function go(g,i){
+  if(g!=='boss')clearInterval(timer);
+  if(g==='proof'){if(view==='recap'||view==='proof')sel=view==='proof'?R.lv:sel;startProof(i);return}
+  if(g==='pnext'){R.k++;pfPrep();render();return}
+  if(g==='pall'){R.peek=true;R.k=STEPS[R.lv].cards[R.ci].steps.length;pfPrep();render();return}
+  if(g==='play'&&view==='proof')sel=R.lv;
+  if(g==='home'){view='home';render()}
+  else if(g==='recap'){sel=+i||0;view='recap';render()}
+  else if(g==='play')startRun('lv');
+  else if(g==='errs')startRun('err');
+  else if(g==='boss')startBoss();
+  else if(g==='next')next();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.pick!==undefined)pick(+b.dataset.pick);
+  else if(b.dataset.pf!==undefined)pfPick(+b.dataset.pf);
+  else if(b.dataset.cd)cd(b.dataset.cd);
+  else if(b.dataset.go)go(b.dataset.go,b.dataset.i);
+});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase();
+  if(view==='quiz'){
+    if(R.pick===null){let i='abcd'.indexOf(k);if(i<0)i='1234'.indexOf(k);if(k.length===1&&i>=0&&i<R.opts.length){e.preventDefault();pick(i)}}
+    else if(k==='enter'||k===' '){e.preventDefault();next()}
+  }else if(view==='proof'&&R.k<STEPS[R.lv].cards[R.ci].steps.length){
+    if(R.opts.length){let i='abcd'.indexOf(k);if(i<0)i='1234'.indexOf(k);if(k.length===1&&i>=0&&i<R.opts.length){e.preventDefault();pfPick(i)}}
+    else if(k==='enter'&&!e.target.closest('button')){e.preventDefault();go('pnext')}
+  }else if(view==='boss'){
+    if(k==='c'||k==='arrowleft'){e.preventDefault();cd('Converge')}
+    else if(k==='d'||k==='arrowright'){e.preventDefault();cd('Diverge')}
+  }
+});
+
+// Démarrage, avec reprise de partie après une mise à jour de la page
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S,R,view,sel}));
+function start(d){
+  load();
+  if(d&&d.S)Object.assign(S,d.S);
+  if(d&&d.view){R=d.R;view=d.view;sel=d.sel||0}
+  if(!R&&!['home','recap'].includes(view))view='home';
+  render();
+  if(view==='boss')tick();
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
