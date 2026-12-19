@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La quête des séries</title>
-<meta name="claude:search" content="Jeu de révision de mathématiques sur les suites et les séries (niveau L2) : 12 étapes avec le cours complet (définitions, théorèmes), des démonstrations guidées à refaire pas à pas, et des quiz avec vies, combos, étoiles et XP, plus un défi chrono « converge ou diverge ? ». Chaque réponse est expliquée avec le théorème du cours. Style tableau noir et craie, avec une tortue qui avance sur le parcours.">
+<meta name="claude:search" content="Jeu de révision de mathématiques sur les suites et les séries (niveau L2) : 12 étapes avec le cours complet (définitions, théorèmes), des démonstrations guidées et des exercices de TD corrigés à refaire pas à pas, et des quiz avec vies, combos, étoiles et XP, plus un défi chrono « converge ou diverge ? ». Chaque réponse est expliquée avec le théorème du cours. Style tableau noir et craie, avec une tortue qui avance sur le parcours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -113,6 +113,7 @@ button{font:inherit;color:inherit}
 .cards{display:grid;gap:14px}
 .lc{padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(242,238,227,.16);border-left:5px solid var(--dim)}
 .lc.k-def{border-left-color:var(--b)}.lc.k-thm,.lc.k-prop,.lc.k-lem{border-left-color:var(--y)}.lc.k-rem,.lc.k-ex,.lc.k-exo{border-left-color:var(--p)}
+.lc.k-td{border-left-color:#9be3b0;background:rgba(155,227,176,.05)}
 .lc .tag{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--dim);margin:0 0 2px}
 .lc .tag .ok{color:var(--y)}
 .lc h4{font:600 18px/1.4 Inter,sans-serif;color:#fff;margin:0 0 8px}
@@ -1364,6 +1365,284 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 * $\frac{a_{n+1}}{a_n}=\frac{|\alpha-(n+1)|\,|x|}{n+1}\to|x|<1$ : par D'Alembert $\sum a_n$ converge, donc $a_n\to0$ et l'écart tend vers 0.
 ~ $\frac{a_{n+1}}{a_n}\to|x|<1$, donc $a_n$ tend vers $|x|$. @@ D'Alembert donne la convergence de $\sum a_n$, et donc $a_n\to0$ (proposition 2.1.3).
 </script>
+<script type="text/plain" id="td">
+## L1
+# td | TD · Exercice 3 · Une suite qui ne converge pas
+. $u_0=u_1=1$ et $u_{n+2}=u_{n+1}+\frac{1}{u_n+u_{n+1}}$. Montrer que $u_n>0$, que $(u_n)$ est croissante, qu'elle ne converge pas, puis trouver sa limite.
+* a) Récurrence double : $u_0>0$ et $u_1>0$ ; si $u_n>0$ et $u_{n+1}>0$, alors $u_{n+2}=u_{n+1}+\frac{1}{u_n+u_{n+1}}>0$.
+* b) $u_{n+2}-u_{n+1}=\frac{1}{u_n+u_{n+1}}>0$ et $u_1-u_0=0$ : la suite est croissante.
+~ b) $u_{n+2}-u_{n+1}=u_n+u_{n+1}>0$, donc la suite est croissante. @@ La différence vaut l'inverse, $\frac{1}{u_n+u_{n+1}}$.
+* c) Par l'absurde : si $u_n\to l$, alors $l\ge u_0=1$ (suite croissante) et, en passant à la limite dans la relation, $l=l+\frac{1}{2l}$.
+* L'égalité $\frac{1}{2l}=0$ est impossible : contradiction, la suite ne converge pas.
+~ On en déduit $\frac{1}{2l}=0$, donc $l=0$. @@ $\frac{1}{2l}$ n'est jamais nul : l'équation n'a pas de solution, c'est une contradiction.
+* d) Croissante et non convergente, elle n'est pas majorée (théorème 1.1.2) : elle tend vers $+\infty$ (proposition 1.1.2).
+# td | TD · Exercice 5 · Moyennes arithmétique et géométrique
+. $0<a<b$, $u_0=a$, $v_0=b$, $u_{n+1}=\sqrt{u_nv_n}$ et $v_{n+1}=\frac{u_n+v_n}{2}$. Montrer que $(u_n)$ et $(v_n)$ convergent vers la même limite.
+* Si $0<u_n<v_n$ : $u_{n+1}=\sqrt{u_nv_n}>\sqrt{u_n^2}=u_n$ et $v_{n+1}=\frac{u_n+v_n}{2}<\frac{v_n+v_n}{2}=v_n$.
+* De plus $v_{n+1}-u_{n+1}=\frac{u_n+v_n-2\sqrt{u_nv_n}}{2}=\frac{(\sqrt{v_n}-\sqrt{u_n})^2}{2}>0$.
+~ De plus $v_{n+1}-u_{n+1}=\frac{(\sqrt{v_n}+\sqrt{u_n})^2}{2}>0$. @@ $u_n+v_n-2\sqrt{u_nv_n}$ est le carré de la différence $\sqrt{v_n}-\sqrt{u_n}$.
+* $P_0$ est vrai car $0<a<b$ ; par récurrence, $u_n<u_{n+1}<v_{n+1}<v_n$ pour tout $n$.
+* $(u_n)$ est croissante et majorée par $v_0=b$ ; $(v_n)$ est décroissante et minorée par $u_0=a$ : elles convergent vers $l$ et $l'$.
+~ $(u_n)$ est croissante, donc elle tend vers $+\infty$. @@ Elle est majorée par $b$ : croissante et majorée, elle converge.
+* En passant à la limite dans $v_{n+1}=\frac{u_n+v_n}{2}$ : $l'=\frac{l+l'}{2}$, donc $l=l'$.
+# td | TD · Exercice 6 a) · Somme des entiers
+. Calculer $S_1=\sum_{k=0}^{n}k$ en calculant de deux façons $\sum_{l=0}^{n}(n-l)$.
+* D'une part : $\sum_{l=0}^{n}(n-l)=\sum_{l=0}^{n}n-\sum_{l=0}^{n}l=n(n+1)-S_1$.
+~ D'une part : $\sum_{l=0}^{n}(n-l)=n^2-S_1$. @@ La somme compte $n+1$ termes ($l$ va de 0 à $n$) : $\sum_{l=0}^{n}n=n(n+1)$.
+* D'autre part, avec $k=n-l$, qui va de $n$ à 0 : $\sum_{l=0}^{n}(n-l)=\sum_{k=0}^{n}k=S_1$.
+* Donc $n(n+1)-S_1=S_1$, d'où $S_1=\frac{n(n+1)}{2}$.
+# td | TD · Exercice 7 · Suite récurrente
+. Étudier la convergence des suites vérifiant $u_{n+1}=\sqrt{1+u_n}$ (avec $u_0\ge-1$).
+* Si la suite converge vers $l$, alors $l=\sqrt{1+l}$, donc $l\ge0$ et $l^2-l-1=0$ : $l=\frac{1+\sqrt5}{2}$.
+~ La limite possible est $l=\frac{1-\sqrt5}{2}$. @@ Cette racine est négative, or $l=\sqrt{1+l}\ge0$.
+* $f(x)=\sqrt{1+x}$ est croissante, donc $u_{n+1}-u_n=f(u_n)-f(u_{n-1})$ a le signe de $u_n-u_{n-1}$ : la suite est monotone.
+* Si $u_0\le l$ : par récurrence $u_n\le l$ (car $f(l)=l$ et $f$ croissante) et $u_1\ge u_0$, donc la suite est croissante et majorée : elle converge vers $l$.
+* Si $u_0\ge l$ : de même la suite est décroissante et minorée par $l$, elle converge vers $l$.
+
+## L2
+# td | TD · Exercice 8 · Équivalent par le terme dominant
+. Trouver un équivalent simple de $u_n=n^2-5n\ln n+\frac{2}{\sqrt n}$ et de $v_n=\frac{3\sqrt n+1}{1+n^3}$.
+* $u_n=n^2\left(1-\frac{5\ln n}{n}+\frac{2}{n^{5/2}}\right)$, et la parenthèse tend vers 1 : $u_n\sim n^2$.
+~ $u_n\sim n^2-5n\ln n$. @@ C'est vrai mais pas simple : $5n\ln n=o(n^2)$, on ne garde que $n^2$.
+* $3\sqrt n+1\sim3\sqrt n$ et $1+n^3\sim n^3$.
+* Les quotients d'équivalents sont permis (proposition 1.2.4) : $v_n\sim\frac{3\sqrt n}{n^3}=\frac{3}{n^{5/2}}$.
+~ Donc $v_n\sim\frac{3}{n^{3/2}}$. @@ $\frac{\sqrt n}{n^3}=n^{\frac12-3}=n^{-5/2}$.
+# td | TD · Exercice 9 · Équivalents par DL
+. Trouver des équivalents de $\ln(n+1)-\ln n$, de $\sin\frac1n$ et de $1+e^{1/n^2}-2\cos\frac1n$.
+* $\ln(n+1)-\ln n=\ln\left(1+\frac1n\right)\sim\frac1n$, car $\ln(1+x)\sim x$ en 0 et $\frac1n\to0$.
+* De même $\sin\frac1n\sim\frac1n$.
+* $e^{1/n^2}=1+\frac{1}{n^2}+o\left(\frac{1}{n^2}\right)$ et $2\cos\frac1n=2-\frac{1}{n^2}+o\left(\frac{1}{n^2}\right)$.
+* Donc $1+e^{1/n^2}-2\cos\frac1n=\frac{2}{n^2}+o\left(\frac{1}{n^2}\right)\sim\frac{2}{n^2}$.
+~ Donc $1+e^{1/n^2}-2\cos\frac1n\sim1+1-2=0$. @@ On n'écrit jamais $\sim0$ : il faut pousser le DL jusqu'au premier terme non nul.
+# td | TD · Exercice 15 · Le signe passe aux équivalents
+. Si $u_n\sim v_n$ et si $v_n>0$ à partir d'un certain rang, montrer que $u_n>0$ à partir d'un certain rang.
+* La relation est symétrique : il existe $(\varepsilon_n)$ qui tend vers 0 avec $u_n=v_n(1+\varepsilon_n)$ à partir d'un rang.
+* Comme $\varepsilon_n\to0$, à partir d'un rang $|\varepsilon_n|<\frac12$, donc $1+\varepsilon_n>\frac12>0$.
+~ Comme $\varepsilon_n\to0$, on a $\varepsilon_n>0$ à partir d'un rang. @@ Une suite qui tend vers 0 peut rester négative : on a seulement $|\varepsilon_n|<\frac12$.
+* Donc $u_n=v_n(1+\varepsilon_n)>0$ à partir d'un rang, comme produit de deux nombres strictement positifs.
+# td | TD · Exercice 16 · Équivalentes mais pas la même monotonie
+. $u_n=\sqrt n$ et $v_n=\sqrt n+(-1)^n$ : montrer que $u_n\sim v_n$ et étudier leur monotonie.
+* $\frac{v_n}{u_n}=1+\frac{(-1)^n}{\sqrt n}\to1$, donc $u_n\sim v_n$.
+* $(u_n)$ est croissante.
+* $v_{2n+1}-v_{2n}=\sqrt{2n+1}-\sqrt{2n}-2<0$ et $v_{2n+2}-v_{2n+1}=\sqrt{2n+2}-\sqrt{2n+1}+2>0$ : $(v_n)$ n'est pas monotone.
+~ $(v_n)$ est croissante, comme toute suite équivalente à une suite croissante. @@ C'est justement ce que l'exercice réfute : l'équivalence ne conserve pas la monotonie.
+
+## L3
+# td | TD · Exercice 14 · Manipuler o et O
+. Peut-on déduire $Q_i$ de $P_i$ ? (P2) $u_n=O(n^2)$ donne-t-il $u_n=o(n^2)$ ? (P4) $u_n=O(n^2)$ donne-t-il $u_n=o(n^5)$ ? (P5) $u_n=o(n^2+n^3)$ donne-t-il $u_n=o(n^2)$ ? (P7) $u_n=n^2o(n^2)$ donne-t-il $u_n=o(n^4)$ ?
+* (P2) Non : $u_n=n^2$ est un $O(n^2)$ mais pas un $o(n^2)$.
+~ (P2) Oui : un $O$ est toujours un $o$. @@ C'est l'inverse : un $o$ est un $O$ (exercice 1 du cours), pas réciproquement.
+* (P4) Oui : $|u_n|\le Cn^2=n^5\cdot\frac{C}{n^3}$ et $\frac{C}{n^3}\to0$.
+* (P5) Non : $n^2+n^3\sim n^3$, donc $o(n^2+n^3)=o(n^3)$, et $u_n=n^{5/2}$ est un contre-exemple.
+~ (P5) Oui : $n^2$ fait partie de $n^2+n^3$. @@ C'est le terme dominant $n^3$ qui compte : $n^{5/2}=o(n^3)$ mais n'est pas un $o(n^2)$.
+* (P7) Oui : $u_n=n^2\cdot n^2\varepsilon_n=n^4\varepsilon_n$ avec $\varepsilon_n\to0$.
+# td | TD · Exercice 13 · Calculer avec des développements
+. $u_n=2+\frac3n-\frac{1}{n^3}+o\left(\frac{1}{n^3}\right)$ et $v_n=1-\frac1n-\frac{2}{n^2}+O\left(\frac{1}{n^4}\right)$. Calculer $a_n=u_n+v_n$ et $c_n=nu_n$ avec la meilleure précision.
+* $a_n=3+\frac2n-\frac{2}{n^2}-\frac{1}{n^3}+o\left(\frac{1}{n^3}\right)$, car $O\left(\frac{1}{n^4}\right)$ est un $o\left(\frac{1}{n^3}\right)$.
+~ $a_n=3+\frac2n-\frac{2}{n^2}-\frac{1}{n^3}+O\left(\frac{1}{n^4}\right)$. @@ La précision est limitée par le développement le moins précis : $o\left(\frac{1}{n^3}\right)$.
+* $c_n=nu_n=2n+3-\frac{1}{n^2}+o\left(\frac{1}{n^2}\right)$ : multiplier par $n$ fait perdre un ordre de précision.
+~ $c_n=2n+3-\frac{1}{n^2}+o\left(\frac{1}{n^3}\right)$. @@ $n\cdot o\left(\frac{1}{n^3}\right)=o\left(\frac{1}{n^2}\right)$.
+
+## L4
+# td | TD · Exercice 19 a) et b)
+. Étudier $\sum_{k\ge1}\frac{1}{3^k}$ et $\sum_{k\ge1}\ln\frac{k+1}{k}$.
+* $\sum_{k=1}^{n}\frac{1}{3^k}=\frac{\frac13-\frac{1}{3^{n+1}}}{1-\frac13}\to\frac12$ : la série converge et sa somme vaut $\frac12$.
+~ $\sum_{k=1}^{n}\frac{1}{3^k}\to\frac{1}{1-\frac13}=\frac32$. @@ Le premier terme est $\frac13$, pas 1 : $\frac{1/3}{2/3}=\frac12$.
+* $\ln\frac{k+1}{k}=\ln(k+1)-\ln k$ : par télescopie, $S_n=\ln(n+1)\to+\infty$, la série diverge.
+# td | TD · Exercice 19 c) · Télescopie
+. Étudier $\sum_{k\ge2}\frac{1}{k(k+1)}$.
+* $\frac{1}{k(k+1)}=\frac1k-\frac{1}{k+1}$.
+~ $\frac{1}{k(k+1)}=\frac1k+\frac{1}{k+1}$. @@ En réduisant au même dénominateur : $\frac1k-\frac{1}{k+1}=\frac{(k+1)-k}{k(k+1)}$.
+* Les termes se télescopent : $S_n=\sum_{k=2}^{n}\left(\frac1k-\frac{1}{k+1}\right)=\frac12-\frac{1}{n+1}$.
+* $S_n\to\frac12$ : la série converge et sa somme vaut $\frac12$.
+# td | TD · Exercice 20 · Somme des k/3^k
+. Avec $S_n=\sum_{k=0}^{n}\frac{k}{3^k}$, montrer que $3S_n=S_n-\frac{n}{3^n}+\sum_{t=1}^{n}\frac{1}{3^{t-1}}$ et en déduire la somme de la série.
+* $3S_n=\sum_{k=1}^{n}\frac{k}{3^{k-1}}=\sum_{t=0}^{n-1}\frac{t+1}{3^t}$, avec $t=k-1$.
+* $\sum_{t=0}^{n-1}\frac{t+1}{3^t}=\sum_{t=0}^{n-1}\frac{t}{3^t}+\sum_{t=0}^{n-1}\frac{1}{3^t}=S_n-\frac{n}{3^n}+\sum_{t=1}^{n}\frac{1}{3^{t-1}}$.
+* Donc $2S_n=\sum_{t=0}^{n-1}\frac{1}{3^t}-\frac{n}{3^n}=\frac{1-\frac{1}{3^n}}{1-\frac13}-\frac{n}{3^n}$.
+* Comme $\frac{n}{3^n}\to0$ et $\frac{1}{3^n}\to0$ : $2S_n\to\frac32$, la série converge et $\sum_{k=0}^{\infty}\frac{k}{3^k}=\frac34$.
+~ Donc la somme vaut $\frac32$. @@ C'est $2S_n$ qui tend vers $\frac32$ : la somme vaut $\frac34$.
+# td | TD · Exercice 21 · Somme d'une série convergente et d'une divergente
+. $\sum u_n$ converge. Montrer que $\sum(1+u_n)$ diverge, puis que si $\sum v_n$ diverge, $\sum(u_n+v_n)$ diverge.
+* $u_n\to0$ (proposition 2.1.3), donc $1+u_n\to1\neq0$ : $\sum(1+u_n)$ diverge.
+* Par l'absurde, si $\sum(u_n+v_n)$ convergeait, $\sum v_n=\sum\left((u_n+v_n)-u_n\right)$ convergerait (proposition 2.1.1).
+~ $\sum(u_n+v_n)=\sum u_n+\sum v_n=$ un réel $+\infty=+\infty$. @@ On ne peut pas couper la somme avant de savoir que les séries convergent, et une série divergente ne tend pas forcément vers $+\infty$.
+* C'est une contradiction : $\sum(u_n+v_n)$ diverge. Contre-exemple pour deux séries divergentes : $u_n=1$ et $v_n=-1$ divergent, mais $u_n+v_n=0$.
+
+## L5
+# td | TD · Exercice 23 a), e) et p)
+. Nature de $\sum\frac{n}{n^3+3n+1}$, de $\sum\sin\frac{1}{n^2}$ et de $\sum\left(\frac1n-\sin\frac1n\right)$.
+* a) Termes positifs et $\frac{n}{n^3+3n+1}\sim\frac{1}{n^2}$ : la série converge (Riemann avec $\alpha=2>1$).
+* e) $\frac{1}{n^2}\in]0;\pi[$ donc $\sin\frac{1}{n^2}>0$, et $\sin\frac{1}{n^2}\sim\frac{1}{n^2}$ : la série converge.
+* p) $\sin x=x-\frac{x^3}{6}+O(x^5)$, donc $\frac1n-\sin\frac1n=\frac{1}{6n^3}+O\left(\frac{1}{n^5}\right)\sim\frac{1}{6n^3}$.
+~ p) $\sin\frac1n\sim\frac1n$, donc $\frac1n-\sin\frac1n\sim0$. @@ On ne soustrait pas des équivalents : il faut un DL à l'ordre 3.
+* Ce terme est positif et équivalent à $\frac{1}{6n^3}$ : la série converge.
+# td | TD · Exercice 23 i) et n)
+. Nature de $\sum\frac{3+(-1)^n}{n}$ et de $\sum\sin\frac1n$.
+* i) $3+(-1)^n\ge2$, donc $\frac{3+(-1)^n}{n}\ge\frac2n\ge0$.
+~ i) $\frac{3+(-1)^n}{n}\sim\frac3n$. @@ $(-1)^n$ ne tend pas vers 0, le numérateur n'est équivalent à rien de simple : on encadre.
+* $\sum\frac2n$ diverge (série harmonique), donc $\sum\frac{3+(-1)^n}{n}$ diverge (théorème 2.2.1).
+* n) $\sin\frac1n>0$ et $\sin\frac1n\sim\frac1n$ : la série diverge.
+# td | TD · Exercice 27 · an et an/(1+an)
+. $a_n\ge0$ et $b_n=\frac{a_n}{1+a_n}$. Montrer que $\sum a_n$ et $\sum b_n$ ont la même nature.
+* $0\le b_n\le a_n$ : si $\sum a_n$ converge, $\sum b_n$ converge par comparaison.
+* Si $\sum b_n$ converge, $b_n\to0$, donc $b_n<1$ à partir d'un rang et $a_n=\frac{b_n}{1-b_n}$.
+~ Si $\sum b_n$ converge, on a $a_n\le b_n$, donc $\sum a_n$ converge. @@ C'est l'inverse : $b_n\le a_n$. Il faut exprimer $a_n$ en fonction de $b_n$.
+* Comme $b_n\to0$, $a_n=\frac{b_n}{1-b_n}\sim b_n$ avec $b_n\ge0$ : $\sum a_n$ converge (proposition 2.2.2).
+# td | TD · Exercice 28 · Carrés et racines
+. $\sum u_n$ est à termes positifs et converge. Nature de $\sum u_n^2$ et de $\sum\frac{\sqrt{u_n}}{n}$.
+* $u_n\to0$, donc à partir d'un rang $u_n\le1$ et $0\le u_n^2\le u_n$ : $\sum u_n^2$ converge.
+* Avec $|xy|\le\frac12(x^2+y^2)$ pour $x=\sqrt{u_n}$ et $y=\frac1n$ : $0\le\frac{\sqrt{u_n}}{n}\le\frac12\left(u_n+\frac{1}{n^2}\right)$.
+~ $\frac{\sqrt{u_n}}{n}\sim\frac{u_n}{n}$, donc la série converge. @@ Rien ne justifie cet équivalent ; l'inégalité donnée permet de majorer directement.
+* $\sum u_n$ et $\sum\frac{1}{n^2}$ convergent : $\sum\frac{\sqrt{u_n}}{n}$ converge par comparaison.
+
+## L6
+# td | TD · Exercice 23 o) · Une série de Riemann déguisée
+. Nature de $\sum\left(\frac12\right)^{\ln n}$.
+* $\left(\frac12\right)^{\ln n}=e^{-\ln n\ln2}=\frac{1}{n^{\ln2}}$.
+~ $\left(\frac12\right)^{\ln n}=\frac{1}{2^n}$. @@ L'exposant est $\ln n$, pas $n$ : on passe par l'exponentielle.
+* C'est une série de Riemann avec $\alpha=\ln2\approx0{,}69<1$ : elle diverge.
+# td | TD · Exercice 23 g) et h)
+. Nature de $\sum\frac{\ln n}{n^3}$ et de $\sum\frac{\sqrt n}{n^2+3n}$.
+* g) $\frac{\ln n}{n^3}=\frac{1}{n^2}\cdot\frac{\ln n}{n}$ et $\frac{\ln n}{n}\to0$ : $\frac{\ln n}{n^3}=o\left(\frac{1}{n^2}\right)$.
+* Termes positifs et $\sum\frac{1}{n^2}$ converge : $\sum\frac{\ln n}{n^3}$ converge (proposition 2.2.2).
+* h) $\frac{\sqrt n}{n^2+3n}\sim\frac{\sqrt n}{n^2}=\frac{1}{n^{3/2}}$, Riemann avec $\alpha=\frac32>1$ : la série converge.
+~ h) $\frac{\sqrt n}{n^2+3n}\sim\frac{1}{n^{1/2}}$ : la série diverge. @@ $\frac{n^{1/2}}{n^2}=n^{-3/2}$.
+# td | TD · Exercice 45 · Séries de Bertrand
+. $u_n=\frac{1}{n^\alpha\ln^\beta n}$, $\alpha'=\frac{1+\alpha}{2}$ et $v_n=\frac{1}{n^{\alpha'}}$.
+* a) Si $\alpha>1$ : $\frac{u_n}{v_n}=\frac{1}{n^{(\alpha-1)/2}\ln^\beta n}\to0$, donc $u_n=o(v_n)$.
+* Or $\alpha'>1$, donc $\sum v_n$ converge, et $\sum u_n$ (à termes positifs) converge.
+* b) Si $\alpha<1$ : $\frac{v_n}{u_n}=\frac{\ln^\beta n}{n^{(1-\alpha)/2}}\to0$, donc $v_n=o(u_n)$ ; $\alpha'<1$ donc $\sum v_n$ diverge, et $\sum u_n$ diverge.
+~ b) Si $\alpha<1$ : $v_n=o(u_n)$ et $\sum v_n$ diverge, donc $\sum u_n$ converge. @@ $u_n$ est plus gros que $v_n$ : si $\sum v_n$ diverge, $\sum u_n$ diverge aussi.
+* c) Si $\alpha=\beta=1$ : $\frac{1}{n\ln n}\ge\int_n^{n+1}\frac{dx}{x\ln x}$, donc $\sum_{n=2}^{N}\frac{1}{n\ln n}\ge\ln\ln(N+1)-\ln\ln2\to+\infty$ : la série diverge.
+
+## L7
+# td | TD · Exercices 33 a) et 34 c) · D'Alembert
+. Nature de $\sum\frac{n}{2^n}$ et de $\sum\frac{2^n}{n!}$.
+* $\frac{u_{n+1}}{u_n}=\frac{n+1}{2^{n+1}}\cdot\frac{2^n}{n}=\frac{n+1}{2n}\to\frac12<1$ : $\sum\frac{n}{2^n}$ converge.
+* $\frac{u_{n+1}}{u_n}=\frac{2^{n+1}}{(n+1)!}\cdot\frac{n!}{2^n}=\frac{2}{n+1}\to0<1$ : $\sum\frac{2^n}{n!}$ converge.
+~ $\frac{u_{n+1}}{u_n}=2$, donc $\sum\frac{2^n}{n!}$ diverge. @@ Les factorielles se simplifient aussi : $\frac{n!}{(n+1)!}=\frac{1}{n+1}$.
+# td | TD · Exercice 34 a) et i) · Cauchy
+. Nature de $\sum\left(\frac{1}{1+n}\right)^n$ et de $\sum\left(\frac{n+1}{2n+5}\right)^n$.
+* $\sqrt[n]{u_n}=\frac{1}{1+n}\to0<1$ : la première série converge.
+* $\sqrt[n]{u_n}=\frac{n+1}{2n+5}\to\frac12<1$ : la seconde converge.
+~ $\sqrt[n]{u_n}=\frac{n+1}{2n+5}\to1$ : on ne peut pas conclure. @@ Le quotient des termes de plus haut degré vaut $\frac{n}{2n}=\frac12$.
+# td | TD · Exercice 34 j) · n! sur n puissance n
+. Nature de $\sum\frac{n!}{n^n}$.
+* $\frac{u_{n+1}}{u_n}=\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}=\frac{n^n}{(n+1)^n}=\left(1+\frac1n\right)^{-n}$.
+* $\left(1+\frac1n\right)^n=e^{n\ln(1+1/n)}\to e$, donc $\frac{u_{n+1}}{u_n}\to\frac1e<1$.
+~ $\left(1+\frac1n\right)^n\to1$, on ne peut pas conclure. @@ C'est une forme indéterminée : $n\ln\left(1+\frac1n\right)\to1$, donc la limite vaut $e$.
+* Par le critère de D'Alembert, la série converge.
+# td | TD · Exercice 34 k) · Exposant n au carré
+. Nature de $\sum\left(1-\frac1n\right)^{n^2}$.
+* $\sqrt[n]{u_n}=\left(1-\frac1n\right)^n=e^{n\ln(1-1/n)}$.
+* $n\ln\left(1-\frac1n\right)\to-1$, donc $\sqrt[n]{u_n}\to\frac1e<1$ : la série converge (Cauchy).
+~ $\left(1-\frac1n\right)^n\to1$ : on ne peut pas conclure. @@ $\ln\left(1-\frac1n\right)\sim-\frac1n$, donc $n\ln\left(1-\frac1n\right)\to-1$.
+
+## L8
+# td | TD · Exercice 39 · Quand les équivalents trahissent
+. $u_n=\frac{(-1)^n}{\sqrt n}$ et $v_n=\frac{(-1)^n}{\sqrt n+(-1)^n}$.
+* a) $\left(\frac{1}{\sqrt n}\right)$ est positive, décroissante et tend vers 0 : $\sum u_n$ converge (séries alternées).
+* d) $\frac{v_n}{u_n}=\frac{\sqrt n}{\sqrt n+(-1)^n}\to1$ : $u_n\sim v_n$.
+* b) $v_{2n}+v_{2n+1}=\frac{1}{\sqrt{2n}+1}-\frac{1}{\sqrt{2n+1}-1}=\frac{\sqrt{2n+1}-\sqrt{2n}-2}{(\sqrt{2n}+1)(\sqrt{2n+1}-1)}\sim-\frac{2}{2n}=-\frac1n$.
+* c) $\sum(v_{2n}+v_{2n+1})$ est de signe constant et son terme est équivalent à $-\frac1n$ : elle diverge, donc $(S_{2n+1})$ diverge et $\sum v_n$ diverge.
+* e) Dans la proposition 2.2.2, l'hypothèse indispensable est la positivité des termes.
+~ e) L'hypothèse qui manque est $u_n\to0$. @@ Ici les deux suites tendent vers 0 : ce qui manque, c'est que les termes soient positifs.
+# td | TD · Exercice 40 · Convergence absolue ou séries alternées
+. Nature des séries de termes généraux $a_n=\frac{(-1)^n}{n^2}$ et $b_n=\sin\frac{(-1)^n}{n}$.
+* $|a_n|=\frac{1}{n^2}$ : $\sum a_n$ converge absolument, donc converge.
+* La fonction $\sin$ est impaire : $b_n=(-1)^n\sin\frac1n$.
+* $\left(\sin\frac1n\right)$ est positive, décroissante et tend vers 0 : $\sum b_n$ converge (série alternée).
+~ $|b_n|\sim\frac1n$, donc $\sum b_n$ diverge. @@ La série ne converge pas absolument, mais elle converge quand même : c'est une série alternée.
+
+## L9
+# td | TD · Exercice 43 · Carré de la série géométrique
+. Pour $|a|<1$, montrer avec le produit de Cauchy que $\frac{1}{(1-a)^2}=\sum_{n=0}^{\infty}(n+1)a^n$.
+* $\sum a^n$ converge absolument car $|a|<1$, et sa somme vaut $\frac{1}{1-a}$.
+* Produit de Cauchy : $c_n=\sum_{k=0}^{n}a^ka^{n-k}=\sum_{k=0}^{n}a^n=(n+1)a^n$.
+~ $c_n=a^n\cdot a^n=a^{2n}$. @@ Le produit de Cauchy somme tous les $a_kb_{n-k}$ : il y a $n+1$ termes, tous égaux à $a^n$.
+* Théorème 2.4.2 : $\sum(n+1)a^n$ converge et vaut $\frac{1}{1-a}\cdot\frac{1}{1-a}=\frac{1}{(1-a)^2}$.
+# td | TD · Exercice 44 · Produit de deux exponentielles
+. Montrer que $\sum\frac{a^n}{n!}$ converge, puis que $\left(\sum_{n=0}^{\infty}\frac{a^n}{n!}\right)\left(\sum_{n=0}^{\infty}\frac{b^n}{n!}\right)=\sum_{n=0}^{\infty}\frac{(a+b)^n}{n!}$.
+* Pour $a\neq0$ : $\left|\frac{a^{n+1}}{(n+1)!}\cdot\frac{n!}{a^n}\right|=\frac{|a|}{n+1}\to0$, donc la série converge absolument (D'Alembert).
+* Produit de Cauchy : $c_n=\sum_{k=0}^{n}\frac{a^k}{k!}\cdot\frac{b^{n-k}}{(n-k)!}=\frac{1}{n!}\sum_{k=0}^{n}\binom{n}{k}a^kb^{n-k}$.
+~ Produit de Cauchy : $c_n=\frac{a^n}{n!}\cdot\frac{b^n}{n!}$. @@ On ne multiplie pas terme à terme : $c_n$ somme les $a_kb_{n-k}$.
+* Binôme de Newton : $c_n=\frac{(a+b)^n}{n!}$, et le théorème 2.4.2 donne l'égalité.
+
+## L10
+# td | TD · Exercice 50 · x puissance n sur [0 ; 1]
+. Étudier la convergence simple de $g_n(x)=x^n$ sur $[0;1]$.
+* Pour $x\in[0;1[$, $x^n\to0$.
+* Pour $x=1$, $g_n(1)=1\to1$.
+* La limite simple vaut 0 sur $[0;1[$ et 1 en 1 : elle n'est pas continue, alors que chaque $g_n$ l'est (remarque 3.1.2).
+~ La limite simple est la fonction nulle sur $[0;1]$. @@ En $x=1$, $1^n=1$ ne tend pas vers 0.
+# td | TD · Exercice 51 · Convergence normale ou pas
+. Étudier sur $\mathbb{R}$ les séries de termes généraux $c_n(x)=\frac{\cos(nx)}{1+n^2}$ et $d_n(x)=\frac{x}{1+n^2}$.
+* $|c_n(x)|\le\frac{1}{1+n^2}$ pour tout $x$, et $\sum\frac{1}{1+n^2}$ converge : $\sum c_n$ converge normalement sur $\mathbb{R}$.
+* Pour $x$ fixé, $\sum\frac{x}{1+n^2}=x\sum\frac{1}{1+n^2}$ converge : $\sum d_n$ converge simplement sur $\mathbb{R}$.
+* Mais $\sup_{x\in\mathbb{R}}|d_n(x)|=+\infty$ : $d_n$ n'est pas bornée, il n'y a pas de convergence normale sur $\mathbb{R}$.
+~ $\sup_{x\in\mathbb{R}}|d_n(x)|=\frac{1}{1+n^2}$, donc la convergence est normale. @@ $x$ n'est pas borné sur $\mathbb{R}$ : $|d_n(x)|$ peut être aussi grand qu'on veut.
+* Sur $[-R;R]$ en revanche, $|d_n(x)|\le\frac{R}{1+n^2}$ : la convergence y est normale.
+# td | TD · Exercice 57 · Somme de n e puissance −nx
+. Étudier la série de fonctions $\sum ne^{-nx}$ et calculer sa somme $S$.
+* a) Si $x\le0$, $ne^{-nx}\ge n$ ne tend pas vers 0 : divergence. Si $x>0$ : $\frac{(n+1)e^{-(n+1)x}}{ne^{-nx}}\to e^{-x}<1$, convergence (D'Alembert). Donc $D=]0;+\infty[$.
+* b) Sur $[a;+\infty[$ avec $a>0$ : $|ne^{-nx}|\le ne^{-na}$, terme général d'une série convergente : convergence normale.
+~ b) La convergence est normale sur tout $]0;+\infty[$. @@ $\sup_{x>0}ne^{-nx}=n$ : ce n'est pas le terme d'une série convergente.
+* c) Une primitive de $ne^{-nx}$ est $-e^{-nx}$ ; on intègre terme à terme (proposition 3.2.5) : $F(x)=-\sum_{n\ge1}e^{-nx}=-\frac{e^{-x}}{1-e^{-x}}=-\frac{1}{e^x-1}$ est une primitive de $S$.
+* d) En dérivant : $S(x)=F'(x)=\frac{e^x}{(e^x-1)^2}$ sur $]0;+\infty[$.
+
+## L11
+# td | TD · Exercice 63 · Rayons de convergence
+. Rayon de convergence de $\sum2^nx^n$, $\sum\frac{x^n}{n!}$, $\sum n^nx^n$ et $\sum n^5x^n$.
+* $\sum2^nx^n=\sum(2x)^n$ est géométrique : elle converge si et seulement si $|2x|<1$, donc $R=\frac12$.
+~ $\sum(2x)^n$ converge si $|x|<2$, donc $R=2$. @@ Il faut $|2x|<1$, c'est-à-dire $|x|<\frac12$.
+* $\sum\frac{x^n}{n!}$ : le quotient vaut $\frac{|x|}{n+1}\to0$ pour tout $x$, donc $R=+\infty$.
+* $\sum n^nx^n$ : $\sqrt[n]{|n^nx^n|}=n|x|\to+\infty$ pour tout $x\neq0$, donc $R=0$.
+* $\sum n^5x^n$ : même rayon que $\sum x^n$ (proposition 3.3.4 appliquée cinq fois), donc $R=1$.
+# td | TD · Exercice 64 a) et c) · Calculer des sommes
+. Rayon et somme de $\sum_{n\ge1}\frac{x^n}{n}$ et de $\sum_{n\ge0}nx^n$.
+* Les deux ont le même rayon que $\sum x^n$ (proposition 3.3.4) : $R=1$.
+* On intègre $\frac{1}{1-t}=\sum_{n=0}^{\infty}t^n$ entre 0 et $x$ : $\sum_{n\ge1}\frac{x^n}{n}=-\ln(1-x)$.
+* On dérive $\frac{1}{1-x}=\sum_{n=0}^{\infty}x^n$ terme à terme : $\frac{1}{(1-x)^2}=\sum_{n=1}^{\infty}nx^{n-1}$.
+~ On dérive : $\frac{1}{(1-x)^2}=\sum_{n=0}^{\infty}nx^n$. @@ La dérivée de $x^n$ est $nx^{n-1}$, pas $nx^n$.
+* On multiplie par $x$ : $\sum_{n=0}^{\infty}nx^n=\frac{x}{(1-x)^2}$ sur $]-1;1[$.
+# td | TD · Exercice 68 · Au bord de l'intervalle
+. $\sum x^n$, $\sum\frac{x^n}{n}$ et $\sum\frac{x^n}{n^2}$ ont pour rayon 1. Que se passe-t-il en $x=1$ et en $x=-1$ ?
+* $\sum x^n$ : en $\pm1$, le terme général ne tend pas vers 0, la série diverge aux deux bords.
+* $\sum\frac{x^n}{n}$ : en 1, c'est la série harmonique, qui diverge ; en $-1$, c'est la série alternée $\sum\frac{(-1)^n}{n}$, qui converge.
+~ $\sum\frac{x^n}{n}$ diverge aussi en $-1$, car $\left|\frac{(-1)^n}{n}\right|=\frac1n$. @@ Pas de convergence absolue, mais la série alternée converge (proposition 2.4.2).
+* $\sum\frac{x^n}{n^2}$ : en $\pm1$, $\left|\frac{x^n}{n^2}\right|=\frac{1}{n^2}$, la série converge absolument aux deux bords.
+* Au bord de l'intervalle, tout peut donc arriver (définition 3.3.2).
+
+## L12
+# td | TD · Exercice 73 · DSE de 1/(1+x²) et de arctan
+. Développer en série entière $\frac{1}{1+x^2}$ et $\arctan x$.
+* Pour $|u|<1$ : $\frac{1}{1+u}=\sum_{n=0}^{\infty}(-1)^nu^n$ ; avec $u=x^2$, $\frac{1}{1+x^2}=\sum_{n=0}^{\infty}(-1)^nx^{2n}$ sur $]-1;1[$.
+~ Avec $u=x^2$ : $\frac{1}{1+x^2}=\sum_{n=0}^{\infty}(-1)^nx^n$. @@ On remplace $u$ par $x^2$ : les puissances deviennent $x^{2n}$.
+* $\arctan$ est la primitive de $\frac{1}{1+x^2}$ qui s'annule en 0 ; on intègre terme à terme (proposition 3.3.11).
+* $\arctan x=\sum_{n=0}^{\infty}\frac{(-1)^n}{2n+1}x^{2n+1}$ sur $]-1;1[$.
+# td | TD · Exercice 73 · e puissance 2x, ch et ln(1+x)
+. Développer en série entière $e^{2x}$, $\operatorname{ch}x$ et $\ln(1+x)$.
+* $e^{2x}=\sum_{n=0}^{\infty}\frac{(2x)^n}{n!}=\sum_{n=0}^{\infty}\frac{2^n}{n!}x^n$ sur $\mathbb{R}$.
+* $\operatorname{ch}x=\frac{e^x+e^{-x}}{2}$ : les termes impairs s'annulent, donc $\operatorname{ch}x=\sum_{n=0}^{\infty}\frac{x^{2n}}{(2n)!}$ sur $\mathbb{R}$.
+~ $\operatorname{ch}x=\sum_{n=0}^{\infty}\frac{x^n}{n!}$. @@ C'est l'exponentielle : dans $\frac{e^x+e^{-x}}{2}$, les puissances impaires se compensent.
+* En remplaçant $x$ par $-x$ dans $\ln(1-x)=-\sum_{n\ge1}\frac{x^n}{n}$ : $\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}x^n$ sur $]-1;1[$.
+# td | TD · Exercice 74 · Calculer une somme avec une série entière
+. Calculer $S=\sum_{n=2}^{\infty}\frac{1}{n(n-1)2^n}$.
+* $\frac{1}{n(n-1)}=\frac{1}{n-1}-\frac1n$.
+* Pour $|x|<1$ : $\sum_{n\ge2}\frac{x^n}{n-1}=x\sum_{m\ge1}\frac{x^m}{m}=-x\ln(1-x)$ et $\sum_{n\ge2}\frac{x^n}{n}=-\ln(1-x)-x$.
+* Donc $f(x)=\sum_{n\ge2}\frac{x^n}{n(n-1)}=-x\ln(1-x)+\ln(1-x)+x=(1-x)\ln(1-x)+x$.
+~ Donc $f(x)=-x\ln(1-x)-\ln(1-x)-x$. @@ On soustrait $\sum\frac{x^n}{n}=-\ln(1-x)-x$ : les deux signes changent.
+* $S=f\left(\frac12\right)=\frac12\ln\frac12+\frac12=\frac{1-\ln2}{2}$.
+# td | TD · Exercice 79 · Suite de Fibonacci
+. $a_0=a_1=1$, $a_{n+2}=a_n+a_{n+1}$ et $f(x)=\sum a_nx^n$. Calculer $f$.
+* a) Par récurrence double, $a_n\le3^n$ : c'est vrai pour $n=0,1$, et $a_{n+2}\le3^n+3^{n+1}\le3^{n+2}$.
+* b) $|a_nx^n|\le|3x|^n$ : pour $|x|<\frac13$ la série converge, donc $R\ge\frac13>0$.
+~ b) $a_n\le3^n$ donne $R\le\frac13$. @@ Une majoration de $a_n$ donne une minoration du rayon.
+* c) $xf(x)+x^2f(x)=a_0x+\sum_{n\ge2}(a_{n-1}+a_{n-2})x^n=x+\sum_{n\ge2}a_nx^n=f(x)-1$, car $a_0=a_1$.
+* d) Donc $f(x)(1-x-x^2)=1$ et $f(x)=\frac{1}{1-x-x^2}$.
+~ d) Donc $f(x)=\frac{1}{1+x+x^2}$. @@ On isole $f$ dans $f=1+xf+x^2f$ : $f(1-x-x^2)=1$.
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script>window.katex||document.write('<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"><\/script>')</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -1389,11 +1668,11 @@ const BOSS=LV.find(l=>l.id==='boss'),STEPS=LV.filter(l=>l!==BOSS);
 
 // Lecture du cours : fiches, énoncés et démonstrations guidées
 const TX=v=>v.replace(/\\tfrac/g,'\\frac').replace(/\$([^$]+)\$/g,(m,x)=>'$\\displaystyle '+x.replace(/^\\displaystyle\s*/,'')+'$');
-const KIND={def:'Définition',thm:'Théorème',prop:'Proposition',lem:'Lemme',rem:'Remarque',ex:'Exemple',exo:'Exercice'};
+const KIND={def:'Définition',thm:'Théorème',prop:'Proposition',lem:'Lemme',rem:'Remarque',ex:'Exemple',exo:'Exercice',td:'Feuille de TD'};
 {let lv,c;
-for(const line of $('#cours').textContent.split('\n')){
+for(const line of ($('#cours').textContent+'\n'+$('#td').textContent).split('\n')){
   const l=line.trim();if(!l)continue;
-  if(l.startsWith('##')){lv=STEPS.find(s=>s.id===l.slice(2).trim());lv.cards=[];continue}
+  if(l.startsWith('##')){lv=STEPS.find(s=>s.id===l.slice(2).trim());lv.cards=lv.cards||[];continue}
   const k=l[0],v=l.slice(1).trim();
   if(k==='#'){const i=v.indexOf('|');c={kind:v.slice(0,i).trim(),title:TX(v.slice(i+1).trim()),txt:[],steps:[]};c.key=lv.id+'.'+lv.cards.length;lv.cards.push(c)}
   else if(k==='.')c.txt.push(TX(v));
@@ -1401,7 +1680,9 @@ for(const line of $('#cours').textContent.split('\n')){
   else if(k==='~'){const[t,why]=v.split(' @@ ');c.steps[c.steps.length-1].bad.push({t:TX(t),why:TX(why||'')})}
 }}
 for(const l of STEPS)l.cards=l.cards||[];
-const proofsOf=l=>l.cards.filter(c=>c.steps.length);
+const proofsOf=l=>l.cards.filter(c=>c.steps.length&&c.kind!=='td');
+const tdOf=l=>l.cards.filter(c=>c.kind==='td');
+const famOf=c=>{const l=STEPS.find(s=>s.cards.includes(c));return c.kind==='td'?tdOf(l):proofsOf(l)};
 
 // État
 const KEY='quete-series-v1';
@@ -1417,6 +1698,7 @@ const nextStep=()=>{const i=STEPS.findIndex(l=>!S.stars[l.id]);return i>=0?i:STE
 const starStr=n=>'<span class="st" aria-label="'+n+' étoile'+(n>1?'s':'')+' sur 3">'+[0,1,2].map(i=>`<i class="${i<n?'on':''}">★</i>`).join('')+'</span>';
 const mult=()=>R.streak>=4?3:R.streak>=2?2:1;
 const demoDone=l=>proofsOf(l).filter(c=>S.proofs[c.key]).length;
+const tdDone=l=>tdOf(l).filter(c=>S.proofs[c.key]).length;
 
 const TURTLE=`<svg class="turtle" viewBox="0 0 130 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 50Q22 12 60 12Q98 12 102 50Z"/><path d="M38 50L44 30L60 23L76 30L82 50M44 30L60 37L76 30M60 37V50"/><path d="M102 44Q108 40 112 36"/><circle cx="117" cy="32" r="9"/><path d="M30 50v11h9M78 50v11h9M18 47l-9 5"/></g><circle cx="120" cy="30" r="1.8" fill="currentColor"/></svg>`;
 const HERO=`<div class="fig"><svg class="sq" viewBox="-4 -4 208 208" role="img" aria-label="Un carré découpé en 1/2, 1/4, 1/8, 1/16… : la somme vaut 1">
@@ -1430,32 +1712,34 @@ home(){
   const nx=nextStep();
   app.innerHTML=`<section class="hero"><div>
   <h1>La quête des séries</h1>
-  <p class="lead">Ton cours de L2 en 12 étapes : suites, séries numériques, séries de fonctions et séries entières. Chaque étape commence par la leçon et ses démonstrations à refaire pas à pas, puis un quiz : trois vies, et les bonnes réponses enchaînées multiplient les points.</p>
+  <p class="lead">Ton cours de L2 en 12 étapes : suites, séries numériques, séries de fonctions et séries entières. Chaque étape commence par la leçon, ses démonstrations et des exercices de la feuille de TD à refaire pas à pas, puis un quiz : trois vies, et les bonnes réponses enchaînées multiplient les points.</p>
   <div class="stats"><div><b>${S.xp}</b><span>XP · ${rank()}</span></div><div><b>${totalStars()}/${STEPS.length*3}</b><span>étoiles</span></div><div><b>${S.best}</b><span>record du défi chrono</span></div></div>
   <div class="row"><button class="btn" data-go="recap" data-i="${Math.max(nx,0)}">${nx<0?'Tout est à 3 étoiles : rejouer l\'étape 1':'Continuer : étape '+(nx+1)}</button><button class="btn ghost" data-go="boss">Défi chrono</button></div>
   </div>${HERO}</section>
-  <section class="map"><h2>Le parcours</h2><ol class="steps">${STEPS.map((l,i)=>`<li><button class="stp${i===nx?' cur':''}${S.stars[l.id]?' done':''}" data-go="recap" data-i="${i}"><span class="num">${i+1}</span><span class="tt">${esc(l.title)}</span><span class="sub">${esc(l.sub)} · ${l.qs.length} questions</span><span class="sub dm">Démonstrations : ${demoDone(l)}/${proofsOf(l).length}</span>${starStr(S.stars[l.id]||0)}${i===nx?TURTLE:''}</button></li>`).join('')}</ol>
+  <section class="map"><h2>Le parcours</h2><ol class="steps">${STEPS.map((l,i)=>`<li><button class="stp${i===nx?' cur':''}${S.stars[l.id]?' done':''}" data-go="recap" data-i="${i}"><span class="num">${i+1}</span><span class="tt">${esc(l.title)}</span><span class="sub">${esc(l.sub)} · ${l.qs.length} questions</span><span class="sub dm">Démonstrations : ${demoDone(l)}/${proofsOf(l).length} · TD : ${tdDone(l)}/${tdOf(l).length}</span>${starStr(S.stars[l.id]||0)}${i===nx?TURTLE:''}</button></li>`).join('')}</ol>
   <div class="extra"><button class="card boss" data-go="boss"><span class="tt">Défi chrono : converge ou diverge ?</span><span class="sub">60 secondes, ${BOSS.qs.length} séries tirées du cours et des TD. Une erreur coûte 5 secondes. Record : ${S.best}</span></button>
   <button class="card" data-go="errs" ${S.errs.length?'':'disabled'}><span class="tt">Revoir mes erreurs</span><span class="sub">${S.errs.length?S.errs.length+' question'+(S.errs.length>1?'s':'')+' à retravailler. Une bonne réponse la retire de la liste.':'Aucune erreur enregistrée pour l\'instant.'}</span></button></div></section>`;
 },
 recap(){
-  const l=STEPS[sel],P=proofsOf(l),nq=Math.min(8,l.qs.length);
+  const l=STEPS[sel],P=proofsOf(l),T=tdOf(l),nq=Math.min(8,l.qs.length),first=F=>l.cards.indexOf(F.find(c=>!S.proofs[c.key])||F[0]);
+  const card=(c,i)=>{const td=c.kind==='td',ok=S.proofs[c.key];return`<article class="lc k-${c.kind}"><p class="tag">${KIND[c.kind]||''}${ok?` · <span class="ok">${td?'résolu':'démontré'} ✓</span>`:''}</p><h4>${esc(c.title)}</h4>${c.txt.map(t=>`<p>${esc(t)}</p>`).join('')}${c.steps.length?`<button class="btn ${ok?'ghost ':''}sm" data-go="proof" data-i="${i}">${td?(ok?'Refaire l\'exercice':'Résoudre pas à pas'):(ok?'Refaire la démonstration':'Démontrer pas à pas')} (${c.steps.length} étapes)</button>`:''}</article>`};
   app.innerHTML=`<section class="panel lesson"><p class="kick">Étape ${sel+1} sur ${STEPS.length} · ${esc(l.sub)}</p><h2>Leçon : ${esc(l.title)}</h2>
-  <p class="lead">Lis le cours, refais les démonstrations, puis passe au quiz. Démonstrations faites : <b>${demoDone(l)}/${P.length}</b>.</p>
-  <div class="row top"><button class="btn" data-go="play">Passer au quiz (${nq} questions)</button>${P.length?`<button class="btn ghost" data-go="proof" data-i="${l.cards.indexOf(P.find(c=>!S.proofs[c.key])||P[0])}">Faire une démonstration</button>`:''}</div>
+  <p class="lead">Lis le cours, refais les démonstrations et les exercices de TD, puis passe au quiz. Démonstrations faites : <b>${demoDone(l)}/${P.length}</b> · exercices de TD résolus : <b>${tdDone(l)}/${T.length}</b>.</p>
+  <div class="row top"><button class="btn" data-go="play">Passer au quiz (${nq} questions)</button>${P.length?`<button class="btn ghost" data-go="proof" data-i="${first(P)}">Faire une démonstration</button>`:''}${T.length?`<button class="btn ghost" data-go="proof" data-i="${first(T)}">Faire un exercice de TD</button>`:''}</div>
   <h3>L'essentiel</h3><ul class="recap">${l.recap.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
-  <h3>Le cours</h3><div class="cards">${l.cards.map((c,i)=>`<article class="lc k-${c.kind}"><p class="tag">${KIND[c.kind]||''}${S.proofs[c.key]?' · <span class="ok">démontré ✓</span>':''}</p><h4>${esc(c.title)}</h4>${c.txt.map(t=>`<p>${esc(t)}</p>`).join('')}${c.steps.length?`<button class="btn ${S.proofs[c.key]?'ghost ':''}sm" data-go="proof" data-i="${i}">${S.proofs[c.key]?'Refaire la démonstration':'Démontrer pas à pas'} (${c.steps.length} étapes)</button>`:''}</article>`).join('')}</div>
+  <h3>Le cours</h3><div class="cards">${l.cards.map((c,i)=>c.kind==='td'?'':card(c,i)).join('')}</div>
+  ${T.length?`<h3>Exercices de la feuille de TD</h3><div class="cards">${l.cards.map((c,i)=>c.kind==='td'?card(c,i):'').join('')}</div>`:''}
   <div class="row"><button class="btn" data-go="play">Passer au quiz (${nq} questions)</button><button class="btn ghost" data-go="home">Retour au parcours</button></div></section>`;
 },
 proof(){
-  const l=STEPS[R.lv],c=l.cards[R.ci],st=c.steps,cur=st[R.k],P=proofsOf(l),nx=P[P.indexOf(c)+1];
+  const l=STEPS[R.lv],c=l.cards[R.ci],st=c.steps,cur=st[R.k],P=famOf(c),nx=P[P.indexOf(c)+1],td=c.kind==='td';
   app.innerHTML=`<section class="play pf"><div class="hud"><button class="btn ghost sm" data-go="recap" data-i="${R.lv}">Retour à la leçon</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${st.length}" aria-valuenow="${R.k}"><i style="width:${R.k/st.length*100}%"></i></div><span class="pts">étape ${Math.min(R.k+1,st.length)} sur ${st.length}</span></div>
-  <p class="kick">Démonstration · leçon ${R.lv+1} · ${esc(l.title)}</p><h2 class="pt">${esc(c.title)}</h2>
+  <p class="kick">${td?'Exercice de TD':'Démonstration'} · leçon ${R.lv+1} · ${esc(l.title)}</p><h2 class="pt">${esc(c.title)}</h2>
   <div class="stmt">${c.txt.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
-  <h3>Preuve</h3><ol class="steps-pf">${st.slice(0,R.k).map(s=>`<li>${esc(s.t)}</li>`).join('')}</ol>
+  <h3>${td?'Correction':'Preuve'}</h3><ol class="steps-pf">${st.slice(0,R.k).map(s=>`<li>${esc(s.t)}</li>`).join('')}</ol>
   ${R.k<st.length?(cur.bad.length?`<p class="ask">Quelle est l'étape suivante ?</p><div class="opts one">${R.opts.map((o,i)=>{const t=o<0?cur.t:cur.bad[o].t,tried=R.tried.includes(i);return`<button class="opt${tried?' bad':''}" data-pf="${i}" ${tried?'disabled':''}><kbd>${'ABCD'[i]}</kbd><span>${esc(t)}</span></button>`}).join('')}</div>${R.why?`<div class="fb lose" role="status"><b>Pas tout à fait.</b><p>${esc(R.why)}</p></div>`:''}`
-  :`<div class="row"><button class="btn" data-go="pnext">Étape suivante</button></div>`)+`<p class="giveup"><button class="lnk" data-go="pall">Je bloque : voir toute la preuve</button></p>`
-  :`<div class="fb ${R.peek?'lose':'win'}" role="status"><b>${R.peek?'Preuve affichée':'CQFD ∎'}${R.gain?' +'+R.gain+' XP':''}</b><p>${R.peek?'Relis-la, puis refais-la toi-même pour la valider.':R.errs?R.errs+' mauvais choix pendant la preuve. Refais-la plus tard pour la fixer.':'Aucune erreur : démonstration maîtrisée.'}</p><div class="row">${nx?`<button class="btn" data-go="proof" data-i="${l.cards.indexOf(nx)}">Démonstration suivante</button>`:`<button class="btn" data-go="play">Passer au quiz</button>`}<button class="btn ghost" data-go="recap" data-i="${R.lv}">Retour à la leçon</button></div></div>`}
+  :`<div class="row"><button class="btn" data-go="pnext">Étape suivante</button></div>`)+`<p class="giveup"><button class="lnk" data-go="pall">Je bloque : voir ${td?'toute la correction':'toute la preuve'}</button></p>`
+  :`<div class="fb ${R.peek?'lose':'win'}" role="status"><b>${R.peek?(td?'Correction affichée':'Preuve affichée'):(td?'Exercice résolu ✓':'CQFD ∎')}${R.gain?' +'+R.gain+' XP':''}</b><p>${R.peek?(td?'Relis-la, puis refais l\'exercice toi-même pour le valider.':'Relis-la, puis refais-la toi-même pour la valider.'):R.errs?R.errs+' mauvais choix en route. Refais-'+(td?'le':'la')+' plus tard pour '+(td?'le':'la')+' fixer.':(td?'Aucune erreur : exercice maîtrisé.':'Aucune erreur : démonstration maîtrisée.')}</p><div class="row">${nx?`<button class="btn" data-go="proof" data-i="${l.cards.indexOf(nx)}">${td?'Exercice suivant':'Démonstration suivante'}</button>`:`<button class="btn" data-go="play">Passer au quiz</button>`}<button class="btn ghost" data-go="recap" data-i="${R.lv}">Retour à la leçon</button></div></div>`}
   </section>`;
 },
 quiz(){
