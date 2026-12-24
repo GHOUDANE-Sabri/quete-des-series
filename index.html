@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La quête des séries</title>
-<meta name="claude:search" content="Jeu de révision de mathématiques de L2 avec deux matières, au choix par un onglet : suites et séries, et algèbre linéaire. Chaque matière a 12 étapes avec le cours complet, des démonstrations guidées et des exercices de TD corrigés à refaire pas à pas, des quiz avec vies, combos, étoiles et XP, et un défi chrono (« converge ou diverge ? », « diagonalisable ou pas ? »). Style tableau noir et craie, avec une tortue qui avance sur le parcours.">
+<meta name="claude:search" content="Jeu de révision de mathématiques de L2 avec deux matières, au choix par un onglet : suites et séries, et algèbre linéaire. Chaque matière a 12 étapes avec le cours complet, des démonstrations et des exercices de TD à rédiger soi-même avec un clavier maths, puis à faire corriger, des quiz avec vies, combos, étoiles et XP, et un défi chrono (« converge ou diverge ? », « diagonalisable ou pas ? »). Style tableau noir et craie, avec une tortue qui avance sur le parcours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -141,6 +141,37 @@ button{font:inherit;color:inherit}
 .ask{font-weight:600;color:var(--y);margin:14px 0 10px}
 .opts.one{grid-template-columns:minmax(0,1fr)}
 .pf .opt{line-height:1.8}
+.steps-pf.still li{animation:none;overflow-x:auto;overflow-y:hidden}
+label.ask{display:block}
+.fb.mid{border-color:var(--b);background:rgba(154,215,255,.08)}
+.fb.mid>b{color:var(--b)}
+.fb h4{font:600 17px/1.4 Inter,sans-serif;color:#fff;margin:18px 0 6px}
+.fb .note,.prev .note{font-size:14px;color:var(--dim)}
+.fb summary,.aide summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px;color:var(--dim)}
+.kb{border:2px solid rgba(242,238,227,.3);border-bottom:0;border-radius:14px 14px 0 0;background:rgba(0,0,0,.22);padding:8px}
+.kbt{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.kb button{cursor:pointer;min-height:44px;border:0;border-radius:9px;background:rgba(242,238,227,.13);color:var(--ch);font:500 17px/1.1 Inter,"Cambria Math",sans-serif;padding:0 10px;touch-action:manipulation}
+.kb button:hover{background:rgba(242,238,227,.24)}
+.kbt button{background:transparent;font-size:15px;font-weight:600}
+.kbt button[aria-pressed="true"]{background:var(--y);color:var(--ink)}
+.kbk{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;max-height:212px;overflow-y:auto}
+.kbk.wide{display:flex;flex-wrap:wrap}.kbk.wide button{font-size:15px}
+.kbk .nx{grid-column:span 2;font-size:14px;font-weight:600;background:rgba(154,215,255,.2)}
+#red{display:block;width:100%;resize:vertical;min-height:220px;padding:14px 16px;border:2px solid rgba(242,238,227,.3);border-radius:0 0 14px 14px;background:rgba(0,0,0,.28);color:#fff;font:400 17px/1.7 Inter,"Cambria Math",sans-serif}
+#red::placeholder{color:var(--dim)}
+.aide{font-size:15px;color:var(--dim)}.aide code{color:var(--y);white-space:nowrap}
+.prevt{font-weight:600;color:var(--dim);margin:10px 0 6px}
+.prev{padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.05);min-height:56px;overflow-x:auto;overflow-wrap:anywhere}
+.prev p{margin:0 0 6px;line-height:2}
+.pts-l,.self{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.pts-l li,.self li{padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.2);overflow-x:auto}
+.pts-l .ok strong{color:var(--y)}.pts-l .ko strong{color:var(--p)}
+.pts-l p{margin:4px 0 0}
+.pts-l blockquote{margin:4px 0;padding-left:12px;border-left:3px solid rgba(242,238,227,.3);color:var(--dim)}
+.self label{display:flex;gap:12px;cursor:pointer;line-height:1.9}
+.self input{flex:none;width:24px;height:24px;margin-top:4px;accent-color:var(--y)}
+.self em{display:block;font-style:normal;font-size:14px;color:var(--p)}.self em.yes{color:var(--y)}
+.cpa{display:block;width:100%;height:120px;margin-top:8px}
 .giveup{margin:16px 0 0}
 .lnk{background:none;border:0;padding:4px 0;cursor:pointer;color:var(--dim);text-decoration:underline;font-size:14px}
 .lnk:hover{color:var(--ch)}
@@ -1917,6 +1948,7 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 = Piège : pour $\begin{pmatrix}1&1\\0&2\end{pmatrix}$, « diagonale + reste » ne commute pas. Cette matrice a deux valeurs propres distinctes : elle est diagonalisable, et sa partie nilpotente est nulle.
 </script>
 <script src="algebre.js"></script>
+<script src="redaction.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2024,7 +2056,7 @@ function useSubj(id){
   subj=id;SB=SUBJ[id];KEY=SB.key;
   ({LV,QS,BOSS,STEPS}=SB.data||(SB.data=parse(SB.sfx)));
   for(const k in S)delete S[k];
-  Object.assign(S,{stars:{},xp:0,best:0,errs:[],proofs:{}});load();
+  Object.assign(S,{stars:{},xp:0,best:0,errs:[],proofs:{},drafts:{}});load();
   $('#lgb').textContent=SB.logo;$('#lgt').textContent=SB.name;$('#ft').textContent=SB.foot;document.title=SB.name;
   document.querySelectorAll('[data-subj]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.subj===id)));
   try{localStorage.setItem('quete-subject',id)}catch(e){}
@@ -2040,7 +2072,7 @@ home(){
   const nx=nextStep();
   app.innerHTML=`<section class="hero"><div>
   <h1>${esc(SB.name)}</h1>
-  <p class="lead">${SB.lead} Chaque étape commence par la leçon, avec une démonstration modèle entièrement rédigée, puis des démonstrations et des exercices de la feuille de TD à refaire pas à pas, puis un quiz : trois vies, et les bonnes réponses enchaînées multiplient les points.</p>
+  <p class="lead">${SB.lead} Chaque étape commence par la leçon, avec une démonstration modèle entièrement rédigée, puis des démonstrations et des exercices de la feuille de TD à rédiger toi-même et à faire corriger, puis un quiz : trois vies, et les bonnes réponses enchaînées multiplient les points.</p>
   <div class="stats"><div><b>${S.xp}</b><span>XP · ${rank()}</span></div><div><b>${totalStars()}/${STEPS.length*3}</b><span>étoiles</span></div><div><b>${S.best}</b><span>record du défi chrono</span></div></div>
   <div class="row"><button class="btn" data-go="recap" data-i="${Math.max(nx,0)}">${nx<0?'Tout est à 3 étoiles : rejouer l\'étape 1':'Continuer : étape '+(nx+1)}</button><button class="btn ghost" data-go="boss">Défi chrono</button></div>
   </div>${SB.hero}</section>
@@ -2050,9 +2082,9 @@ home(){
 },
 recap(){
   const l=STEPS[sel],P=proofsOf(l),T=tdOf(l),nq=Math.min(8,l.qs.length),first=F=>l.cards.indexOf(F.find(c=>!S.proofs[c.key])||F[0]);
-  const card=(c,i)=>{const td=c.kind==='td',ok=S.proofs[c.key];return`<article class="lc k-${c.kind}"><p class="tag">${KIND[c.kind]||''}${ok?` · <span class="ok">${td?'résolu':'démontré'} ✓</span>`:''}</p><h4>${esc(c.title)}</h4>${c.txt.map(t=>`<p>${esc(t)}</p>`).join('')}${c.steps.length?`<button class="btn ${ok?'ghost ':''}sm" data-go="proof" data-i="${i}">${td?(ok?'Refaire l\'exercice':'Résoudre pas à pas'):(ok?'Refaire la démonstration':'Démontrer pas à pas')} (${c.steps.length} étapes)</button>`:''}</article>`};
+  const card=(c,i)=>{const td=c.kind==='td',ok=S.proofs[c.key];return`<article class="lc k-${c.kind}"><p class="tag">${KIND[c.kind]||''}${ok?` · <span class="ok">${td?'résolu':'démontré'} ✓</span>`:''}</p><h4>${esc(c.title)}</h4>${c.txt.map(t=>`<p>${esc(t)}</p>`).join('')}${c.steps.length?`<button class="btn ${ok?'ghost ':''}sm" data-go="proof" data-i="${i}">${td?(ok?'Refaire l\'exercice':'Rédiger la solution'):(ok?'Refaire la démonstration':'Rédiger la démonstration')}</button>`:''}</article>`};
   app.innerHTML=`<section class="panel lesson"><p class="kick">Étape ${sel+1} sur ${STEPS.length} · ${esc(l.sub)}</p><h2>Leçon : ${esc(l.title)}</h2>
-  <p class="lead">Lis le cours, refais les démonstrations et les exercices de TD, puis passe au quiz. Démonstrations faites : <b>${demoDone(l)}/${P.length}</b> · exercices de TD résolus : <b>${tdDone(l)}/${T.length}</b>.</p>
+  <p class="lead">Lis le cours, rédige toi-même les démonstrations et les exercices de TD, fais-les corriger, puis passe au quiz. Démonstrations faites : <b>${demoDone(l)}/${P.length}</b> · exercices de TD résolus : <b>${tdDone(l)}/${T.length}</b>.</p>
   <div class="row top"><button class="btn" data-go="play">Passer au quiz (${nq} questions)</button>${P.length?`<button class="btn ghost" data-go="proof" data-i="${first(P)}">Faire une démonstration</button>`:''}${T.length?`<button class="btn ghost" data-go="proof" data-i="${first(T)}">Faire un exercice de TD</button>`:''}</div>
   <h3>L'essentiel</h3><ul class="recap">${l.recap.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
   ${l.mods.length?`<h3>Démonstration modèle</h3><p class="lead">Lis cet exemple entièrement rédigé avant de faire les démonstrations. Sur ta copie, écris les étapes numérotées ; les « Pourquoi ? » sont là pour t'expliquer.</p><div class="cards">${l.mods.map(modHtml).join('')}</div>`:''}
@@ -2061,16 +2093,42 @@ recap(){
   <div class="row"><button class="btn" data-go="play">Passer au quiz (${nq} questions)</button><button class="btn ghost" data-go="home">Retour au parcours</button></div></section>`;
 },
 proof(){
-  const l=STEPS[R.lv],c=l.cards[R.ci],st=c.steps,cur=st[R.k],P=famOf(c),nx=P[P.indexOf(c)+1],td=c.kind==='td';
-  app.innerHTML=`<section class="play pf"><div class="hud"><button class="btn ghost sm" data-go="recap" data-i="${R.lv}">Retour à la leçon</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${st.length}" aria-valuenow="${R.k}"><i style="width:${R.k/st.length*100}%"></i></div><span class="pts">étape ${Math.min(R.k+1,st.length)} sur ${st.length}</span></div>
+  const l=STEPS[R.lv],c=l.cards[R.ci],st=c.steps,P=famOf(c),nx=P[P.indexOf(c)+1],td=c.kind==='td',txt=(S.drafts||{})[c.key]||'';
+  const cor=`<ol class="steps-pf still">${st.map(s=>`<li>${esc(s.t)}</li>`).join('')}</ol>`;
+  const after=`<div class="row">${nx?`<button class="btn" data-go="proof" data-i="${l.cards.indexOf(nx)}">${td?'Exercice suivant':'Démonstration suivante'}</button>`:`<button class="btn" data-go="play">Passer au quiz</button>`}<button class="btn ghost" data-go="recap" data-i="${R.lv}">Retour à la leçon</button></div>`;
+  const gain=R.gain?' +'+R.gain+' XP':'',V3={juste:['win',td?'Juste, exercice résolu ✓':'Juste. CQFD ∎'],presque:['mid','Presque !'],a_revoir:['lose','À revoir']};
+  let out='';
+  if(R.busy)out=`<div class="fb mid" id="res" role="status"><b>Claude lit ta démonstration…</b><p>Cela prend en général moins d'une minute. La première fois, claude.ai te demande ton accord.</p><button class="btn ghost sm" data-go="stop">Annuler</button></div>`;
+  else if(R.err)out=`<div class="fb lose" id="res" role="alert"><b>Pas encore</b><p>${esc(R.err)}</p></div>`;
+  else if(R.res){const v=R.res,k=V3[v.verdict];out=`<div class="fb ${k[0]}" id="res" role="status"><b>${k[1]}${gain}</b><div>${RD.html(v.resume)}</div>
+    ${v.points.length?`<ul class="pts-l">${v.points.map(p=>`<li class="${p.ok?'ok':'ko'}"><strong>${p.ok?'Juste':'À corriger'}</strong>${p.extrait?`<blockquote>${RD.html(p.extrait)}</blockquote>`:''}${RD.html(p.commentaire)}</li>`).join('')}</ul>`:''}
+    ${v.manque.length?`<h4>Ce qui manque</h4><ul>${v.manque.map(m=>`<li>${RD.html(m)}</li>`).join('')}</ul>`:''}
+    ${v.conseil?`<h4>Conseil</h4>${RD.html(v.conseil)}`:''}
+    <details><summary>Voir la correction du cours</summary>${cor}</details>
+    <p class="note">Correction faite par Claude, qui peut se tromper : en cas de doute, compare avec la correction du cours.</p>
+    ${v.verdict==='juste'?after:'<p class="note">Modifie ton texte au-dessus, puis redemande une correction.</p>'}</div>`}
+  else if(R.self){const f=st.map(s=>RD.spot(s.t,txt)),n=f.filter(x=>x!==null).length,ok=f.filter(Boolean).length;
+    out=`<div class="fb ${R.done?'win':'mid'}" id="res" role="status"><b>${R.done?(td?'Exercice validé ✓':'Démonstration validée ∎')+gain:'Compare avec la correction'}</b>
+    <p>${R.note?esc(R.note)+' ':''}${n?`J'ai repéré dans ton texte les formules de <strong>${ok} étape${ok>1?'s':''} sur ${n}</strong>. `:''}Je ne peux pas juger ton raisonnement ici : lis chaque étape et coche-la si elle est dans ta copie, même écrite autrement.</p>
+    <ul class="self">${st.map((s,i)=>`<li><label><input type="checkbox" id="tk${i}" data-tick="${i}"${R.ticks[i]?' checked':''}><span>${esc(s.t)}${f[i]===null?'':f[i]?'<em class="yes">Formule repérée dans ton texte</em>':'<em>Formule pas retrouvée : vérifie cette étape</em>'}</span></label>${s.bad.length?`<details><summary>Le piège de cette étape</summary>${s.bad.map(b=>`<p><strong>Faux :</strong> ${esc(b.t)}</p><p>${esc(b.why)}</p>`).join('')}</details>`:''}</li>`).join('')}</ul>
+    ${R.done?after:`<p class="note" id="left"></p><div class="row"><button class="btn" data-go="valid">Valider ma démonstration</button></div>`}
+    <h4>Tu veux un avis sur ton raisonnement ?</h4><p>Copie ce message, puis colle-le dans une conversation avec Claude : il contient l'énoncé, ta copie et les consignes de correction.</p><button class="btn ghost sm" data-go="copy">Copier pour Claude</button> <span id="cp" role="status"></span></div>`}
+  else if(R.peek)out=`<div class="fb mid" id="res"><b>Correction</b>${cor}<p class="note">Lis-la, puis recommence de zéro et rédige-la sans regarder pour gagner tes XP.</p><button class="btn" data-go="again">Recommencer de zéro</button></div>`;
+  app.innerHTML=`<section class="play pf"><div class="hud"><button class="btn ghost sm" data-go="recap" data-i="${R.lv}">Retour à la leçon</button><span class="pts">${S.proofs[c.key]?(td?'Déjà résolu ✓':'Déjà démontré ✓'):st.length+' étapes attendues'}</span></div>
   <p class="kick">${td?'Exercice de TD':'Démonstration'} · leçon ${R.lv+1} · ${esc(l.title)}</p><h2 class="pt">${esc(c.title)}</h2>
   <div class="stmt">${c.txt.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
   ${l.mods.length?`<details class="modbox"${R.mo?' open':''}><summary>Voir la démonstration modèle de la leçon</summary>${l.mods.map(modHtml).join('')}</details>`:''}
-  <h3>${td?'Correction':'Preuve'}</h3><ol class="steps-pf">${st.slice(0,R.k).map(s=>`<li>${esc(s.t)}</li>`).join('')}</ol>
-  ${R.k<st.length?(cur.bad.length?`<p class="ask">Quelle est l'étape suivante ?</p><div class="opts one">${R.opts.map((o,i)=>{const t=o<0?cur.t:cur.bad[o].t,tried=R.tried.includes(i);return`<button class="opt${tried?' bad':''}" data-pf="${i}" ${tried?'disabled':''}><kbd>${'ABCD'[i]}</kbd><span>${esc(t)}</span></button>`}).join('')}</div>${R.why?`<div class="fb lose" role="status"><b>Pas tout à fait.</b><p>${esc(R.why)}</p></div>`:''}`
-  :`<div class="row"><button class="btn" data-go="pnext">Étape suivante</button></div>`)+`<p class="giveup"><button class="lnk" data-go="pall">Je bloque : voir ${td?'toute la correction':'toute la preuve'}</button></p>`
-  :`<div class="fb ${R.peek?'lose':'win'}" role="status"><b>${R.peek?(td?'Correction affichée':'Preuve affichée'):(td?'Exercice résolu ✓':'CQFD ∎')}${R.gain?' +'+R.gain+' XP':''}</b><p>${R.peek?(td?'Relis-la, puis refais l\'exercice toi-même pour le valider.':'Relis-la, puis refais-la toi-même pour la valider.'):R.errs?R.errs+' mauvais choix en route. Refais-'+(td?'le':'la')+' plus tard pour '+(td?'le':'la')+' fixer.':(td?'Aucune erreur : exercice maîtrisé.':'Aucune erreur : démonstration maîtrisée.')}</p><div class="row">${nx?`<button class="btn" data-go="proof" data-i="${l.cards.indexOf(nx)}">${td?'Exercice suivant':'Démonstration suivante'}</button>`:`<button class="btn" data-go="play">Passer au quiz</button>`}<button class="btn ghost" data-go="recap" data-i="${R.lv}">Retour à la leçon</button></div></div>`}
+  <label class="ask" for="red">${td?'Ta solution':'Ta démonstration'}</label>
+  <div class="kb"><div class="kbt">${Object.keys(RD.KEYS).map(k=>`<button type="button" data-kt="${k}" aria-pressed="${k===kbTab}">${k}</button>`).join('')}</div><div class="kbk" id="kbk"></div></div>
+  <textarea id="red" rows="9" spellcheck="true" lang="fr" placeholder="Soit… On a… Donc…">${esc(txt)}</textarea>
+  <details class="aide"><summary>Comment écrire les maths ?</summary><p>Écris normalement et sers-toi du clavier. Tu peux aussi taper toi-même : <code>u_n</code> ou <code>u_(n+1)</code> pour un indice, <code>x^2</code> ou <code>x^(n+1)</code> pour un exposant, <code>(n+1)/(2n)</code> pour une fraction, <code>√(n+1)</code> pour une racine, <code>mat(1,2;3,4)</code> pour une matrice (virgule entre les colonnes, point-virgule entre les lignes).</p><p>La touche « Case suivante » fait passer d'une parenthèse à l'autre.</p></details>
+  <p class="prevt">Aperçu</p><div id="prev" class="prev"></div>
+  <div class="row"><button class="btn" data-go="grade" ${R.busy?'disabled':''}>Corriger ${td?'ma solution':'ma démonstration'}</button>${R.hints<st.length&&!R.peek?`<button class="btn ghost" data-go="hint" ${R.busy?'disabled':''}>Un indice</button>`:''}</div>
+  ${R.hints&&!R.peek?`<h3>Indices</h3><ol class="steps-pf still">${st.slice(0,R.hints).map(s=>`<li>${esc(s.t)}</li>`).join('')}</ol>`:''}
+  ${out}
+  ${R.peek||R.self||R.res||R.busy?'':'<p class="giveup"><button class="lnk" data-go="pall">Je bloque : voir la correction</button></p>'}
   </section>`;
+  drawKb();preview();
 },
 quiz(){
   const q=QS[R.ids[R.i]],n=R.ids.length,done=R.pick!==null,okI=R.opts.indexOf(q.ok),L=LV.find(l=>l.id===q.lv),win=done&&R.pick===okI;
@@ -2109,7 +2167,7 @@ function render(){
   V[view]();tex(app);
   $('#hx').textContent=S.xp+' XP · '+rank();
   if(shown!==view){shown=view;window.scrollTo(0,0)}
-  if(view==='proof'){const t=$('.pf .fb,.pf .ask,.pf .row');t&&t.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  if(view==='proof')$('#res')?.scrollIntoView({block:'start',behavior:'smooth'})
   if(view==='quiz'&&R.pick!==null){const b=$('.fb .btn');b&&b.focus({preventScroll:true});$('.fb')?.scrollIntoView({block:'nearest',behavior:'smooth'})}
 }
 
@@ -2164,31 +2222,71 @@ function cd(a){
 function endBoss(){clearInterval(timer);R.rec=R.good>S.best;if(R.rec)S.best=R.good;save();view='bossEnd';render()}
 
 // Démonstrations guidées
-function startProof(ci){
-  R={mode:'proof',lv:sel,ci:+ci||0,k:0,opts:[],tried:[],why:'',errs:0,gain:0,peek:false};
-  pfPrep();view='proof';render();
+let kbTab='Base',ctl=null,sTmr=0;
+// Claude n'est disponible que dans l'artefact claude.ai ; ailleurs, sampleP vaut null
+const sampleP=window.claude?.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null);
+const curC=()=>STEPS[R.lv].cards[R.ci];
+const newP=(lv,ci)=>({mode:'proof',lv,ci,hints:0,peek:false,gain:0,busy:false,err:'',res:null,self:false,note:'',ticks:[],done:false});
+function startProof(ci){ctl?.abort();R=newP(sel,+ci||0);view='proof';shown='';render()}
+function drawKb(){
+  const k=$('#kbk');if(!k)return;
+  k.className='kbk'+(kbTab==='Phrases'?' wide':'');
+  k.innerHTML='<button type="button" class="nx" data-kn="1">Case suivante</button>'+RD.KEYS[kbTab].map((x,i)=>`<button type="button" data-kk="${i}" aria-label="${esc(x[2])}" title="${esc(x[2])}">${esc(x[0])}</button>`).join('');
+  document.querySelectorAll('[data-kt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kt===kbTab)));
 }
-function pfPrep(){
-  const st=STEPS[R.lv].cards[R.ci].steps,cur=st[R.k];
-  R.tried=[];R.why='';R.opts=cur&&cur.bad.length?shuffle([-1,...cur.bad.map((b,i)=>i)]):[];
-  if(R.k>=st.length)pfEnd();
+function preview(){const p=$('#prev'),t=$('#red');if(p&&t)p.innerHTML=RD.html(t.value)||'<p class="note">Tes formules mises en forme s\'afficheront ici.</p>'}
+function keep(){const t=$('#red');if(view!=='proof'||!t)return'';(S.drafts=S.drafts||{})[curC().key]=t.value;if(!t.value)delete S.drafts[curC().key];save();return t.value}
+function award(){
+  const c=curC();R.done=true;
+  if(!R.peek&&!S.proofs[c.key]){R.gain=Math.max(5,20-5*R.hints);S.xp+=R.gain;S.proofs[c.key]=true;save()}
 }
-function pfEnd(){
-  const c=STEPS[R.lv].cards[R.ci];
-  if(!R.peek&&!S.proofs[c.key]){R.gain=15+(R.errs?0:5);S.xp+=R.gain;S.proofs[c.key]=true;save()}
+const pInfo=()=>{const l=STEPS[R.lv],c=curC();return{lesson:l.title,recap:l.recap,title:c.title,txt:c.txt,steps:c.steps}};
+async function grade(){
+  const txt=keep().trim(),me=R;R.err='';R.res=null;R.self=false;R.done=false;R.gain=0;R.note='';R.ticks=[];
+  if(txt.length<20){R.err='Écris d\'abord ta démonstration, même incomplète. Si tu ne sais pas par où commencer, demande un indice.';render();return}
+  if(!window.claude?.use){R.self=true;render();return}
+  R.busy=true;render();const my=ctl=new AbortController();
+  const smp=await Promise.race([sampleP,new Promise(r=>setTimeout(r,15000,null))]);
+  if(R!==me||my.signal.aborted)return;
+  if(!smp){R.busy=false;R.self=true;render();return}
+  try{
+    const v=await smp.json(RD.prompt(pInfo(),txt,true),{signal:my.signal}),s=x=>typeof x==='string'?x.slice(0,1500):'',a=x=>Array.isArray(x)?x.slice(0,8):[];
+    if(R!==me)return;
+    if(!v||!['juste','presque','a_revoir'].includes(v.verdict))throw{code:'invalid_json'};
+    R.res={verdict:v.verdict,resume:s(v.resume),points:a(v.points).filter(p=>p&&typeof p==='object').map(p=>({ok:p.ok===true,extrait:s(p.extrait),commentaire:s(p.commentaire)})),manque:a(v.manque).map(s).filter(Boolean),conseil:s(v.conseil)};
+    R.busy=false;if(v.verdict==='juste')award();
+  }catch(e){
+    if(R!==me)return;R.busy=false;const c=e&&e.code;
+    if(c==='cancelled'){render();return}
+    if(c==='rate_limited')R.err='Tu as atteint la limite d\'utilisation de Claude pour le moment. Ton texte est gardé : réessaie plus tard.';
+    else if(c==='session_expired')R.err='Ta session claude.ai a expiré. Reconnecte-toi, puis réessaie : ton texte est gardé.';
+    else if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){R.self=true;R.note='Claude n\'a pas accès à cette page, voici la correction du cours.'}
+    else R.err='La correction n\'a pas abouti. Ton texte est gardé : réessaie.';
+  }
+  // Le texte a pu changer pendant la correction : on garde la dernière version
+  if(view==='proof'){keep();render()}
 }
-function pfPick(i){
-  const cur=STEPS[R.lv].cards[R.ci].steps[R.k],o=R.opts[i];
-  if(o===undefined||R.tried.includes(i))return;
-  if(o<0){R.k++;pfPrep()}else{R.tried.push(i);R.errs++;R.why=cur.bad[o].why}
-  render();
+async function copyFor(){
+  const t=RD.prompt(pInfo(),keep(),false),m=$('#cp');
+  try{await navigator.clipboard.writeText(t);m.textContent='Copié ✓'}
+  catch(e){const a=document.createElement('textarea');a.value=t;a.className='cpa';a.setAttribute('aria-label','Message à copier');m.replaceChildren(a);a.focus();a.select()}
 }
 function go(g,i){
   if(g!=='boss')clearInterval(timer);
-  if(g==='proof'){if(view==='recap'||view==='proof')sel=view==='proof'?R.lv:sel;startProof(i);return}
-  if(g==='pnext'){R.k++;pfPrep();render();return}
-  if(g==='pall'){R.peek=true;R.k=STEPS[R.lv].cards[R.ci].steps.length;pfPrep();render();return}
-  if(g==='play'&&view==='proof')sel=R.lv;
+  if(view==='proof'){
+    if(g==='grade'){grade();return}
+    if(g==='stop'){ctl?.abort();keep();R.busy=false;render();return}
+    if(g==='hint'){keep();R.err='';R.hints++;render();return}
+    if(g==='pall'){keep();R.err='';R.peek=true;render();return}
+    if(g==='again'){delete S.drafts?.[curC().key];save();R=newP(R.lv,R.ci);shown='';render();return}
+    if(g==='copy'){copyFor();return}
+    if(g==='valid'){
+      const n=curC().steps.filter((x,i)=>!R.ticks[i]).length;
+      if(n){$('#left').textContent=`Il reste ${n} étape${n>1?'s':''} non cochée${n>1?'s':''} : complète ta copie, puis coche-${n>1?'les':'la'}.`;return}
+      keep();award();render();return}
+    keep();ctl?.abort();sel=R.lv;
+  }
+  if(g==='proof'){startProof(i);return}
   if(g==='home'){view='home';render()}
   else if(g==='recap'){sel=+i||0;view='recap';render()}
   else if(g==='play')startRun('lv');
@@ -2198,12 +2296,22 @@ function go(g,i){
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.dataset.subj){if(b.dataset.subj!==subj){clearInterval(timer);useSubj(b.dataset.subj);R=null;view='home';shown='';render()}return}
+  if(b.dataset.subj){if(b.dataset.subj!==subj){keep();ctl?.abort();clearInterval(timer);useSubj(b.dataset.subj);R=null;view='home';shown='';render()}return}
   if(b.dataset.pick!==undefined)pick(+b.dataset.pick);
-  else if(b.dataset.pf!==undefined)pfPick(+b.dataset.pf);
+  else if(b.dataset.kt){kbTab=b.dataset.kt;drawKb()}
+  else if(b.dataset.kn)RD.nextSlot($('#red'));
+  else if(b.dataset.kk!==undefined)RD.insert($('#red'),RD.KEYS[kbTab][b.dataset.kk][1]);
   else if(b.dataset.cd)cd(b.dataset.cd);
   else if(b.dataset.go)go(b.dataset.go,b.dataset.i);
 });
+// Les touches ne retirent pas le curseur de la zone de texte
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.kb button'))e.preventDefault()});
+document.addEventListener('mousedown',e=>{if(e.target.closest('.kb button'))e.preventDefault()});
+document.addEventListener('input',e=>{
+  if(e.target.id==='red'){clearTimeout(sTmr);preview();sTmr=setTimeout(keep,400)}
+  else if(e.target.dataset?.tick!==undefined)R.ticks[+e.target.dataset.tick]=e.target.checked;
+});
+addEventListener('pagehide',keep);
 document.addEventListener('toggle',e=>{if(e.target.matches?.('.modbox')&&R)R.mo=e.target.open},true);
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -2211,9 +2319,6 @@ document.addEventListener('keydown',e=>{
   if(view==='quiz'){
     if(R.pick===null){let i='abcd'.indexOf(k);if(i<0)i='1234'.indexOf(k);if(k.length===1&&i>=0&&i<R.opts.length){e.preventDefault();pick(i)}}
     else if(k==='enter'||k===' '){e.preventDefault();next()}
-  }else if(view==='proof'&&R.k<STEPS[R.lv].cards[R.ci].steps.length){
-    if(R.opts.length){let i='abcd'.indexOf(k);if(i<0)i='1234'.indexOf(k);if(k.length===1&&i>=0&&i<R.opts.length){e.preventDefault();pfPick(i)}}
-    else if(k==='enter'&&!e.target.closest('button,summary')){e.preventDefault();go('pnext')}
   }else if(view==='boss'){
     if(k===SB.a.k||k==='arrowleft'){e.preventDefault();cd(SB.a.v)}
     else if(k===SB.b.k||k==='arrowright'){e.preventDefault();cd(SB.b.v)}
@@ -2222,13 +2327,14 @@ document.addEventListener('keydown',e=>{
 
 // Démarrage, avec reprise de partie après une mise à jour de la page
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({S,R,view,sel,subj}));
+hot?.snapshot?.(()=>{keep();return{S,R,view,sel,subj}});
 function start(d){
   let s0=d&&d.subj;
   if(!s0)try{s0=localStorage.getItem('quete-subject')}catch(e){}
   useSubj(s0||'series');
   if(d&&d.S)Object.assign(S,d.S);
   if(d&&d.view){R=d.R;view=d.view;sel=d.sel||0}
+  if(R&&R.mode==='proof'){if(R.hints===undefined)R=newP(R.lv,R.ci);R.busy=false}
   if(!R&&!['home','recap'].includes(view))view='home';
   render();
   if(view==='boss')tick();

@@ -9,8 +9,9 @@ Jeu de révision de mathématiques de L2, avec deux matières au choix en haut d
 
 Dans chaque matière :
 
-- 12 étapes, chacune avec la leçon du cours, des démonstrations et des exercices de la feuille de TD à refaire pas à pas.
+- 12 étapes, chacune avec la leçon du cours, une démonstration modèle, puis des démonstrations et des exercices de TD à rédiger soi-même.
+- Une zone de rédaction avec clavier maths, aperçu des formules, indices et correction étape par étape.
 - Un quiz par étape : trois vies, combos, étoiles et XP.
 - Un défi chrono : « converge ou diverge ? » ou « diagonalisable ou pas ? ».
 
-La progression est enregistrée dans le navigateur. Le jeu est dans `index.html`, le contenu d'algèbre linéaire dans `algebre.js` ; les formules sont affichées avec KaTeX.
+La progression est enregistrée dans le navigateur. Le jeu est dans `index.html`, le contenu d'algèbre linéaire dans `algebre.js`, l'éditeur de démonstrations dans `redaction.js` ; les formules sont affichées avec KaTeX.
