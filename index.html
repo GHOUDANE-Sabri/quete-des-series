@@ -130,6 +130,12 @@ button{font:inherit;color:inherit}
 .lc .pq{margin:4px 0 0;font-size:15px;color:var(--dim)}
 .modbox{margin:14px 0}
 .modbox summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#ffb27a;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.modx{border:1px solid rgba(255,178,122,.4);border-radius:14px;padding:0 14px}
+.modx[open]{padding-bottom:14px}.modx .k-mod h4{display:none}
+.modx>summary{cursor:pointer;min-height:52px;padding:10px 0;display:flex;align-items:center;gap:10px;color:#ffb27a;font-weight:600;line-height:1.35;list-style:none}
+.modx>summary::-webkit-details-marker{display:none}
+.modx>summary::before{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+.modx[open]>summary::before{transform:rotate(45deg)}
 .sub.dm{color:var(--b)}
 .pt{font-size:clamp(28px,3.6vw,38px)}
 .stmt{padding:14px 16px;border-left:4px solid var(--y);background:rgba(255,255,255,.04);border-radius:0 12px 12px 0}
@@ -1825,6 +1831,27 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 * Or $P(0)=P(1)$ et $Q(0)=Q(1)$, donc $H(0)=P(1)+tQ(1)=H(1)$. @@ C'est ici que l'hypothèse $P,Q\in F$ est utilisée. Si elle ne sert nulle part, il y a une erreur.
 * Donc $P+tQ\in F$ : $F$ est un sous-espace vectoriel de $\mathbb{R}[X]$. @@ On a vérifié la condition d'appartenance à $F$, puis on conclut avec la proposition 1.2.
 = Phrases types : « $0\in F$ », « soient $x,y\in F$ et $t\in\mathbb{R}$ », « donc $x+ty\in F$ ».
+# Exercices du cours, §1.1 | Prouver qu'un ensemble n'est pas un sous-espace
+. $F=\{(x,y,z)\in\mathbb{R}^3\ /\ x+2y-z=1\}$ et $G=\{(x,y)\in\mathbb{R}^2\ /\ xy=0\}$. Montrer que ni $F$ ni $G$ n'est un sous-espace vectoriel.
+! Pour dire « non », un seul contre-exemple suffit. On teste d'abord le vecteur nul ; s'il est dedans, on cherche deux vecteurs dont la somme sort de l'ensemble.
+* Pour $F$ : $0+2\times0-0=0\neq1$, donc $(0,0,0)\notin F$. @@ Un sous-espace contient toujours le vecteur nul.
+* Donc $F$ n'est pas un sous-espace vectoriel de $\mathbb{R}^3$. @@ C'est fini pour $F$ : inutile de tester la somme.
+* Pour $G$ : $(0,0)\in G$, donc ce test ne permet pas de conclure. @@ Contenir $0$ est nécessaire, mais pas suffisant.
+* On pose $u=(1,0)$ et $v=(0,1)$. On a $1\times0=0$ et $0\times1=0$, donc $u\in G$ et $v\in G$. @@ On donne des vecteurs précis et on vérifie qu'ils sont bien dans $G$.
+* $u+v=(1,1)$ et $1\times1=1\neq0$, donc $u+v\notin G$. @@ La somme sort de $G$ : la stabilité est fausse.
+* Donc $G$ n'est pas un sous-espace vectoriel de $\mathbb{R}^2$. @@ On conclut avec la proposition 1.2, prise avec $t=1$.
+= Prouver « oui » demande des vecteurs quelconques. Prouver « non » demande un exemple précis.
+# Exercice du cours, §1.3 | Montrer que deux sous-espaces engendrés sont égaux
+. Dans $\mathbb{R}^3$, $u_1=(1,1,3)$, $u_2=(1,-1,-1)$, $v_1=(1,0,1)$ et $v_2=(2,-1,0)$. Montrer que $\operatorname{Vect}(u_1,u_2)=\operatorname{Vect}(v_1,v_2)$.
+! Une égalité d'ensembles se montre par double inclusion. Pour une inclusion entre $\operatorname{Vect}$, il suffit de placer les vecteurs générateurs.
+* On cherche $a,b$ tels que $u_1=av_1+bv_2$, c'est-à-dire $a+2b=1$, $-b=1$ et $a=3$. @@ On compare les trois coordonnées une par une.
+* On trouve $b=-1$ et $a=3$, et $3+2\times(-1)=1$ est vrai. Donc $u_1=3v_1-v_2$. @@ Il y a trois équations pour deux inconnues : il faut vérifier celle qui n'a pas servi.
+* De même, $-v_1+v_2=(1,-1,-1)=u_2$. @@ On peut donner directement la combinaison, à condition de la vérifier.
+* Donc $u_1,u_2\in\operatorname{Vect}(v_1,v_2)$, d'où $\operatorname{Vect}(u_1,u_2)\subset\operatorname{Vect}(v_1,v_2)$. @@ $\operatorname{Vect}(u_1,u_2)$ est le plus petit sous-espace qui contient $u_1$ et $u_2$.
+* Dans l'autre sens, $v_1=\frac12u_1+\frac12u_2$ et $v_2=\frac12u_1+\frac32u_2$. @@ On résout de la même façon : $\frac12(1,1,3)+\frac32(1,-1,-1)=(2,-1,0)$.
+* Donc $v_1,v_2\in\operatorname{Vect}(u_1,u_2)$, d'où $\operatorname{Vect}(v_1,v_2)\subset\operatorname{Vect}(u_1,u_2)$. @@ C'est la deuxième inclusion.
+* Les deux inclusions donnent $\operatorname{Vect}(u_1,u_2)=\operatorname{Vect}(v_1,v_2)$. @@ On annonce la conclusion demandée.
+= Pour montrer $A=B$ : « $A\subset B$ », puis « $B\subset A$ ».
 ## L2
 # Exercice du cours, §1.4 | Linéaire ou pas, noyau et image
 . $f(x,y)=(x+y,\,x-2y,\,0)$ et $g(x,y)=(x+y,\,x-2y,\,1)$ de $\mathbb{R}^2$ dans $\mathbb{R}^3$. Montrer que $f$ est linéaire et pas $g$, puis trouver $\operatorname{Ker}f$ et $\operatorname{Im}f$.
@@ -1836,6 +1863,28 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 * Tout vecteur de $\operatorname{Im}f$ s'écrit $(a,b,0)$. Réciproquement, $f\left(\frac{2a+b}{3},\frac{a-b}{3}\right)=(a,b,0)$. @@ Il faut deux inclusions. Pour la seconde, on trouve un antécédent en résolvant $x+y=a$ et $x-2y=b$.
 * Donc $\operatorname{Im}f=\{(a,b,0)\ /\ a,b\in\mathbb{R}\}\neq\mathbb{R}^3$ : $f$ n'est pas surjective. @@ Par exemple $(0,0,1)$ n'a pas d'antécédent.
 = Noyau : résoudre $f(u)=0$. Image : décrire les $f(u)$, puis vérifier que chacun de ces vecteurs a bien un antécédent.
+# Exercice du cours, §1.4 | Raisonner par l'absurde avec deux formes linéaires
+. $f$ et $g$ sont deux formes linéaires sur $E$. Montrer que $f\times g=0$ si et seulement si $f=0$ ou $g=0$.
+! Un sens est immédiat. Pour l'autre, on suppose que $f$ et $g$ sont toutes les deux non nulles, et on fabrique un vecteur où le produit n'est pas nul.
+* Si $f=0$ ou $g=0$, alors $f(x)g(x)=0$ pour tout $x\in E$, donc $f\times g=0$. @@ On commence par le sens facile.
+* Réciproquement, on suppose $f\times g=0$ et, par l'absurde, $f\neq0$ et $g\neq0$. @@ Le contraire de « $f=0$ ou $g=0$ » est « $f\neq0$ et $g\neq0$ ».
+* Il existe donc $u\in E$ avec $f(u)\neq0$ et $v\in E$ avec $g(v)\neq0$. @@ $f\neq0$ veut dire que $f$ n'est pas nulle partout. Rien ne dit que $u$ et $v$ sont égaux.
+* Comme $f(u)g(u)=0$ et $f(u)\neq0$, on a $g(u)=0$. De même, $f(v)=0$. @@ On utilise l'hypothèse $f\times g=0$ en $u$, puis en $v$.
+* Par linéarité, $f(u+v)=f(u)+f(v)=f(u)$ et $g(u+v)=g(u)+g(v)=g(v)$. @@ C'est l'idée de la preuve : regarder ce qui se passe en $u+v$.
+* Donc $0=f(u+v)g(u+v)=f(u)g(v)\neq0$ : contradiction. @@ Un produit de deux réels non nuls n'est pas nul.
+* Donc $f=0$ ou $g=0$. @@ L'hypothèse faite par l'absurde est fausse.
+= Par l'absurde : écris clairement ce que tu supposes, puis signale la contradiction.
+# Application du théorème 1.3 | Prouver qu'une application est un isomorphisme
+. $f:\mathbb{R}^2\to\mathbb{R}^2$ est définie par $f(x,y)=(x+y,\,x-2y)$. Montrer que $f$ est un isomorphisme et calculer $f^{-1}$.
+! On montre trois choses : $f$ est linéaire, injective (noyau réduit à $0$) et surjective (on résout $f(x,y)=(a,b)$).
+* Soient $u=(x,y)$, $u'=(x',y')$ et $t\in\mathbb{R}$. Alors $u+tu'=(x+tx',\,y+ty')$. @@ On prépare le calcul avec deux vecteurs quelconques.
+* La première coordonnée de $f(u+tu')$ est $(x+y)+t(x'+y')$, la deuxième est $(x-2y)+t(x'-2y')$. Donc $f(u+tu')=f(u)+tf(u')$ : $f$ est linéaire. @@ On regroupe d'un côté ce qui dépend de $u$, de l'autre ce qui dépend de $u'$.
+* Si $f(x,y)=(0,0)$, alors $x+y=0$ et $x-2y=0$. En soustrayant, $3y=0$, donc $y=0$, puis $x=0$. @@ On résout le système pour trouver le noyau.
+* Donc $\operatorname{Ker}f=\{0\}$ et $f$ est injective. @@ C'est le théorème 1.3.
+* Soit $(a,b)\in\mathbb{R}^2$. Si $x+y=a$ et $x-2y=b$, alors $3y=a-b$, donc $y=\frac{a-b}{3}$ et $x=\frac{2a+b}{3}$. @@ On cherche un antécédent : $a$ et $b$ sont donnés, $x$ et $y$ sont les inconnues.
+* On vérifie : $\frac{2a+b}{3}+\frac{a-b}{3}=a$ et $\frac{2a+b}{3}-2\times\frac{a-b}{3}=b$. Donc $f$ est surjective. @@ La vérification prouve que cet antécédent convient vraiment.
+* $f$ est linéaire et bijective : c'est un isomorphisme, et $f^{-1}(a,b)=\left(\frac{2a+b}{3},\,\frac{a-b}{3}\right)$. @@ L'antécédent trouvé est exactement $f^{-1}(a,b)$.
+= Isomorphisme = linéaire + injective + surjective. L'antécédent trouvé donne $f^{-1}$.
 ## L3
 # Exercice du cours, §1.5 | Prouver qu'une famille est libre
 . $P_1,\dots,P_n$ sont des polynômes non nuls avec $\deg P_1<\deg P_2<\dots<\deg P_n$. Montrer que la famille $(P_1,\dots,P_n)$ est libre.
@@ -1847,6 +1896,26 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 * Il reste $t_1P_1+\dots+t_{n-1}P_{n-1}=0$. On recommence : $t_{n-1}=0$, et ainsi de suite jusqu'à $t_1=0$. @@ La situation est la même avec un polynôme de moins : c'est une récurrence.
 * Tous les $t_i$ sont nuls : la famille est libre. @@ On conclut avec la définition.
 = Phrase de départ : « soient $t_1,\dots,t_n$ tels que $t_1e_1+\dots+t_ne_n=0$ ». Phrase d'arrivée : « donc $t_1=\dots=t_n=0$ ».
+# Exercice du cours, §1.5 | Écrire un vecteur comme combinaison linéaire
+. $P=16X^3-7X^2+21X-4$, $Q=8X^3-5X^2+1$ et $R=X^2+7X-2$. Montrer que $P\in\operatorname{Vect}(Q,R)$.
+! On cherche deux réels $a$ et $b$ avec $P=aQ+bR$, en comparant les coefficients. On vérifie tous les coefficients à la fin.
+* On cherche $a,b\in\mathbb{R}$ tels que $P=aQ+bR$. @@ C'est la définition de $P\in\operatorname{Vect}(Q,R)$.
+* $aQ+bR=8aX^3+(-5a+b)X^2+7bX+(a-2b)$. @@ On développe et on range par puissances de $X$.
+* Deux polynômes sont égaux si et seulement si leurs coefficients sont égaux : $8a=16$, $-5a+b=-7$, $7b=21$ et $a-2b=-4$. @@ On obtient quatre équations pour deux inconnues.
+* La première donne $a=2$, la troisième donne $b=3$. @@ On commence par les équations les plus simples.
+* Les deux autres sont vraies : $-5\times2+3=-7$ et $2-2\times3=-4$. @@ Sans cette vérification, la preuve est incomplète : le système pourrait n'avoir aucune solution.
+* Donc $P=2Q+3R$ et $P\in\operatorname{Vect}(Q,R)$. @@ On écrit la combinaison trouvée.
+= Plus d'équations que d'inconnues : vérifie toujours celles qui n'ont pas servi.
+# Exercice du cours, §1.6 | Utiliser la formule de Grassmann
+. $F_1$ et $F_2$ sont deux hyperplans de $E$, de dimension $n$ : $\dim F_1=\dim F_2=n-1$. Montrer que $F_1\cap F_2\neq\{0\}$ si $n\ge3$. Que se passe-t-il si $n=2$ ?
+! On veut une information sur une intersection et on connaît des dimensions : c'est la formule de Grassmann.
+* Par Grassmann, $\dim(F_1\cap F_2)=\dim F_1+\dim F_2-\dim(F_1+F_2)$. @@ On isole ce que l'on cherche : la dimension de l'intersection.
+* $F_1+F_2$ est un sous-espace de $E$, donc $\dim(F_1+F_2)\le n$. @@ On ne connaît pas cette dimension, mais une majoration suffit.
+* Donc $\dim(F_1\cap F_2)\ge(n-1)+(n-1)-n=n-2$. @@ Soustraire un nombre plus petit que $n$ donne un résultat plus grand : le sens de l'inégalité est correct.
+* Si $n\ge3$, $\dim(F_1\cap F_2)\ge1$, donc $F_1\cap F_2\neq\{0\}$. @@ Le sous-espace $\{0\}$ est de dimension $0$.
+* Si $n=2$, $F_1$ et $F_2$ sont deux droites. Si elles sont distinctes, $F_1\cap F_2=\{0\}$. @@ Par exemple, $\operatorname{Vect}((1,0))$ et $\operatorname{Vect}((0,1))$ dans $\mathbb{R}^2$.
+* Si elles sont égales, $F_1\cap F_2=F_1\neq\{0\}$. Pour $n=2$, on ne peut donc pas conclure en général. @@ On traite bien les deux cas.
+= Une question sur $\dim(F_1\cap F_2)$ ou $\dim(F_1+F_2)$ : pense à Grassmann, avec $\dim(F_1+F_2)\le\dim E$.
 ## L4
 # Exercice du cours, §1.7 | Utiliser le théorème du rang dans une équivalence
 . $E$ est de dimension $n\ge1$. Montrer qu'il existe $f\in\operatorname{End}(E)$ avec $\operatorname{Ker}f=\operatorname{Im}f$ si et seulement si $n$ est pair.
@@ -1858,6 +1927,28 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 * $\operatorname{Im}f$ est engendrée par les $f(e_i)$ : $\operatorname{Im}f=\operatorname{Vect}(e_{k+1},\dots,e_{2k})$, de dimension $k$. @@ L'image est toujours engendrée par les images des vecteurs d'une base.
 * $e_{k+1},\dots,e_{2k}$ sont dans $\operatorname{Ker}f$, donc $\operatorname{Im}f\subset\operatorname{Ker}f$. De plus $\dim\operatorname{Ker}f=2k-k=k$, donc $\operatorname{Ker}f=\operatorname{Im}f$. @@ Une inclusion et la même dimension suffisent pour prouver une égalité de sous-espaces.
 = Pour prouver $F=G$ en dimension finie : montrer $F\subset G$ et $\dim F=\dim G$. C'est plus court que deux inclusions.
+# Exercice du cours, §1.7 | Trouver une image grâce au théorème du rang
+. $n\ge1$, $E=\mathbb{R}_n[X]$ et $f(P)=P(X+1)-P(X)$. On admet que $f$ est un endomorphisme de $E$. Déterminer $\operatorname{Ker}f$ et $\operatorname{Im}f$.
+! Le noyau se calcule. Pour l'image, on trouve une inclusion facile, puis on compare les dimensions avec le théorème du rang.
+* Soit $P\in\operatorname{Ker}f$. Alors $P(X+1)=P(X)$, donc $P(0)=P(1)=P(2)=\dots$ @@ On remplace $X$ par $0$, puis $1$, puis $2$, etc.
+* Le polynôme $P-P(0)$ s'annule en tous les entiers naturels : il a une infinité de racines, donc il est nul. @@ Un polynôme non nul a au plus autant de racines que son degré.
+* Donc $P$ est constant. Réciproquement, si $P$ est constant, $f(P)=0$. Ainsi $\operatorname{Ker}f$ est l'ensemble des polynômes constants, de dimension $1$. @@ Il faut les deux sens pour avoir l'égalité.
+* Si $P=a_nX^n+\dots$, les termes en $X^n$ de $P(X+1)$ et de $P(X)$ se simplifient, donc $\deg f(P)\le n-1$. @@ $(X+1)^n=X^n+nX^{n-1}+\dots$ a le même terme de plus haut degré que $X^n$.
+* Donc $\operatorname{Im}f\subset\mathbb{R}_{n-1}[X]$. @@ C'est l'inclusion facile.
+* Par le théorème du rang, $\dim\operatorname{Im}f=\dim E-\dim\operatorname{Ker}f=(n+1)-1=n$. @@ $\dim\mathbb{R}_n[X]=n+1$, et pas $n$.
+* Or $\dim\mathbb{R}_{n-1}[X]=n$. L'inclusion et l'égalité des dimensions donnent $\operatorname{Im}f=\mathbb{R}_{n-1}[X]$. @@ Un sous-espace de même dimension finie que l'espace entier est égal à lui.
+= Pour une image : une inclusion, puis l'égalité des dimensions.
+# Exercice du cours, §1.8 | Prouver une équivalence avec un projecteur
+. $u\in\operatorname{End}(E)$ et $p$ est une projection de $E$. Montrer que $u\circ p=p\circ u$ si et seulement si $\operatorname{Ker}p$ et $\operatorname{Im}p$ sont stables par $u$.
+! On montre les deux sens séparément. Pour le retour, on décompose $x$ dans $E=\operatorname{Ker}p\oplus\operatorname{Im}p$.
+* Sens direct : on suppose $u\circ p=p\circ u$. Soit $x\in\operatorname{Ker}p$. Alors $p(u(x))=u(p(x))=u(0)=0$, donc $u(x)\in\operatorname{Ker}p$. @@ Pour montrer que $u(x)$ est dans le noyau, on calcule $p(u(x))$.
+* Soit $y\in\operatorname{Im}p$ : il existe $x\in E$ avec $y=p(x)$. Alors $u(y)=u(p(x))=p(u(x))\in\operatorname{Im}p$. @@ On écrit $u(y)$ comme l'image par $p$ d'un vecteur.
+* Donc $\operatorname{Ker}p$ et $\operatorname{Im}p$ sont stables par $u$. @@ Le premier sens est terminé, on le dit.
+* Réciproquement, on suppose ces deux sous-espaces stables par $u$. Soit $x\in E$. On écrit $x=y+z$ avec $y\in\operatorname{Ker}p$ et $z\in\operatorname{Im}p$. @@ C'est possible car $E=\operatorname{Ker}p\oplus\operatorname{Im}p$ (théorème 1.12).
+* Comme $p(y)=0$ et $p(z)=z$, on a $u(p(x))=u(z)$. @@ Une projection ne change pas les vecteurs de son image.
+* Par stabilité, $u(y)\in\operatorname{Ker}p$ et $u(z)\in\operatorname{Im}p$, donc $p(u(x))=p(u(y))+p(u(z))=0+u(z)=u(z)$. @@ C'est ici que sert l'hypothèse de stabilité.
+* Donc $u(p(x))=p(u(x))$ pour tout $x\in E$, c'est-à-dire $u\circ p=p\circ u$. @@ Deux applications sont égales si elles sont égales en tout $x$.
+= Avec un projecteur, commence par $x=y+z$, $p(y)=0$ et $p(z)=z$.
 ## L5
 # Exercice du cours, §2.2 | Calculer les puissances d'une matrice par récurrence
 . $A(x)=\begin{pmatrix}\cos x&-\sin x\\\sin x&\cos x\end{pmatrix}$. Montrer que $A(x)A(y)=A(x+y)$, puis calculer $A(x)^n$ pour $n\in\mathbb{N}$ et $A(x)^{-1}$.
@@ -1869,6 +1960,26 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 * Si $A(x)^n=A(nx)$, alors $A(x)^{n+1}=A(nx)A(x)=A(nx+x)=A((n+1)x)$. @@ On utilise l'hypothèse de récurrence, puis la formule du produit.
 * Enfin $A(x)A(-x)=A(0)=I_2$, donc $A(x)$ est inversible et $A(x)^{-1}=A(-x)$. @@ Pour des matrices carrées, $AB=I_n$ suffit pour dire que $B$ est l'inverse de $A$.
 = Récurrence : premier rang, « on suppose la propriété vraie au rang $n$ », on la montre au rang $n+1$, conclusion.
+# Exercice du cours, §2.2 | Lire l'image et le noyau sur une matrice
+. $f\in\operatorname{End}(E)$ a pour matrice $A=\begin{pmatrix}2&1&0\\-3&-1&1\\1&0&-1\end{pmatrix}$ dans la base $(e_1,e_2,e_3)$. Calculer $f(2e_1-3e_2+5e_3)$, puis $\operatorname{Ker}f$ et $\operatorname{Im}f$.
+! On traduit tout en colonnes de coordonnées : $f(x)$ correspond à $AX$, le noyau à $AX=0$ et l'image aux colonnes de $A$.
+* $A\begin{pmatrix}2\\-3\\5\end{pmatrix}=\begin{pmatrix}4-3\\-6+3+5\\2-5\end{pmatrix}=\begin{pmatrix}1\\2\\-3\end{pmatrix}$, donc $f(2e_1-3e_2+5e_3)=e_1+2e_2-3e_3$. @@ On revient aux vecteurs de $E$ à la fin : la colonne n'est pas le vecteur, ce sont ses coordonnées.
+* Soit $x=ae_1+be_2+ce_3$. On a $x\in\operatorname{Ker}f$ si et seulement si $2a+b=0$, $-3a-b+c=0$ et $a-c=0$. @@ C'est le système $AX=0$.
+* La première équation donne $b=-2a$, la troisième $c=a$. La deuxième est alors vraie : $-3a+2a+a=0$. @@ On vérifie la dernière équation : c'est elle qui assure que $a$ est libre.
+* Donc $\operatorname{Ker}f=\operatorname{Vect}(e_1-2e_2+e_3)$, de dimension $1$. @@ On met $a$ en facteur : $x=a(e_1-2e_2+e_3)$.
+* Par le théorème du rang, $\dim\operatorname{Im}f=3-1=2$. @@ Il suffit maintenant de trouver deux vecteurs libres de l'image.
+* $f(e_2)=e_1-e_2$ et $f(e_3)=e_2-e_3$ sont dans $\operatorname{Im}f$ et ne sont pas colinéaires. @@ On les lit dans les colonnes 2 et 3 de $A$.
+* Donc $\operatorname{Im}f=\operatorname{Vect}(e_1-e_2,\,e_2-e_3)$. @@ Deux vecteurs libres dans un espace de dimension $2$ en forment une base.
+= Noyau : résoudre $AX=0$. Image : prendre des colonnes libres de $A$, autant que le rang.
+# Application de la proposition 2.1 | Prouver qu'une matrice est l'inverse d'une autre
+. $A\in M_n(\mathbb{R})$ est inversible. Montrer que ${}^tA$ est inversible et que $({}^tA)^{-1}={}^t(A^{-1})$.
+! Pour prouver que $B$ est l'inverse de $C$, on ne « calcule » pas un inverse : on montre que le produit vaut $I_n$.
+* On pose $B={}^t(A^{-1})$. Cette matrice existe car $A$ est inversible. @@ On donne un nom au candidat.
+* ${}^tA\,B={}^tA\,{}^t(A^{-1})={}^t(A^{-1}A)$. @@ On utilise ${}^t(CD)={}^tD\,{}^tC$ avec $C=A^{-1}$ et $D=A$. L'ordre change.
+* Or $A^{-1}A=I_n$, donc ${}^tA\,B={}^tI_n=I_n$. @@ La matrice $I_n$ est égale à sa transposée.
+* Comme ${}^tA$ et $B$ sont carrées, ${}^tA\,B=I_n$ entraîne $B\,{}^tA=I_n$. @@ C'est le corollaire 2.1 : pour des matrices carrées, un seul côté suffit.
+* Donc ${}^tA$ est inversible et $({}^tA)^{-1}=B={}^t(A^{-1})$. @@ C'est la définition de l'inverse.
+= Pour montrer que $C^{-1}=B$ : calcule $CB$ et trouve $I_n$.
 ## L6
 # Exercice du cours, §2.5 | Écrire une matrice dans de nouvelles bases
 . $f:\mathbb{R}^3\to\mathbb{R}^2$ a pour matrice $A=\begin{pmatrix}2&-1&1\\3&2&-3\end{pmatrix}$ dans les bases canoniques $(u_1,u_2,u_3)$ et $(v_1,v_2)$. Trouver sa matrice $\tilde A$ dans les bases $\tilde u_1=u_2+u_3$, $\tilde u_2=u_1+u_3$, $\tilde u_3=u_1+u_2$ et $\tilde v_1=v_1+v_2$, $\tilde v_2=v_1-v_2$.
@@ -1880,6 +1991,26 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 * $f(\tilde u_1)=-\frac12\tilde v_1+\frac12\tilde v_2$, $f(\tilde u_2)=\frac32\tilde v_1+\frac32\tilde v_2$, $f(\tilde u_3)=3\tilde v_1-2\tilde v_2$. @@ On applique la formule précédente aux trois vecteurs.
 * Donc $\tilde A=\begin{pmatrix}-\frac12&\frac32&3\\\frac12&\frac32&-2\end{pmatrix}$. @@ On range les coordonnées en colonnes. C'est le même résultat que la formule $Q^{-1}AP$ du théorème 2.4.
 = Une matrice se lit toujours en colonnes : la colonne $j$ contient l'image du $j$-ème vecteur, écrite dans la base d'arrivée.
+# Application du théorème 2.5 | Calculer les puissances de deux matrices semblables
+. $A,B\in M_n(\mathbb{R})$ et $P$ est inversible avec $B=P^{-1}AP$. Montrer que $B^k=P^{-1}A^kP$ pour tout $k\in\mathbb{N}$.
+! La formule dépend d'un entier $k$ : on fait une récurrence.
+* Initialisation : $B^0=I_n$ et $P^{-1}A^0P=P^{-1}P=I_n$. La formule est vraie pour $k=0$. @@ On calcule les deux côtés séparément.
+* Hérédité : soit $k\in\mathbb{N}$ tel que $B^k=P^{-1}A^kP$. @@ On suppose la formule vraie pour un $k$ fixé, pas pour tous.
+* $B^{k+1}=B^kB=(P^{-1}A^kP)(P^{-1}AP)$. @@ On remplace $B^k$ par l'hypothèse de récurrence et $B$ par $P^{-1}AP$.
+* Par associativité, $B^{k+1}=P^{-1}A^k(PP^{-1})AP=P^{-1}A^kI_nAP$. @@ $P$ et $P^{-1}$ sont côte à côte au milieu : elles se simplifient.
+* Donc $B^{k+1}=P^{-1}A^{k+1}P$ : la formule est vraie pour $k+1$. @@ On retrouve la formule voulue avec $k+1$ à la place de $k$.
+* Par récurrence, $B^k=P^{-1}A^kP$ pour tout $k\in\mathbb{N}$. @@ On écrit la conclusion pour tous les $k$.
+= Attention : $(P^{-1}AP)^k$ n'est pas $(P^{-1})^kA^kP^k$, car les matrices ne commutent pas.
+# Application du théorème 2.5 | Changer de base pour un endomorphisme
+. $f\in\operatorname{End}(\mathbb{R}^2)$ a pour matrice $A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ dans la base canonique $\mathcal{B}=(e_1,e_2)$. On pose $\tilde e_1=e_1+e_2$ et $\tilde e_2=2e_1+e_2$. Montrer que $\tilde{\mathcal{B}}=(\tilde e_1,\tilde e_2)$ est une base et donner la matrice de $f$ dans cette base.
+! On écrit la matrice de passage $P$, on montre qu'elle est inversible, puis on calcule $P^{-1}AP$.
+* La matrice des coordonnées de $\tilde e_1,\tilde e_2$ dans $\mathcal{B}$ est $P=\begin{pmatrix}1&2\\1&1\end{pmatrix}$. @@ Les nouveaux vecteurs se rangent en colonnes, pas en lignes.
+* $\det P=1\times1-2\times1=-1\neq0$, donc $P$ est inversible et $\tilde{\mathcal{B}}$ est une base de $\mathbb{R}^2$. @@ Les colonnes d'une matrice inversible forment une base.
+* $P^{-1}=\frac{1}{-1}\begin{pmatrix}1&-2\\-1&1\end{pmatrix}=\begin{pmatrix}-1&2\\1&-1\end{pmatrix}$. @@ C'est la formule de l'inverse en taille $2$.
+* $AP=\begin{pmatrix}4&-2\\1&1\end{pmatrix}\begin{pmatrix}1&2\\1&1\end{pmatrix}=\begin{pmatrix}2&6\\2&3\end{pmatrix}$. @@ On calcule le produit en deux temps pour éviter les erreurs.
+* $P^{-1}(AP)=\begin{pmatrix}-1&2\\1&-1\end{pmatrix}\begin{pmatrix}2&6\\2&3\end{pmatrix}=\begin{pmatrix}2&0\\0&3\end{pmatrix}$. @@ On applique $M_{\tilde{\mathcal{B}}\tilde{\mathcal{B}}}(f)=P^{-1}AP$ (théorème 2.5).
+* La matrice de $f$ dans $\tilde{\mathcal{B}}$ est donc $\begin{pmatrix}2&0\\0&3\end{pmatrix}$. @@ On contrôle : $f(\tilde e_1)=2\tilde e_1$ et $f(\tilde e_2)=3\tilde e_2$, ce que montrent les colonnes de $AP$.
+= Ordre à respecter : $P$ en colonnes, $\det P\neq0$, $P^{-1}$, puis $P^{-1}AP$.
 ## L7
 # Exercice du cours, §2.6 | Montrer qu'un déterminant est nul sans le calculer
 . $p<n$, $A$ est une matrice à $n$ lignes et $p$ colonnes, $B$ une matrice à $p$ lignes et $n$ colonnes. Montrer que $\det(AB)=0$.
@@ -1891,6 +2022,25 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 * Alors $(AB)X=A(BX)=A\cdot0=0$ avec $X\neq0$ : l'endomorphisme de matrice $AB$ n'est pas injectif. @@ On utilise l'associativité du produit.
 * Donc $AB$ n'est pas inversible, et $\det(AB)=0$ (théorème 2.6). @@ Pour une matrice carrée : inversible si et seulement si le déterminant est non nul.
 = $\det(AB)=\det A\det B$ n'est valable que pour des matrices carrées. Sinon, on raisonne sur le noyau ou sur le rang.
+# Exercice du cours, §2.7 | Utiliser la trace pour montrer que deux matrices sont égales
+. $A,B\in M_n(\mathbb{R})$. (1) Montrer que si $\operatorname{tr}(A\,{}^tA)=0$, alors $A=0$. (2) Montrer que si $\operatorname{tr}(AM)=\operatorname{tr}(BM)$ pour toute $M\in M_n(\mathbb{R})$, alors $A=B$.
+! Pour (1), on écrit la trace avec les coefficients et on reconnaît une somme de carrés. Pour (2), on choisit une matrice $M$ qui ramène à (1).
+* (1) On note $A=(a_{ij})$. Le coefficient $(i,i)$ de $A\,{}^tA$ est $\sum_{j=1}^na_{ij}a_{ij}=\sum_{j=1}^na_{ij}^2$. @@ Le coefficient $(j,i)$ de ${}^tA$ est $a_{ij}$.
+* Donc $\operatorname{tr}(A\,{}^tA)=\sum_{i=1}^n\sum_{j=1}^na_{ij}^2$. @@ La trace est la somme des coefficients de la diagonale.
+* Une somme de réels positifs est nulle seulement si tous ses termes sont nuls. Donc $a_{ij}=0$ pour tous $i,j$ : $A=0$. @@ C'est ici que l'on utilise que les coefficients sont réels : un carré est positif.
+* (2) On pose $C=A-B$. Par linéarité de la trace, $\operatorname{tr}(CM)=\operatorname{tr}(AM)-\operatorname{tr}(BM)=0$ pour toute $M$. @@ Montrer $A=B$, c'est montrer $C=0$.
+* On choisit $M={}^tC$ : $\operatorname{tr}(C\,{}^tC)=0$. @@ L'hypothèse est vraie pour toute $M$, on a donc le droit de choisir celle qui nous arrange.
+* D'après (1), $C=0$, donc $A=B$. @@ La question 1 sert dans la question 2 : c'est très fréquent.
+= « Pour toute $M$ » dans l'hypothèse : choisis une $M$ bien adaptée.
+# Application des théorèmes 2.6 et 2.7 | Étudier l'inversibilité selon un paramètre
+. $a\in\mathbb{R}$ et $A=\begin{pmatrix}a&1&1\\1&a&1\\1&1&a\end{pmatrix}$. Pour quelles valeurs de $a$ la matrice $A$ est-elle inversible ?
+! $A$ est inversible si et seulement si $\det A\neq0$. On calcule le déterminant, on le factorise, puis on cherche ses racines.
+* On développe suivant la première ligne : $\det A=a(a^2-1)-1\times(a-1)+1\times(1-a)$. @@ Les signes sont $+,-,+$. Chaque mineur s'obtient en supprimant une ligne et une colonne.
+* $\det A=a(a-1)(a+1)-2(a-1)=(a-1)(a^2+a-2)$. @@ On met $a-1$ en facteur au lieu de tout développer.
+* $a^2+a-2=(a-1)(a+2)$, donc $\det A=(a-1)^2(a+2)$. @@ $1$ est racine évidente de $a^2+a-2$, et le produit des racines vaut $-2$.
+* $\det A=0$ si et seulement si $a=1$ ou $a=-2$. @@ Un produit est nul si et seulement si l'un des facteurs est nul.
+* Donc $A$ est inversible si et seulement si $a\neq1$ et $a\neq-2$. @@ C'est le théorème 2.6. On contrôle : pour $a=1$, les trois lignes sont égales.
+= Factorise pendant le calcul : un déterminant développé est difficile à résoudre.
 ## L8
 # Exercice du cours, chapitre 3 | Trouver un rang sans pivot
 . $a,b,c$ sont trois réels non tous nuls et $A=\begin{pmatrix}a^2&ab&ac\\ab&b^2&bc\\ac&bc&c^2\end{pmatrix}$. Calculer le rang de $A$.
@@ -1901,6 +2051,28 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 * Donc $A\neq0$ et $\operatorname{Rg}A\ge1$. @@ Seule la matrice nulle est de rang 0.
 * Conclusion : $\operatorname{Rg}A=1$. @@ On réunit les deux inégalités.
 = Pour prouver $\operatorname{Rg}A=r$ : montrer $\operatorname{Rg}A\le r$, puis $\operatorname{Rg}A\ge r$.
+# Exercice du cours, §3.2 | Prouver qu'une application est surjective avec le rang
+. $\alpha,\beta\in\mathbb{R}$ et $f\in\mathcal{L}(E,F)$, avec $\dim E=4$ et $\dim F=3$, a pour matrice $A=\begin{pmatrix}1&3&\alpha&\beta\\2&-1&2&1\\-1&1&2&0\end{pmatrix}$. Pour quelles valeurs de $\alpha$ et $\beta$ l'application $f$ est-elle surjective ?
+! $f$ est surjective si et seulement si $\operatorname{Rg}A=\dim F=3$, c'est-à-dire si une sous-matrice $3\times3$ est inversible.
+* $f$ est surjective si et seulement si $\operatorname{Rg}A=3$. @@ Le rang de $f$ est celui de $A$, et $\operatorname{Im}f=F$ équivaut à $\operatorname{Rg}f=3$.
+* Sans la colonne 4, $\begin{vmatrix}1&3&\alpha\\2&-1&2\\-1&1&2\end{vmatrix}=-4-18+\alpha=\alpha-22$. @@ On développe suivant la première ligne.
+* Sans la colonne 3, $\begin{vmatrix}1&3&\beta\\2&-1&1\\-1&1&0\end{vmatrix}=-1-3+\beta=\beta-4$. @@ On commence par les deux déterminants qui n'ont qu'un seul paramètre.
+* Si $\alpha\neq22$ ou $\beta\neq4$, l'un des deux déterminants est non nul, donc $\operatorname{Rg}A=3$ et $f$ est surjective. @@ Une seule sous-matrice $3\times3$ inversible suffit.
+* Si $\alpha=22$ et $\beta=4$, il reste à regarder les deux autres sous-matrices. @@ Pour dire que le rang n'est pas $3$, il faut que les quatre déterminants soient nuls.
+* Sans la colonne 1, le déterminant vaut $\alpha-4\beta-6=22-16-6=0$. Sans la colonne 2, il vaut $6\beta-\alpha-2=24-22-2=0$. @@ On les calcule avec $\alpha$ et $\beta$, puis on remplace.
+* Dans ce cas $\operatorname{Rg}A<3$ et $f$ n'est pas surjective. @@ Aucune sous-matrice d'ordre $3$ n'est inversible.
+* Donc $f$ est surjective si et seulement si $(\alpha,\beta)\neq(22,4)$. @@ On réunit les deux cas.
+= Surjective : $\operatorname{Rg}A$ = nombre de lignes. Injective : $\operatorname{Rg}A$ = nombre de colonnes.
+# Exercice du cours, §3.3 | Décomposer une matrice de rang r
+. $A\in M_{p,q}(\mathbb{R})$ est de rang $r\ge1$. Montrer que $A$ est la somme de $r$ matrices de rang $1$.
+! On remplace $A$ par la matrice la plus simple de même rang (théorème 3.2), on découpe celle-ci, puis on revient à $A$.
+* On note $J_r=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}\in M_{p,q}(\mathbb{R})$. Comme $\operatorname{Rg}A=r$, il existe $P$ et $Q$ inversibles telles que $A=PJ_rQ$. @@ C'est le théorème 3.2 : $A$ est équivalente à $J_r$.
+* On note $E_i$ la matrice de $M_{p,q}(\mathbb{R})$ dont le seul coefficient non nul est un $1$ en position $(i,i)$. Alors $J_r=E_1+\dots+E_r$. @@ Chaque $1$ de la diagonale est mis dans sa propre matrice.
+* Donc $A=P(E_1+\dots+E_r)Q=PE_1Q+\dots+PE_rQ$. @@ Le produit de matrices est distributif.
+* $E_i$ a une seule colonne non nulle, donc $\operatorname{Rg}E_i=1$. @@ Le rang est le nombre maximal de colonnes libres.
+* Comme $P$ et $Q$ sont inversibles, $PE_iQ$ est équivalente à $E_i$, donc $\operatorname{Rg}(PE_iQ)=1$. @@ Deux matrices équivalentes ont le même rang.
+* Donc $A$ est la somme des $r$ matrices $PE_1Q,\dots,PE_rQ$, toutes de rang $1$. @@ On vérifie que l'on a bien $r$ matrices.
+= Pour une question sur le rang, commence par écrire $A=PJ_rQ$.
 ## L9
 # Matrice B du cours, chapitre 4 | Trouver les valeurs propres et les vecteurs propres
 . $B=\begin{pmatrix}5&-3&2\\6&-4&4\\4&-4&5\end{pmatrix}$. Trouver ses valeurs propres et ses espaces propres.
@@ -1913,6 +2085,26 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 * Pour $\lambda=2$ : $3(x-y)+2z=0$ et $4(x-y)+3z=0$, donc $z=0$ et $x=y$ : $E_2=\operatorname{Vect}(1,1,0)$. @@ Les deux équations contiennent $x-y$ : on le traite comme une seule inconnue.
 * Pour $\lambda=3$ : $2x-2y+z=0$ et $2x-3y+2z=0$, donc $y=2x$ et $z=2x$ : $E_3=\operatorname{Vect}(1,2,2)$. @@ Vérification sur la première ligne : $5-6+4=3=3\times1$.
 = On vérifie toujours un vecteur propre en calculant $Bu$ : on doit retrouver $\lambda u$. Et un vecteur propre n'est jamais nul.
+# Application du théorème 4.2 | Prouver qu'il n'y a aucune valeur propre réelle
+. $x\in\mathbb{R}$ avec $\sin x\neq0$ et $A=\begin{pmatrix}\cos x&-\sin x\\\sin x&\cos x\end{pmatrix}$. Montrer que $A$ n'a aucune valeur propre réelle. Est-elle diagonalisable sur $\mathbb{R}$ ?
+! Les valeurs propres réelles sont les racines réelles du polynôme caractéristique. On montre que ce polynôme ne s'annule jamais sur $\mathbb{R}$.
+* $P(X)=\det(A-XI_2)=(\cos x-X)(\cos x-X)-(-\sin x)(\sin x)$. @@ On retire $X$ sur la diagonale seulement.
+* Donc $P(X)=(\cos x-X)^2+\sin^2x$. @@ On garde cette forme : développer cacherait la somme de carrés.
+* Pour tout $\lambda\in\mathbb{R}$, $(\cos x-\lambda)^2\ge0$ et $\sin^2x>0$, donc $P(\lambda)>0$. @@ C'est ici que sert l'hypothèse $\sin x\neq0$.
+* $P$ n'a donc aucune racine réelle, et $A$ n'a aucune valeur propre réelle. @@ $\lambda$ est valeur propre si et seulement si $P(\lambda)=0$.
+* Si $A$ était diagonalisable sur $\mathbb{R}$, elle aurait une base de vecteurs propres, donc au moins une valeur propre réelle. C'est impossible : $A$ n'est pas diagonalisable sur $\mathbb{R}$. @@ On rédige la fin par l'absurde.
+= Somme d'un carré et d'un réel strictement positif : jamais nulle sur $\mathbb{R}$.
+# Application de la définition 4.1 | Raisonner avec un vecteur propre
+. $f\in\operatorname{End}(E)$ est un isomorphisme et $\lambda$ est une valeur propre de $f$. Montrer que $\lambda\neq0$, que $\frac1\lambda$ est valeur propre de $f^{-1}$, et que $\lambda^k$ est valeur propre de $f^k$ pour tout $k\ge1$.
+! On ne calcule aucun polynôme : on part d'un vecteur propre $u$, avec $u\neq0$ et $f(u)=\lambda u$.
+* Il existe $u\in E$ avec $u\neq0$ et $f(u)=\lambda u$. @@ C'est la définition. Il ne faut pas oublier $u\neq0$.
+* Si $\lambda=0$, alors $f(u)=0$ avec $u\neq0$, donc $\operatorname{Ker}f\neq\{0\}$. C'est impossible car $f$ est injective. Donc $\lambda\neq0$. @@ Un isomorphisme est injectif : son noyau est $\{0\}$.
+* On applique $f^{-1}$ à $f(u)=\lambda u$ : $u=\lambda f^{-1}(u)$, donc $f^{-1}(u)=\frac1\lambda u$. @@ $f^{-1}$ est linéaire, et on peut diviser car $\lambda\neq0$.
+* Comme $u\neq0$, $\frac1\lambda$ est valeur propre de $f^{-1}$. @@ Le même vecteur $u$ convient.
+* Montrons par récurrence que $f^k(u)=\lambda^ku$ pour tout $k\ge1$. C'est vrai pour $k=1$. @@ C'est l'initialisation.
+* Si $f^k(u)=\lambda^ku$, alors $f^{k+1}(u)=f(\lambda^ku)=\lambda^kf(u)=\lambda^{k+1}u$. @@ On utilise la linéarité de $f$, puis $f(u)=\lambda u$.
+* Donc $f^k(u)=\lambda^ku$ pour tout $k\ge1$, avec $u\neq0$ : $\lambda^k$ est valeur propre de $f^k$. @@ On rappelle $u\neq0$ dans la conclusion.
+= Première phrase à écrire : « il existe $u\neq0$ tel que $f(u)=\lambda u$ ».
 ## L10
 # Exercice du cours, chapitre 4 | Prouver qu'une matrice n'est pas diagonalisable
 . $\lambda,a,b,c$ sont des réels et $A=\begin{pmatrix}\lambda&a&b\\0&\lambda&c\\0&0&\lambda\end{pmatrix}$. Montrer que $A$ est diagonalisable si et seulement si $a=b=c=0$.
@@ -1924,6 +2116,28 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 * Donc $A=M(\lambda I_3)M^{-1}=\lambda MM^{-1}=\lambda I_3$. @@ $\lambda I_3$ commute avec toutes les matrices : c'est ce qui rend ce calcul possible.
 * En comparant les coefficients : $a=b=c=0$. @@ Deux matrices égales ont les mêmes coefficients.
 = À réutiliser : une matrice avec une seule valeur propre $\lambda$ est diagonalisable seulement si elle est déjà égale à $\lambda I_n$.
+# Matrice B du cours, chapitre 4 | Diagonaliser une matrice de A à Z
+. $B=\begin{pmatrix}5&-3&2\\6&-4&4\\4&-4&5\end{pmatrix}$. On sait que ses valeurs propres sont $1$, $2$ et $3$ (modèle de la leçon 9). Montrer que $B$ est diagonalisable et donner $M$ inversible et $D$ diagonale telles que $B=MDM^{-1}$.
+! Trois valeurs propres distinctes en dimension $3$ : la diagonalisation est assurée. Il reste à trouver un vecteur propre pour chacune.
+* $B$ est de taille $3$ et a $3$ valeurs propres réelles distinctes : elle est diagonalisable, et chaque espace propre est de dimension $1$. @@ C'est le corollaire 4.1. Un seul vecteur non nul par espace propre suffira.
+* Pour $\lambda=1$ : $B\begin{pmatrix}1\\2\\1\end{pmatrix}=\begin{pmatrix}5-6+2\\6-8+4\\4-8+5\end{pmatrix}=\begin{pmatrix}1\\2\\1\end{pmatrix}$. @@ On trouve le vecteur en résolvant $(B-I_3)X=0$, puis on le contrôle.
+* Pour $\lambda=2$ : $B\begin{pmatrix}1\\1\\0\end{pmatrix}=\begin{pmatrix}5-3\\6-4\\4-4\end{pmatrix}=2\begin{pmatrix}1\\1\\0\end{pmatrix}$. @@ Même méthode avec $(B-2I_3)X=0$.
+* Pour $\lambda=3$ : $B\begin{pmatrix}1\\2\\2\end{pmatrix}=\begin{pmatrix}5-6+4\\6-8+8\\4-8+10\end{pmatrix}=3\begin{pmatrix}1\\2\\2\end{pmatrix}$. @@ Même méthode avec $(B-3I_3)X=0$.
+* On pose $M=\begin{pmatrix}1&1&1\\2&1&2\\1&0&2\end{pmatrix}$ et $D=\begin{pmatrix}1&0&0\\0&2&0\\0&0&3\end{pmatrix}$. @@ Les vecteurs propres sont en colonnes, et $D$ suit le même ordre.
+* Les espaces propres sont en somme directe, donc ces trois vecteurs forment une base et $M$ est inversible. @@ On contrôle : $\det M=2-2-1=-1\neq0$.
+* Donc $M^{-1}BM=D$, c'est-à-dire $B=MDM^{-1}$. @@ C'est la formule de changement de base.
+= Même ordre dans $M$ et dans $D$ : la colonne $i$ de $M$ va avec le $i$-ème coefficient de $D$.
+# Exercice du cours, §4.3 | Commuter ou laisser stables les espaces propres
+. $f,g\in\operatorname{End}(E)$ et $f$ est diagonalisable. Montrer que $f\circ g=g\circ f$ si et seulement si chaque espace propre de $f$ est stable par $g$.
+! On traite les deux sens. Pour le retour, on décompose un vecteur sur les espaces propres, car $E=E_{\lambda_1}\oplus\dots\oplus E_{\lambda_k}$.
+* Sens direct : on suppose $f\circ g=g\circ f$. Soit $x\in E_{\lambda}$, donc $f(x)=\lambda x$. @@ On prend un vecteur quelconque d'un espace propre.
+* $f(g(x))=g(f(x))=g(\lambda x)=\lambda g(x)$, donc $g(x)\in E_{\lambda}$. @@ Pour montrer qu'un vecteur est dans $E_\lambda$, on calcule son image par $f$.
+* Chaque espace propre de $f$ est donc stable par $g$. @@ On conclut le premier sens. Il n'utilise pas que $f$ est diagonalisable.
+* Réciproquement, on suppose les espaces propres stables par $g$. Soit $x\in E$. On écrit $x=x_1+\dots+x_k$ avec $x_i\in E_{\lambda_i}$. @@ C'est possible car $f$ est diagonalisable (théorème 4.6).
+* D'une part, $g(f(x))=g\left(\sum_i\lambda_ix_i\right)=\sum_i\lambda_ig(x_i)$. @@ On utilise $f(x_i)=\lambda_ix_i$, puis la linéarité de $g$.
+* D'autre part, $g(x_i)\in E_{\lambda_i}$, donc $f(g(x))=\sum_if(g(x_i))=\sum_i\lambda_ig(x_i)$. @@ C'est ici que sert la stabilité.
+* Donc $f(g(x))=g(f(x))$ pour tout $x\in E$ : $f\circ g=g\circ f$. @@ Les deux calculs donnent la même somme.
+= $f$ diagonalisable : écris $x=x_1+\dots+x_k$ avec $f(x_i)=\lambda_ix_i$.
 ## L11
 # Exercice du cours, chapitre 2 | Calculer un inverse avec Cayley-Hamilton
 . $A=\begin{pmatrix}1&0&2\\0&-1&1\\1&-2&0\end{pmatrix}$. Montrer que $A^3-A=4I_3$, puis que $A$ est inversible, et calculer $A^{-1}$.
@@ -1935,6 +2149,28 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 * Donc $A$ est inversible et $A^{-1}=\frac14(A^2-I_3)$. @@ Pour une matrice carrée, un inverse d'un seul côté suffit.
 * $A^2=\begin{pmatrix}3&-4&2\\1&-1&-1\\1&2&0\end{pmatrix}$, donc $A^{-1}=\frac14\begin{pmatrix}2&-4&2\\1&-2&-1\\1&2&-1\end{pmatrix}$. @@ On contrôle une ligne : première ligne de $A$ fois première colonne de $A^{-1}$ : $\frac14(2+0+2)=1$.
 = Dès qu'on a un polynôme annulateur dont le terme constant est non nul, on isole $I_n$, on factorise $A$ et on lit l'inverse.
+# Application du corollaire 4.3 | Montrer que f est diagonalisable sans matrice
+. $E$ est de dimension finie et $f\in\operatorname{End}(E)$ vérifie $f^3=f$. Montrer que $f$ est diagonalisable et que $E=\operatorname{Ker}f\oplus\operatorname{Ker}(f-\operatorname{Id}_E)\oplus\operatorname{Ker}(f+\operatorname{Id}_E)$.
+! La relation $f^3=f$ donne un polynôme annulateur. On le factorise et on regarde si ses racines sont simples.
+* $f^3-f=0$, donc $Q(X)=X^3-X$ est un polynôme annulateur de $f$. @@ On fait tout passer du même côté, puis on remplace $f$ par $X$.
+* $Q(X)=X(X-1)(X+1)$ est scindé, à racines simples $0$, $1$ et $-1$. @@ On factorise complètement : il faut voir que chaque racine n'apparaît qu'une fois.
+* D'après le corollaire 4.3, $f$ est diagonalisable. @@ C'est le critère du polynôme annulateur scindé à racines simples.
+* Si $\lambda$ est une valeur propre de $f$ et $u\neq0$ un vecteur propre, alors $0=(f^3-f)(u)=(\lambda^3-\lambda)u$. @@ On applique la relation à un vecteur propre.
+* Comme $u\neq0$, $\lambda^3-\lambda=0$, donc $\lambda\in\{0,1,-1\}$. @@ Les valeurs propres sont parmi les racines de $Q$. Elles n'y sont pas forcément toutes.
+* $f$ est diagonalisable, donc $E$ est la somme directe de ses espaces propres, qui sont parmi $\operatorname{Ker}f$, $\operatorname{Ker}(f-\operatorname{Id}_E)$ et $\operatorname{Ker}(f+\operatorname{Id}_E)$. @@ C'est le théorème 4.6.
+* Si l'un des trois nombres n'est pas valeur propre, son noyau est $\{0\}$ et ne change rien à la somme. D'où $E=\operatorname{Ker}f\oplus\operatorname{Ker}(f-\operatorname{Id}_E)\oplus\operatorname{Ker}(f+\operatorname{Id}_E)$. @@ On n'oublie pas ce cas particulier.
+= Une relation sur $f$ donne un polynôme annulateur. S'il est scindé à racines simples, $f$ est diagonalisable.
+# Application du théorème 4.20 | Trouver un polynôme minimal
+. $A=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}$. Calculer $A^2$, trouver le polynôme minimal de $A$ et en déduire que $A$ est diagonalisable. Quelles sont ses valeurs propres ?
+! On cherche une relation simple entre $A^2$ et $A$, puis on élimine les diviseurs plus petits.
+* Chaque coefficient de $A^2$ vaut $1+1+1=3$, donc $A^2=3A$. @@ On calcule $A^2$ avant tout : la relation apparaît.
+* Donc $X^2-3X=X(X-3)$ est un polynôme annulateur de $A$. @@ On écrit $A^2-3A=0$.
+* Le polynôme minimal $P_m$ divise $X(X-3)$. Il vaut donc $X$, $X-3$ ou $X(X-3)$. @@ $P_m$ divise tout polynôme annulateur. Il n'est pas constant.
+* $A\neq0$, donc $P_m\neq X$. $A\neq3I_3$, donc $P_m\neq X-3$. @@ On teste chaque diviseur plus petit : aucun n'annule $A$.
+* Donc $P_m(X)=X(X-3)$. @@ C'est le seul choix qui reste.
+* $P_m$ est scindé à racines simples, donc $A$ est diagonalisable. @@ C'est le théorème 4.22.
+* Les valeurs propres de $A$ sont les racines de $P_m$ : $0$ et $3$. @@ Pour le polynôme minimal, toutes les racines sont des valeurs propres.
+= Un polynôme annulateur trouvé, il reste à tester ses diviseurs pour avoir le minimal.
 ## L12
 # Application du théorème 5.4 | Vérifier une décomposition de Dunford et l'utiliser
 . $A=\begin{pmatrix}2&1&0\\0&2&0\\0&0&3\end{pmatrix}$. Donner sa décomposition de Dunford et calculer $A^n$ pour $n\ge1$.
@@ -1946,6 +2182,26 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 * Comme $\Delta$ et $N$ commutent, le binôme donne $A^n=\Delta^n+n\Delta^{n-1}N$. @@ Les termes suivants contiennent $N^2=0$. Sans la commutation, la formule du binôme serait fausse.
 * Donc $A^n=\begin{pmatrix}2^n&n2^{n-1}&0\\0&2^n&0\\0&0&3^n\end{pmatrix}$. @@ Vérification avec $n=1$ : on retrouve $A$.
 = Piège : pour $\begin{pmatrix}1&1\\0&2\end{pmatrix}$, « diagonale + reste » ne commute pas. Cette matrice a deux valeurs propres distinctes : elle est diagonalisable, et sa partie nilpotente est nulle.
+# Application de la définition 5.2 | Inverser Id − f quand f est nilpotent
+. $f\in\operatorname{End}(E)$ et $k\ge1$ vérifie $f^k=0$. Montrer que $\operatorname{Id}_E-f$ est inversible et donner son inverse.
+! On s'inspire de la somme géométrique $(1-x)(1+x+\dots+x^{k-1})=1-x^k$, avec $f$ à la place de $x$.
+* On pose $g=\operatorname{Id}_E+f+f^2+\dots+f^{k-1}$. @@ On annonce le candidat pour l'inverse.
+* $(\operatorname{Id}_E-f)\circ g=g-f\circ g=(\operatorname{Id}_E+f+\dots+f^{k-1})-(f+f^2+\dots+f^k)$. @@ On développe grâce à la linéarité.
+* Tous les termes se simplifient sauf le premier et le dernier : $(\operatorname{Id}_E-f)\circ g=\operatorname{Id}_E-f^k$. @@ C'est une somme télescopique.
+* Or $f^k=0$, donc $(\operatorname{Id}_E-f)\circ g=\operatorname{Id}_E$. @@ C'est ici que sert l'hypothèse de nilpotence.
+* $g$ est un polynôme en $f$, donc $g$ commute avec $\operatorname{Id}_E-f$ et $g\circ(\operatorname{Id}_E-f)=\operatorname{Id}_E$. @@ Il faut les deux côtés, car on n'a pas supposé $E$ de dimension finie.
+* Donc $\operatorname{Id}_E-f$ est inversible, d'inverse $\operatorname{Id}_E+f+f^2+\dots+f^{k-1}$. @@ On répond aux deux questions.
+= Pour un inverse : propose un candidat, puis vérifie les produits.
+# Application du théorème 5.4 | Éviter le piège de la décomposition de Dunford
+. $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$, $\Delta=\begin{pmatrix}1&0\\0&2\end{pmatrix}$ et $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$. Montrer que $A=\Delta+N$ n'est pas la décomposition de Dunford de $A$, puis trouver la bonne.
+! On vérifie les conditions du théorème une par une : $\Delta$ diagonalisable, $N$ nilpotente et $\Delta N=N\Delta$.
+* On a bien $A=\Delta+N$, $\Delta$ est diagonale et $N^2=0$, donc $N$ est nilpotente. @@ Trois conditions sont vraies : c'est ce qui rend le piège crédible.
+* $\Delta N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ et $N\Delta=\begin{pmatrix}0&2\\0&0\end{pmatrix}$. @@ On calcule les deux produits séparément.
+* Donc $\Delta N\neq N\Delta$ : ce n'est pas la décomposition de Dunford de $A$. @@ Une seule condition fausse suffit.
+* $A$ est triangulaire, de valeurs propres $1$ et $2$, distinctes. Comme $A$ est de taille $2$, elle est diagonalisable. @@ Les valeurs propres se lisent sur la diagonale, puis on applique le corollaire 4.1.
+* Le couple $(A,0)$ convient : $A$ est diagonalisable, $0$ est nilpotente, $A=A+0$ et $A\times0=0\times A$. @@ On vérifie toutes les conditions pour ce nouveau couple.
+* Par unicité, la décomposition de Dunford de $A$ est $A=A+0$. @@ Le théorème 5.4 dit qu'il n'y a qu'un seul couple possible.
+= Vérifie toujours $\Delta N=N\Delta$. Si $A$ est diagonalisable, sa partie nilpotente est $0$.
 </script>
 <script src="algebre.js"></script>
 <script src="redaction.js"></script>
@@ -2063,6 +2319,9 @@ function useSubj(id){
 }
 
 // Vues
+// Le premier modèle est ouvert, les suivants se déplient ; openM retient ce que l'élève a ouvert ou fermé
+const openM={};
+const modsHtml=l=>`<div class="cards">${l.mods.length<2?l.mods.map(modHtml).join(''):l.mods.map((m,i)=>`<details class="modx" data-m="${l.id}.${i}"${openM[subj+l.id+'.'+i]??!i?' open':''}><summary>${esc(m.title)}</summary>${modHtml(m)}</details>`).join('')}</div>`;
 const modHtml=m=>`<article class="lc k-mod"><p class="tag">Exemple rédigé · ${esc(m.src)}</p><h4>${esc(m.title)}</h4>
   ${m.txt.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="how"><b>Comment s'y prendre.</b> ${esc(m.how)}</p>
   <ol class="steps-pf">${m.steps.map(s=>`<li>${esc(s.t)}<p class="pq"><b>Pourquoi ?</b> ${esc(s.why)}</p></li>`).join('')}</ol>
@@ -2072,7 +2331,7 @@ home(){
   const nx=nextStep();
   app.innerHTML=`<section class="hero"><div>
   <h1>${esc(SB.name)}</h1>
-  <p class="lead">${SB.lead} Chaque étape commence par la leçon, avec une démonstration modèle entièrement rédigée, puis des démonstrations et des exercices de la feuille de TD à rédiger toi-même et à faire corriger, puis un quiz : trois vies, et les bonnes réponses enchaînées multiplient les points.</p>
+  <p class="lead">${SB.lead} Chaque étape commence par la leçon, avec des démonstrations modèles entièrement rédigées, puis des démonstrations et des exercices de la feuille de TD à rédiger toi-même et à faire corriger, puis un quiz : trois vies, et les bonnes réponses enchaînées multiplient les points.</p>
   <div class="stats"><div><b>${S.xp}</b><span>XP · ${rank()}</span></div><div><b>${totalStars()}/${STEPS.length*3}</b><span>étoiles</span></div><div><b>${S.best}</b><span>record du défi chrono</span></div></div>
   <div class="row"><button class="btn" data-go="recap" data-i="${Math.max(nx,0)}">${nx<0?'Tout est à 3 étoiles : rejouer l\'étape 1':'Continuer : étape '+(nx+1)}</button><button class="btn ghost" data-go="boss">Défi chrono</button></div>
   </div>${SB.hero}</section>
@@ -2087,7 +2346,7 @@ recap(){
   <p class="lead">Lis le cours, rédige toi-même les démonstrations et les exercices de TD, fais-les corriger, puis passe au quiz. Démonstrations faites : <b>${demoDone(l)}/${P.length}</b> · exercices de TD résolus : <b>${tdDone(l)}/${T.length}</b>.</p>
   <div class="row top"><button class="btn" data-go="play">Passer au quiz (${nq} questions)</button>${P.length?`<button class="btn ghost" data-go="proof" data-i="${first(P)}">Faire une démonstration</button>`:''}${T.length?`<button class="btn ghost" data-go="proof" data-i="${first(T)}">Faire un exercice de TD</button>`:''}</div>
   <h3>L'essentiel</h3><ul class="recap">${l.recap.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
-  ${l.mods.length?`<h3>Démonstration modèle</h3><p class="lead">Lis cet exemple entièrement rédigé avant de faire les démonstrations. Sur ta copie, écris les étapes numérotées ; les « Pourquoi ? » sont là pour t'expliquer.</p><div class="cards">${l.mods.map(modHtml).join('')}</div>`:''}
+  ${l.mods.length?`<h3>${l.mods.length>1?l.mods.length+' démonstrations modèles':'Démonstration modèle'}</h3><p class="lead">${l.mods.length>1?'Lis ces exemples entièrement rédigés avant de faire les démonstrations. Touche un titre pour ouvrir l\'exemple.':'Lis cet exemple entièrement rédigé avant de faire les démonstrations.'} Sur ta copie, écris les étapes numérotées ; les « Pourquoi ? » sont là pour t'expliquer.</p>${modsHtml(l)}`:''}
   <h3>Le cours</h3><div class="cards">${l.cards.map((c,i)=>c.kind==='td'?'':card(c,i)).join('')}</div>
   ${T.length?`<h3>Exercices de la feuille de TD</h3><div class="cards">${l.cards.map((c,i)=>c.kind==='td'?card(c,i):'').join('')}</div>`:''}
   <div class="row"><button class="btn" data-go="play">Passer au quiz (${nq} questions)</button><button class="btn ghost" data-go="home">Retour au parcours</button></div></section>`;
@@ -2117,7 +2376,7 @@ proof(){
   app.innerHTML=`<section class="play pf"><div class="hud"><button class="btn ghost sm" data-go="recap" data-i="${R.lv}">Retour à la leçon</button><span class="pts">${S.proofs[c.key]?(td?'Déjà résolu ✓':'Déjà démontré ✓'):st.length+' étapes attendues'}</span></div>
   <p class="kick">${td?'Exercice de TD':'Démonstration'} · leçon ${R.lv+1} · ${esc(l.title)}</p><h2 class="pt">${esc(c.title)}</h2>
   <div class="stmt">${c.txt.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
-  ${l.mods.length?`<details class="modbox"${R.mo?' open':''}><summary>Voir la démonstration modèle de la leçon</summary>${l.mods.map(modHtml).join('')}</details>`:''}
+  ${l.mods.length?`<details class="modbox"${R.mo?' open':''}><summary>${l.mods.length>1?`Voir les ${l.mods.length} démonstrations modèles`:'Voir la démonstration modèle'} de la leçon</summary>${modsHtml(l)}</details>`:''}
   <label class="ask" for="red">${td?'Ta solution':'Ta démonstration'}</label>
   <div class="kb"><div class="kbt">${Object.keys(RD.KEYS).map(k=>`<button type="button" data-kt="${k}" aria-pressed="${k===kbTab}">${k}</button>`).join('')}</div><div class="kbk" id="kbk"></div></div>
   <textarea id="red" rows="9" spellcheck="true" lang="fr" placeholder="Soit… On a… Donc…">${esc(txt)}</textarea>
@@ -2312,7 +2571,7 @@ document.addEventListener('input',e=>{
   else if(e.target.dataset?.tick!==undefined)R.ticks[+e.target.dataset.tick]=e.target.checked;
 });
 addEventListener('pagehide',keep);
-document.addEventListener('toggle',e=>{if(e.target.matches?.('.modbox')&&R)R.mo=e.target.open},true);
+document.addEventListener('toggle',e=>{const t=e.target;if(t.matches?.('.modbox')&&R)R.mo=t.open;else if(t.matches?.('.modx'))openM[subj+t.dataset.m]=t.open},true);
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   const k=e.key.toLowerCase();

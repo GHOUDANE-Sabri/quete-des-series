@@ -9,7 +9,7 @@ Jeu de révision de mathématiques de L2, avec deux matières au choix en haut d
 
 Dans chaque matière :
 
-- 12 étapes, chacune avec la leçon du cours, une démonstration modèle, puis des démonstrations et des exercices de TD à rédiger soi-même.
+- 12 étapes, chacune avec la leçon du cours, des démonstrations modèles (une par leçon en séries, trois en algèbre), puis des démonstrations et des exercices de TD à rédiger soi-même.
 - Une zone de rédaction avec clavier maths, aperçu des formules, indices et correction étape par étape.
 - Un quiz par étape : trois vies, combos, étoiles et XP.
 - Un défi chrono : « converge ou diverge ? » ou « diagonalisable ou pas ? ».
