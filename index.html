@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La quête des séries</title>
-<meta name="claude:search" content="Jeu de révision de mathématiques sur les suites et les séries (niveau L2) : 12 étapes avec le cours complet (définitions, théorèmes), des démonstrations guidées et des exercices de TD corrigés à refaire pas à pas, et des quiz avec vies, combos, étoiles et XP, plus un défi chrono « converge ou diverge ? ». Chaque réponse est expliquée avec le théorème du cours. Style tableau noir et craie, avec une tortue qui avance sur le parcours.">
+<meta name="claude:search" content="Jeu de révision de mathématiques de L2 avec deux matières, au choix par un onglet : suites et séries, et algèbre linéaire. Chaque matière a 12 étapes avec le cours complet, des démonstrations guidées et des exercices de TD corrigés à refaire pas à pas, des quiz avec vies, combos, étoiles et XP, et un défi chrono (« converge ou diverge ? », « diagonalisable ou pas ? »). Style tableau noir et craie, avec une tortue qui avance sur le parcours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,10 +14,14 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bd);background-image:radial-gradient(ellipse at 15% 0%,#2b5446 0,transparent 55%),radial-gradient(ellipse at 90% 100%,#163027 0,transparent 60%);color:var(--ch);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 header{background:linear-gradient(var(--wd2),var(--wd));border-bottom:5px solid #4a2c14;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-header .in{max-width:1180px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+header .in{max-width:1180px;margin:auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
 .logo{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;font:700 28px/1 Caveat,cursive;color:#fff4dc}
 .logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--y);color:var(--ink);font:700 26px/1 Georgia,serif}
 .logo:focus-visible{outline:3px solid var(--y);outline-offset:4px;border-radius:8px}
+.subj{display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(0,0,0,.25)}
+.subj button{cursor:pointer;border:0;border-radius:99px;background:transparent;color:#fff4dc;font:600 15px/1 Inter,sans-serif;padding:8px 16px;min-height:40px}
+.subj button:hover{background:rgba(255,255,255,.12)}
+.subj button[aria-pressed="true"]{background:var(--y);color:var(--ink)}
 #hx{font-size:14px;color:#fff4dc;background:rgba(0,0,0,.22);padding:6px 12px;border-radius:99px;white-space:nowrap}
 main{max-width:1180px;margin:auto;padding:28px 20px 40px}
 h1,h2{font-family:Caveat,cursive;font-weight:700;line-height:1.05;margin:0 0 12px;color:#fff}
@@ -139,9 +143,9 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 </style>
 </head>
 <body>
-<header><div class="in"><button class="logo" data-go="home" aria-label="Retour au parcours"><b>Σ</b>La quête des séries</button><span id="hx"></span></div></header>
+<header><div class="in"><button class="logo" data-go="home" aria-label="Retour au parcours"><b id="lgb">Σ</b><span id="lgt">La quête des séries</span></button><nav class="subj" aria-label="Matière"><button data-subj="series" aria-pressed="true">Séries</button><button data-subj="algebre" aria-pressed="false">Algèbre linéaire</button></nav><span id="hx"></span></div></header>
 <main id="app"><p class="lead">Chargement du jeu…</p></main>
-<footer>Questions tirées de ton cours de L2 (suites, séries numériques, suites et séries de fonctions, séries entières) et de sa feuille d'exercices. Ta progression reste dans ce navigateur.</footer>
+<footer id="ft">Questions tirées de ton cours de L2 (suites, séries numériques, suites et séries de fonctions, séries entières) et de sa feuille d'exercices. Ta progression reste dans ce navigateur.</footer>
 
 <script type="text/plain" id="data">
 ## L1 | Suites croissantes et limites | Semaine 1 · §1.1
@@ -1647,6 +1651,7 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 <script>window.katex||document.write('<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"><\/script>')</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>window.renderMathInElement||document.write('<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"><\/script>')</script>
+<script src="algebre.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1654,9 +1659,12 @@ const app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const tex=el=>{try{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
 
-// Lecture des questions
+const KIND={def:'Définition',thm:'Théorème',prop:'Proposition',lem:'Lemme',rem:'Remarque',ex:'Exemple',exo:'Exercice',td:'Feuille de TD'};
+
+// Lecture d'une matière : blocs #data, #cours, #td suivis du suffixe ('' pour les séries, '-al' pour l'algèbre linéaire)
+function parse(sfx){
 const LV=[],QS={};let cur,q;
-for(const line of $('#data').textContent.split('\n')){
+for(const line of $('#data'+sfx).textContent.split('\n')){
   const l=line.trim();if(!l)continue;
   if(l.startsWith('##')){const[id,title,sub]=l.slice(2).split('|').map(s=>s.trim());cur={id,title,sub,recap:[],qs:[]};LV.push(cur);continue}
   const k=l[0],v=l.slice(1).trim().replace(/\\tfrac/g,'\\frac').replace(/\$([^$]+)\$/g,(m,x)=>'$\\displaystyle '+x.replace(/^\\displaystyle\s*/,'')+'$');
@@ -1668,9 +1676,8 @@ const BOSS=LV.find(l=>l.id==='boss'),STEPS=LV.filter(l=>l!==BOSS);
 
 // Lecture du cours : fiches, énoncés et démonstrations guidées
 const TX=v=>v.replace(/\\tfrac/g,'\\frac').replace(/\$([^$]+)\$/g,(m,x)=>'$\\displaystyle '+x.replace(/^\\displaystyle\s*/,'')+'$');
-const KIND={def:'Définition',thm:'Théorème',prop:'Proposition',lem:'Lemme',rem:'Remarque',ex:'Exemple',exo:'Exercice',td:'Feuille de TD'};
 {let lv,c;
-for(const line of ($('#cours').textContent+'\n'+$('#td').textContent).split('\n')){
+for(const line of ($('#cours'+sfx).textContent+'\n'+$('#td'+sfx).textContent).split('\n')){
   const l=line.trim();if(!l)continue;
   if(l.startsWith('##')){lv=STEPS.find(s=>s.id===l.slice(2).trim());lv.cards=lv.cards||[];continue}
   const k=l[0],v=l.slice(1).trim();
@@ -1680,19 +1687,22 @@ for(const line of ($('#cours').textContent+'\n'+$('#td').textContent).split('\n'
   else if(k==='~'){const[t,why]=v.split(' @@ ');c.steps[c.steps.length-1].bad.push({t:TX(t),why:TX(why||'')})}
 }}
 for(const l of STEPS)l.cards=l.cards||[];
+return {LV,QS,BOSS,STEPS};
+}
+let LV,QS,BOSS,STEPS;
 const proofsOf=l=>l.cards.filter(c=>c.steps.length&&c.kind!=='td');
 const tdOf=l=>l.cards.filter(c=>c.kind==='td');
 const famOf=c=>{const l=STEPS.find(s=>s.cards.includes(c));return c.kind==='td'?tdOf(l):proofsOf(l)};
 
 // État
-const KEY='quete-series-v1';
+let KEY='quete-series-v1';
 const S={stars:{},xp:0,best:0,errs:[],proofs:{}};
 const load=()=>{try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let R=null,view='home',sel=0,timer=null,shown='';
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const RANKS=[[0,'Apprenti'],[150,'Sommateur'],[400,'Comparateur'],[800,'Critérieux'],[1300,'Maître des séries'],[2000,'Rayon infini']];
-const rank=()=>RANKS.filter(r=>S.xp>=r[0]).pop()[1];
+const rank=()=>SB.ranks.filter(r=>S.xp>=r[0]).pop()[1];
 const totalStars=()=>STEPS.reduce((n,l)=>n+(S.stars[l.id]||0),0);
 const nextStep=()=>{const i=STEPS.findIndex(l=>!S.stars[l.id]);return i>=0?i:STEPS.findIndex(l=>(S.stars[l.id]||0)<3)};
 const starStr=n=>'<span class="st" aria-label="'+n+' étoile'+(n>1?'s':'')+' sur 3">'+[0,1,2].map(i=>`<i class="${i<n?'on':''}">★</i>`).join('')+'</span>';
@@ -1706,18 +1716,54 @@ const HERO=`<div class="fig"><svg class="sq" viewBox="-4 -4 208 208" role="img" 
 <g fill="none" stroke="#f2eee3" stroke-width="2.4" stroke-linecap="round"><rect x="0" y="0" width="200" height="200" rx="2"/><path d="M100 0V200M100 100H200M150 100V200M150 150H200M175 150V200M175 175H200M187.5 175V200M187.5 187.5H200"/></g>
 <text x="50" y="112" text-anchor="middle" font-size="34">1/2</text><text x="150" y="60" text-anchor="middle" font-size="30">1/4</text><text x="125" y="157" text-anchor="middle" font-size="22">1/8</text><text x="175" y="131" text-anchor="middle" font-size="15">1/16</text></svg>${TURTLE}<p class="cap">$\\displaystyle\\sum_{n\\ge1}\\frac{1}{2^n}=1$</p></div>`;
 
+// Matières : chaque onglet a ses propres blocs, sa progression et son défi chrono
+const HERO_AL=`<div class="fig"><svg class="sq" viewBox="-4 -4 208 208" role="img" aria-label="Une matrice étire ses vecteurs propres le long de leur droite : par 2 sur l'une, par 1/2 sur l'autre">
+<defs><marker id="ay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffd95a"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9ad7ff"/></marker></defs>
+<path d="M0 25H200M0 50H200M0 75H200M0 100H200M0 125H200M0 150H200M0 175H200M25 0V200M50 0V200M75 0V200M100 0V200M125 0V200M150 0V200M175 0V200" stroke="#f2eee3" stroke-opacity=".12"/>
+<rect x="0" y="0" width="200" height="200" rx="2" fill="none" stroke="#f2eee3" stroke-width="2.4"/>
+<path d="M8 192L192 8" stroke="#ffd95a" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 7"/><path d="M8 8L192 192" stroke="#9ad7ff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 7"/>
+<path d="M100 100L125 75L150 100L125 125Z" fill="none" stroke="#f2eee3" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M100 100L150 50L162.5 62.5L112.5 112.5Z" fill="#ff9aa8" fill-opacity=".22" stroke="#ff9aa8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M100 100L146 54" stroke="#ffd95a" stroke-width="4" stroke-linecap="round" marker-end="url(#ay)"/><path d="M100 100L110 110" stroke="#9ad7ff" stroke-width="4" stroke-linecap="round" marker-end="url(#ab)"/>
+<circle cx="100" cy="100" r="3.5" fill="#f2eee3"/>
+<text x="128" y="50" text-anchor="middle" font-size="30" fill="#ffd95a">×2</text><text x="150" y="128" text-anchor="middle" font-size="28" fill="#9ad7ff">×½</text></svg>${TURTLE}<p class="cap">$\\displaystyle Av=\\lambda v$</p></div>`;
+const SUBJ={
+  series:{key:'quete-series-v1',sfx:'',name:'La quête des séries',logo:'Σ',ranks:RANKS,hero:HERO,
+    lead:'Ton cours de L2 en 12 étapes : suites, séries numériques, séries de fonctions et séries entières.',
+    boss:'Défi chrono : converge ou diverge ?',bossSub:'séries tirées du cours et des TD',
+    a:{v:'Converge',k:'c',lab:'Converge',fb:'converge'},b:{v:'Diverge',k:'d',lab:'Diverge',fb:'diverge'},
+    foot:"Questions tirées de ton cours de L2 (suites, séries numériques, suites et séries de fonctions, séries entières) et de sa feuille d'exercices. Ta progression reste dans ce navigateur."},
+  algebre:{key:'quete-algebre-v1',sfx:'-al',name:"La quête de l'algèbre linéaire",logo:'λ',hero:HERO_AL,
+    ranks:[[0,'Apprenti'],[150,'Combinateur'],[400,'Bâtisseur de bases'],[800,'Maître du rang'],[1300,'Diagonaliseur'],[2000,'Jordanien']],
+    lead:"Ton cours d'algèbre linéaire 3 en 12 étapes : sous-espaces, applications linéaires, bases et dimension, matrices, déterminant et rang, puis la réduction : valeurs propres, diagonalisation, Cayley-Hamilton, Dunford et Jordan.",
+    boss:'Défi chrono : diagonalisable ou pas ?',bossSub:"matrices tirées du cours et du cahier d'exercices",
+    a:{v:'Oui',k:'o',lab:'Diagonalisable',fb:'est diagonalisable'},b:{v:'Non',k:'n',lab:'Non diagonalisable',fb:"n'est pas diagonalisable"},
+    foot:"Questions tirées de ton poly d'algèbre linéaire 3 (L2) et de son cahier d'exercices. Chaque matière garde sa propre progression dans ce navigateur."}
+};
+let subj='series',SB=SUBJ.series;
+function useSubj(id){
+  if(!SUBJ[id]||!$('#data'+SUBJ[id].sfx))id='series';
+  subj=id;SB=SUBJ[id];KEY=SB.key;
+  ({LV,QS,BOSS,STEPS}=SB.data||(SB.data=parse(SB.sfx)));
+  for(const k in S)delete S[k];
+  Object.assign(S,{stars:{},xp:0,best:0,errs:[],proofs:{}});load();
+  $('#lgb').textContent=SB.logo;$('#lgt').textContent=SB.name;$('#ft').textContent=SB.foot;document.title=SB.name;
+  document.querySelectorAll('[data-subj]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.subj===id)));
+  try{localStorage.setItem('quete-subject',id)}catch(e){}
+}
+
 // Vues
 const V={
 home(){
   const nx=nextStep();
   app.innerHTML=`<section class="hero"><div>
-  <h1>La quête des séries</h1>
-  <p class="lead">Ton cours de L2 en 12 étapes : suites, séries numériques, séries de fonctions et séries entières. Chaque étape commence par la leçon, ses démonstrations et des exercices de la feuille de TD à refaire pas à pas, puis un quiz : trois vies, et les bonnes réponses enchaînées multiplient les points.</p>
+  <h1>${esc(SB.name)}</h1>
+  <p class="lead">${SB.lead} Chaque étape commence par la leçon, ses démonstrations et des exercices de la feuille de TD à refaire pas à pas, puis un quiz : trois vies, et les bonnes réponses enchaînées multiplient les points.</p>
   <div class="stats"><div><b>${S.xp}</b><span>XP · ${rank()}</span></div><div><b>${totalStars()}/${STEPS.length*3}</b><span>étoiles</span></div><div><b>${S.best}</b><span>record du défi chrono</span></div></div>
   <div class="row"><button class="btn" data-go="recap" data-i="${Math.max(nx,0)}">${nx<0?'Tout est à 3 étoiles : rejouer l\'étape 1':'Continuer : étape '+(nx+1)}</button><button class="btn ghost" data-go="boss">Défi chrono</button></div>
-  </div>${HERO}</section>
+  </div>${SB.hero}</section>
   <section class="map"><h2>Le parcours</h2><ol class="steps">${STEPS.map((l,i)=>`<li><button class="stp${i===nx?' cur':''}${S.stars[l.id]?' done':''}" data-go="recap" data-i="${i}"><span class="num">${i+1}</span><span class="tt">${esc(l.title)}</span><span class="sub">${esc(l.sub)} · ${l.qs.length} questions</span><span class="sub dm">Démonstrations : ${demoDone(l)}/${proofsOf(l).length} · TD : ${tdDone(l)}/${tdOf(l).length}</span>${starStr(S.stars[l.id]||0)}${i===nx?TURTLE:''}</button></li>`).join('')}</ol>
-  <div class="extra"><button class="card boss" data-go="boss"><span class="tt">Défi chrono : converge ou diverge ?</span><span class="sub">60 secondes, ${BOSS.qs.length} séries tirées du cours et des TD. Une erreur coûte 5 secondes. Record : ${S.best}</span></button>
+  <div class="extra"><button class="card boss" data-go="boss"><span class="tt">${SB.boss}</span><span class="sub">60 secondes, ${BOSS.qs.length} ${SB.bossSub}. Une erreur coûte 5 secondes. Record : ${S.best}</span></button>
   <button class="card" data-go="errs" ${S.errs.length?'':'disabled'}><span class="tt">Revoir mes erreurs</span><span class="sub">${S.errs.length?S.errs.length+' question'+(S.errs.length>1?'s':'')+' à retravailler. Une bonne réponse la retire de la liste.':'Aucune erreur enregistrée pour l\'instant.'}</span></button></div></section>`;
 },
 recap(){
@@ -1763,9 +1809,9 @@ result(){
 boss(){
   const q=QS[R.ids[R.i%R.ids.length]];
   app.innerHTML=`<section class="play bossv"><div class="hud"><button class="btn ghost sm" data-go="home">Quitter</button><div class="bar t"><i id="tm" style="width:${R.t/60*100}%"></i></div><span id="tl" class="pts">${R.t} s</span><span class="pts">${R.good} juste${R.good>1?'s':''}</span></div>
-  <p class="kick">Défi chrono · touche C ou D au clavier</p><h2 class="q huge">${esc(q.q)}</h2>
-  <div class="opts"><button class="opt" data-cd="Converge"><kbd>C</kbd><span>Converge</span></button><button class="opt" data-cd="Diverge"><kbd>D</kbd><span>Diverge</span></button></div>
-  ${R.last?`<div class="fb ${R.last.ok?'win':'lose'} slim" role="status"><b>${R.last.ok?'Juste':'Raté (−5 s)'}</b><span>${esc(R.last.q)} ${R.last.a==='Converge'?'converge':'diverge'} : ${esc(R.last.e)}.</span></div>`:''}</section>`;
+  <p class="kick">Défi chrono · touche ${SB.a.k.toUpperCase()} ou ${SB.b.k.toUpperCase()} au clavier</p><h2 class="q huge">${esc(q.q)}</h2>
+  <div class="opts">${[SB.a,SB.b].map(o=>`<button class="opt" data-cd="${o.v}"><kbd>${o.k.toUpperCase()}</kbd><span>${o.lab}</span></button>`).join('')}</div>
+  ${R.last?`<div class="fb ${R.last.ok?'win':'lose'} slim" role="status"><b>${R.last.ok?'Juste':'Raté (−5 s)'}</b><span>${esc(R.last.q)} ${R.last.a===SB.a.v?SB.a.fb:SB.b.fb} : ${esc(R.last.e)}.</span></div>`:''}</section>`;
 },
 bossEnd(){
   const miss=[...new Set(R.miss)];
@@ -1868,6 +1914,7 @@ function go(g,i){
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.subj){if(b.dataset.subj!==subj){clearInterval(timer);useSubj(b.dataset.subj);R=null;view='home';shown='';render()}return}
   if(b.dataset.pick!==undefined)pick(+b.dataset.pick);
   else if(b.dataset.pf!==undefined)pfPick(+b.dataset.pf);
   else if(b.dataset.cd)cd(b.dataset.cd);
@@ -1883,16 +1930,18 @@ document.addEventListener('keydown',e=>{
     if(R.opts.length){let i='abcd'.indexOf(k);if(i<0)i='1234'.indexOf(k);if(k.length===1&&i>=0&&i<R.opts.length){e.preventDefault();pfPick(i)}}
     else if(k==='enter'&&!e.target.closest('button')){e.preventDefault();go('pnext')}
   }else if(view==='boss'){
-    if(k==='c'||k==='arrowleft'){e.preventDefault();cd('Converge')}
-    else if(k==='d'||k==='arrowright'){e.preventDefault();cd('Diverge')}
+    if(k===SB.a.k||k==='arrowleft'){e.preventDefault();cd(SB.a.v)}
+    else if(k===SB.b.k||k==='arrowright'){e.preventDefault();cd(SB.b.v)}
   }
 });
 
 // Démarrage, avec reprise de partie après une mise à jour de la page
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({S,R,view,sel}));
+hot?.snapshot?.(()=>({S,R,view,sel,subj}));
 function start(d){
-  load();
+  let s0=d&&d.subj;
+  if(!s0)try{s0=localStorage.getItem('quete-subject')}catch(e){}
+  useSubj(s0||'series');
   if(d&&d.S)Object.assign(S,d.S);
   if(d&&d.view){R=d.R;view=d.view;sel=d.sel||0}
   if(!R&&!['home','recap'].includes(view))view='home';
