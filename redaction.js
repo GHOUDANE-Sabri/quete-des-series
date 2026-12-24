@@ -11,6 +11,9 @@ const SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','�
 const FR=new Set('un le la de et on or si ou en au du il sa se ce ne ni tu ma ta me te es as ai eu va vu su lu nu pu an us ok cf qu td ex by to is in bo dt'.split(' '));
 const L='A-Za-zÀ-ÖØ-öø-ÿœŒ';
 
+// Lettres grecques écrites en toutes lettres et flèches tapées au clavier -> symboles
+const GR={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',theta:'θ',lambda:'λ',mu:'μ',pi:'π',rho:'ρ',sigma:'σ',phi:'φ',Delta:'Δ',Sigma:'Σ',Phi:'Φ'};
+const pre=s=>s.replace(new RegExp(`(?<![${L}\\\\])(${Object.keys(GR).join('|')})(?![${L}])`,'g'),m=>GR[m]).replace(/<=>/g,'⇔').replace(/=>/g,'⇒').replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/->/g,'→');
 // Découpe une ligne : t = m (maths), w (mot), s (espace), p (ponctuation)
 function lex(s){
   const out=[],re=new RegExp(`(\\s+)|([${L}]+)|(\\d+)|([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺]+)|([\\s\\S])`,'gu');let m;
@@ -108,7 +111,7 @@ function parse(T,a,b){
 }
 const kt=(tex,raw)=>{try{return window.katex.renderToString('\\displaystyle '+tex,{throwOnError:true,strict:false})}catch(e){return esc(raw)}};
 function line(s){
-  const T=pair(lex(s));let h='',i=0;
+  const T=pair(lex(pre(s)));let h='',i=0;
   const isOp=x=>x&&(x.k==='o'||x.k==='f');
   while(i<T.length){
     if(T[i].t!=='m'){h+=esc(T[i].v);i++;continue}
@@ -155,7 +158,7 @@ const norm=s=>{
   s=s.replace(/\\frac(\d)(\d)/g,'$1/$2').replace(/\\sqrt/g,'√').replace(/\\operatorname/g,'');
   for(const[t,u]of INV)s=s.split(t).join(u);
   s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺]+/g,m=>'^'+[...m].map(c=>SUP[c]).join('')).replace(/~/g,'∼').replace(/−/g,'-').replace(/’|′/g,"'");
-  return s.replace(/[\s{}()\\·×*$]/g,'');
+  return pre(s).replace(/[\s{}()\\·×*$]/g,'');
 };
 function spot(step,txt){
   const u=norm(txt),f=(step.match(/\$[^$]+\$/g)||[]).map(x=>norm(x.slice(1,-1))).filter(x=>x.length>=4&&/[=<>≤≥≠∈∼→⊂⇒⇔]/.test(x));
@@ -192,7 +195,7 @@ ${txt.slice(0,12000).replace(/<\/?copie>/gi,'')}
 {"verdict":"juste"|"presque"|"a_revoir","resume":"une ou deux phrases","points":[{"ok":true|false,"extrait":"court passage de la copie","commentaire":"pourquoi c'est juste, ou l'erreur et comment la corriger"}],"manque":["étape ou justification absente"],"conseil":"la prochaine chose à faire"}
 "juste" : la preuve est complète et correcte, aux détails de rédaction près. "presque" : l'idée est bonne mais il manque une justification ou il y a une petite erreur. "a_revoir" : erreur de fond ou preuve très incomplète.
 De 2 à 6 points, dans l'ordre de la copie. Dans "manque" et "conseil", guide l'élève sans rédiger toute la preuve à sa place.
-Écris les maths avec la même écriture simple que l'élève et des symboles comme ≤, ∈, →. N'utilise jamais de LaTeX ni de barre oblique inverse.`
+Écris les maths avec la même écriture simple que l'élève et des symboles comme ≤, ∈, →, ε, λ (jamais « epsilon » en toutes lettres). N'utilise jamais de LaTeX ni de barre oblique inverse.`
 :`Commence par un verdict clair (juste, presque ou à revoir), puis reprends la copie étape par étape, dis ce qui manque et donne un conseil.`);
 }
 window.RD={html,KEYS,insert,nextSlot,spot,prompt,line,esc};
