@@ -123,6 +123,13 @@ button{font:inherit;color:inherit}
 .lc h4{font:600 18px/1.4 Inter,sans-serif;color:#fff;margin:0 0 8px}
 .lc p,.stmt p{line-height:1.9}
 .lc .btn{margin-top:6px}
+.lc.k-mod{border-left-color:#ffb27a;background:rgba(255,178,122,.06)}
+.lc.k-mod .steps-pf li{animation:none}
+.lc .how{margin:12px 0;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.18)}
+.lc .how b,.lc .pq b{color:#ffb27a;font-weight:600}
+.lc .pq{margin:4px 0 0;font-size:15px;color:var(--dim)}
+.modbox{margin:14px 0}
+.modbox summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#ffb27a;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .sub.dm{color:var(--b)}
 .pt{font-size:clamp(28px,3.6vw,38px)}
 .stmt{padding:14px 16px;border-left:4px solid var(--y);background:rgba(255,255,255,.04);border-radius:0 12px 12px 0}
@@ -1651,6 +1658,264 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 <script>window.katex||document.write('<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"><\/script>')</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>window.renderMathInElement||document.write('<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"><\/script>')</script>
+<script type="text/plain" id="mod">
+## L1
+# Feuille de TD, exercice 4 | Montrer qu'une suite converge et trouver sa limite
+. $(u_n)$ vérifie $u_n\in]0;1[$ et $(1-u_n)u_{n+1}>\frac14$ pour tout $n$. Montrer que $(u_n)$ converge et trouver sa limite.
+! On ne connaît pas $u_n$ en fonction de $n$. On montre donc « croissante et majorée », ce qui donne l'existence de la limite, puis on passe à la limite dans la relation pour la calculer.
+* Pour tout réel $x$ : $x(1-x)=\frac14-\left(x-\frac12\right)^2\le\frac14$. En particulier $(1-u_n)u_n\le\frac14$. @@ L'énoncé fait apparaître $\frac14$ : on cherche à comparer $(1-u_n)u_n$ à ce même nombre.
+* Donc $(1-u_n)u_n\le\frac14<(1-u_n)u_{n+1}$. @@ On met bout à bout l'inégalité trouvée et celle de l'énoncé pour comparer $u_n$ et $u_{n+1}$.
+* Comme $u_n<1$, on a $1-u_n>0$ ; en divisant, $u_n<u_{n+1}$ : la suite est croissante. @@ On vérifie toujours le signe avant de diviser une inégalité : s'il était négatif, elle changerait de sens.
+* $(u_n)$ est croissante et majorée par 1 : elle converge vers un réel $l$ (théorème 1.1.2). @@ On cite le théorème et on écrit ses deux hypothèses. Sans cette étape, on n'a pas le droit de parler de $l$.
+* En passant à la limite dans $(1-u_n)u_{n+1}>\frac14$ : $(1-l)l\ge\frac14$. @@ À la limite, une inégalité stricte devient large : $>$ devient $\ge$.
+* Or $(1-l)l=\frac14-\left(l-\frac12\right)^2$, donc $\left(l-\frac12\right)^2\le0$ et $l=\frac12$. @@ Un carré est positif : s'il est aussi inférieur ou égal à 0, il est nul.
+= Conclusion à écrire : « $(u_n)$ converge et sa limite est $\frac12$. » L'ordre compte : d'abord prouver que la limite existe, ensuite la calculer.
+## L2
+# Feuille de TD, exercice 11 | Trouver un équivalent quand les termes dominants s'annulent
+. $a,b,c>0$. Trouver un équivalent simple de $u_n=\frac{2n}{n+a}-\frac{n}{n+b}-\frac{n}{n+c}$.
+! Chaque quotient tend vers 1 et $2-1-1=0$ : les équivalents ne suffisent pas. On fait un développement limité, et on le pousse jusqu'au premier terme non nul.
+* $\frac{n}{n+a}=\frac{1}{1+\frac an}$ avec $\frac an\to0$. @@ On factorise par $n$ pour faire apparaître une quantité qui tend vers 0 : c'est la condition pour utiliser un DL en 0.
+* Avec $\frac{1}{1+x}=1-x+x^2+o(x^2)$ : $\frac{n}{n+a}=1-\frac an+\frac{a^2}{n^2}+o\left(\frac{1}{n^2}\right)$. De même avec $b$ et $c$. @@ On va jusqu'à l'ordre 2 par prudence, au cas où le terme en $\frac1n$ disparaîtrait aussi.
+* On additionne : $u_n=\frac{b+c-2a}{n}+\frac{2a^2-b^2-c^2}{n^2}+o\left(\frac{1}{n^2}\right)$. @@ On a le droit d'additionner des développements limités, alors qu'on n'a pas le droit d'additionner des équivalents.
+* Si $b+c\neq2a$ : $u_n\sim\frac{b+c-2a}{n}$. @@ Le premier terme non nul du développement est l'équivalent. Il faut dire à quelle condition il est non nul.
+* Si $b+c=2a$ : $2a^2=\frac{(b+c)^2}{2}$, donc $2a^2-b^2-c^2=-\frac{(b-c)^2}{2}$. Si $b\neq c$, $u_n\sim-\frac{(b-c)^2}{2n^2}$. @@ Le terme en $\frac1n$ est nul : on passe au suivant, déjà calculé.
+* Si $b+c=2a$ et $b=c$, alors $a=b=c$ et $u_n=0$ pour tout $n$. @@ On termine par le dernier cas, pour que toutes les situations soient traitées.
+= Quand une différence d'équivalents donne 0, on n'écrit jamais $u_n\sim0$ : on fait un DL plus précis.
+## L3
+# Feuille de TD, exercice 14 (P6), (P11) et (P8) | Prouver ou réfuter une relation avec o et O
+. 1) $u_n=o(n^2+n^3)$ donne-t-il $u_n=o(n^3)$ ? 2) $u_n=n^2+o(n)$ donne-t-il $u_n=O(n^2)$ ? 3) $u_n=o(n^2)+O(n^3)$ donne-t-il $u_n=o(n^2)$ ?
+! On traduit : $o(v_n)$ s'écrit $v_n\varepsilon_n$ avec $\varepsilon_n\to0$ ; $O(v_n)$ s'écrit $v_nb_n$ avec $(b_n)$ bornée. Pour prouver « oui », on factorise. Pour prouver « non », un contre-exemple suffit.
+* 1) $u_n=(n^2+n^3)\varepsilon_n$ avec $\varepsilon_n\to0$. @@ On écrit la définition de l'hypothèse. C'est toujours la première ligne.
+* 1) On factorise par $n^3$ : $u_n=n^3\left(\frac1n+1\right)\varepsilon_n$. @@ On veut conclure sur $n^3$, donc on fait apparaître $n^3$ en facteur.
+* 1) $\left(\frac1n+1\right)\varepsilon_n\to1\times0=0$, donc $u_n=o(n^3)$ : oui. @@ On vérifie que ce qui multiplie $n^3$ tend vers 0 : c'est la définition de la conclusion.
+* 2) $u_n=n^2+n\varepsilon_n=n^2\left(1+\frac{\varepsilon_n}{n}\right)$, et la parenthèse tend vers 1. @@ Même méthode : traduire, puis factoriser par la suite de la conclusion.
+* 2) Une suite convergente est bornée, donc $u_n=O(n^2)$ : oui. @@ Pour un $O$, il suffit que le facteur soit borné. Il n'a pas besoin de tendre vers 0.
+* 3) $u_n=n^3$ vérifie l'hypothèse ($n^3=0+n^3$), mais $\frac{u_n}{n^2}=n\to+\infty$ : non. @@ On vérifie les deux choses : le contre-exemple satisfait l'hypothèse et ne satisfait pas la conclusion.
+= Oui : traduire, factoriser, conclure. Non : donner une suite précise et vérifier qu'elle contredit l'énoncé.
+## L4
+# Feuille de TD, exercice 19 e) | Calculer une somme par télescopie
+. Étudier la série $\sum_{k\ge1}\frac{\sqrt{k+1}-3\sqrt k}{3^{k+1}}$ et calculer sa somme.
+! On demande la somme exacte : on calcule la somme partielle $S_n$. On cherche donc à écrire le terme général sous la forme $v_{k+1}-v_k$.
+* On sépare : $\frac{\sqrt{k+1}-3\sqrt k}{3^{k+1}}=\frac{\sqrt{k+1}}{3^{k+1}}-\frac{\sqrt k}{3^k}$. @@ On simplifie par 3 dans le second terme : $\frac{3}{3^{k+1}}=\frac{1}{3^k}$. Les deux morceaux ont alors la même forme.
+* En posant $v_k=\frac{\sqrt k}{3^k}$, le terme général est $v_{k+1}-v_k$. @@ Donner un nom à la suite rend la télescopie évidente à lire.
+* $S_n=\sum_{k=1}^n(v_{k+1}-v_k)=v_{n+1}-v_1=\frac{\sqrt{n+1}}{3^{n+1}}-\frac13$. @@ Il reste le dernier moins le premier. On vérifie avec $n=1$ : $S_1=v_2-v_1$.
+* $\frac{\sqrt{n+1}}{3^{n+1}}\to0$ par croissances comparées, donc $S_n\to-\frac13$. @@ La convergence d'une série est, par définition, celle de la suite $(S_n)$.
+* La série converge et $\sum_{k=1}^{\infty}\frac{\sqrt{k+1}-3\sqrt k}{3^{k+1}}=-\frac13$. @@ On écrit la somme infinie seulement maintenant, une fois la convergence prouvée.
+= On travaille toujours sur la somme partielle $S_n$, avec un nombre fini de termes, puis on fait tendre $n$ vers l'infini.
+## L5
+# Feuille de TD, exercice 28 | Prouver une convergence par comparaison
+. $\sum u_n$ est une série convergente à termes positifs. Montrer que $\sum\ln(1+u_n)$ converge.
+! On ne connaît pas $u_n$ : impossible de calculer. On cherche une inégalité entre $\ln(1+u_n)$ et $u_n$, puis on applique le théorème de comparaison.
+* Pour $x\ge0$, on pose $g(x)=x-\ln(1+x)$. @@ Pour prouver une inégalité entre deux expressions, on étudie leur différence.
+* $g'(x)=1-\frac{1}{1+x}=\frac{x}{1+x}\ge0$ et $g(0)=0$, donc $g(x)\ge0$ : $\ln(1+x)\le x$. @@ $g$ est croissante et part de 0 : elle reste positive.
+* Comme $u_n\ge0$, on a aussi $1+u_n\ge1$, donc $\ln(1+u_n)\ge0$. @@ Le théorème de comparaison exige des termes positifs : on le vérifie explicitement.
+* Ainsi $0\le\ln(1+u_n)\le u_n$ pour tout $n$. @@ C'est exactement l'hypothèse du théorème, écrite sous sa forme.
+* $\sum u_n$ converge, donc $\sum\ln(1+u_n)$ converge (théorème 2.2.1). @@ On majore par une série convergente. Majorer par une série divergente ne prouverait rien.
+= Trois choses à écrire : les termes sont positifs, l'inégalité, et la nature de la série qui sert de référence.
+## L6
+# Feuille de TD, exercice 23 q) | Se ramener à une série de Riemann
+. Étudier la nature de $\sum_{n\ge1}\frac{\sqrt{n+1}-\sqrt n}{n}$.
+! On cherche un équivalent de la forme $\frac{C}{n^\alpha}$. La différence de racines est une forme indéterminée : on utilise la quantité conjuguée.
+* $\sqrt{n+1}-\sqrt n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{n+1}+\sqrt n}$. @@ On multiplie en haut et en bas par la somme des racines : la différence devient une somme, bien plus facile à estimer.
+* $\sqrt{n+1}+\sqrt n=\sqrt n\left(\sqrt{1+\frac1n}+1\right)\sim2\sqrt n$. @@ On factorise par le terme dominant au lieu d'additionner des équivalents : la parenthèse tend vers 2.
+* Donc $\frac{\sqrt{n+1}-\sqrt n}{n}\sim\frac{1}{2\sqrt n\cdot n}=\frac{1}{2n^{3/2}}$. @@ Les produits et les quotients d'équivalents sont autorisés.
+* Les termes sont positifs, et $\sum\frac{1}{n^{3/2}}$ est une série de Riemann avec $\alpha=\frac32>1$, donc convergente. @@ On annonce la valeur de $\alpha$ et on la compare à 1 : c'est ce que le correcteur cherche.
+* Par équivalence, $\sum\frac{\sqrt{n+1}-\sqrt n}{n}$ converge (proposition 2.2.2). @@ La positivité, écrite à la ligne précédente, est indispensable pour utiliser les équivalents.
+= Plan type : équivalent en $\frac{C}{n^\alpha}$, signe des termes, valeur de $\alpha$, conclusion.
+## L7
+# Feuille de TD, exercice 34 e) | Appliquer le critère de D'Alembert
+. Étudier la nature de $\sum\frac{2^n(n!)^2}{(2n)!}$.
+! Il y a des factorielles : on pense à D'Alembert, car elles se simplifient dans le quotient $\frac{u_{n+1}}{u_n}$. Avec des puissances $n$-ièmes seules, on penserait plutôt à Cauchy.
+* On pose $u_n=\frac{2^n(n!)^2}{(2n)!}>0$. @@ Le critère demande des termes strictement positifs : on le dit tout de suite.
+* $\frac{u_{n+1}}{u_n}=\frac{2^{n+1}}{2^n}\cdot\frac{((n+1)!)^2}{(n!)^2}\cdot\frac{(2n)!}{(2n+2)!}$. @@ On regroupe ce qui se ressemble. Attention : $2(n+1)=2n+2$, pas $2n+1$.
+* $\frac{(n+1)!}{n!}=n+1$ et $\frac{(2n)!}{(2n+2)!}=\frac{1}{(2n+2)(2n+1)}$. @@ Entre $(2n)!$ et $(2n+2)!$ il y a deux facteurs de plus.
+* Donc $\frac{u_{n+1}}{u_n}=\frac{2(n+1)^2}{2(n+1)(2n+1)}=\frac{n+1}{2n+1}$. @@ On simplifie complètement avant de chercher la limite.
+* $\frac{n+1}{2n+1}\to\frac12<1$ : la série converge (critère de D'Alembert). @@ On compare la limite à 1. Si elle valait exactement 1, on ne pourrait pas conclure.
+= À écrire : termes strictement positifs, quotient simplifié, limite, comparaison à 1.
+## L8
+# Feuille de TD, exercice 40 | Convergente, mais pas absolument
+. Étudier la convergence absolue puis la convergence de $\sum_{n\ge1}\frac{(-1)^n}{n+\sqrt n}$.
+! On commence par la convergence absolue : si elle marche, c'est fini. Sinon, on essaie le critère des séries alternées.
+* $\left|\frac{(-1)^n}{n+\sqrt n}\right|=\frac{1}{n+\sqrt n}\sim\frac1n$. @@ La valeur absolue fait disparaître $(-1)^n$ ; $\sqrt n$ est négligeable devant $n$.
+* Les termes sont positifs et $\sum\frac1n$ diverge : la série ne converge pas absolument. @@ Attention, cela ne veut pas dire qu'elle diverge. Il faut continuer.
+* On pose $a_n=\frac{1}{n+\sqrt n}$ : le terme général est $(-1)^na_n$ avec $a_n>0$. @@ On met la série sous la forme demandée par le critère.
+* $n+\sqrt n$ est croissante et tend vers $+\infty$, donc $(a_n)$ est décroissante et tend vers 0. @@ Ce sont les deux hypothèses du critère. La décroissance est celle qu'on oublie le plus souvent.
+* D'après le critère des séries alternées (proposition 2.4.2), $\sum\frac{(-1)^n}{n+\sqrt n}$ converge. @@ On cite le critère après avoir vérifié toutes ses hypothèses.
+= « Ne converge pas absolument » n'est pas « diverge ». Les trois hypothèses à vérifier : $a_n$ positif, décroissant, de limite nulle.
+## L9
+# Feuille de TD, exercice 73 (f8) | Écrire un produit de Cauchy
+. Pour $|x|<1$, écrire $\frac{e^x}{1-x}$ comme la somme d'une série de la forme $\sum c_nx^n$.
+! C'est un produit de deux fonctions dont on connaît les séries. On vérifie que les deux convergent absolument, puis on calcule $c_n$ avec la formule du produit.
+* $\frac{1}{1-x}=\sum_{n=0}^{\infty}x^n$ converge absolument car $|x|<1$. @@ C'est une série géométrique ; $\sum|x|^n$ converge aussi.
+* $e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converge absolument pour tout réel $x$. @@ Les deux convergences absolues sont l'hypothèse du théorème : on ne peut pas s'en passer.
+* Le terme général du produit est $\sum_{k=0}^n\frac{x^k}{k!}\cdot x^{n-k}$. @@ C'est la formule $\sum_{k=0}^na_kb_{n-k}$ : la somme des deux indices vaut toujours $n$.
+* Or $x^k\cdot x^{n-k}=x^n$ ne dépend pas de $k$ : ce terme vaut $\left(\sum_{k=0}^n\frac{1}{k!}\right)x^n$. @@ Ce qui ne dépend pas de l'indice $k$ sort de la somme.
+* D'après le théorème 2.4.2, pour $|x|<1$ : $\frac{e^x}{1-x}=\sum_{n=0}^{\infty}\left(\sum_{k=0}^n\frac{1}{k!}\right)x^n$. @@ On rappelle le domaine $|x|<1$ dans la conclusion. Vérification : les premiers coefficients sont $1$ puis $1+1=2$.
+= On ne multiplie jamais terme à terme : chaque $c_n$ est une somme de $n+1$ produits.
+## L10
+# Feuille de TD, exercice 59 a), b) et c) | Étudier une série de fonctions
+. Pour $n\ge0$, $f_n(x)=\frac{e^{-nx}}{1+n^2}$. Sur quel ensemble $\sum f_n$ converge-t-elle ? La somme $S$ y est-elle continue ?
+! Pour le domaine, on fixe $x$ et on étudie une série numérique. Pour la continuité, on majore $|f_n(x)|$ par un nombre qui ne dépend pas de $x$ : c'est la convergence normale.
+* Soit $x<0$ : $f_n(x)=\frac{e^{n|x|}}{1+n^2}\to+\infty$ par croissances comparées, donc $\sum f_n(x)$ diverge. @@ Le terme général ne tend pas vers 0 : c'est la façon la plus rapide de prouver une divergence.
+* Soit $x\ge0$ : $e^{-nx}\le1$, donc $0\le f_n(x)\le\frac{1}{1+n^2}\le\frac{1}{n^2}$ pour $n\ge1$. @@ Le majorant $\frac{1}{1+n^2}$ ne contient plus $x$. C'est tout l'enjeu de l'étape.
+* $\sum\frac{1}{n^2}$ converge (Riemann, $\alpha=2>1$), donc $\sum\frac{1}{1+n^2}$ converge et $\sum f_n$ converge normalement sur $[0;+\infty[$. @@ Même majorant pour tous les $x$, et série des majorants convergente : c'est la définition.
+* La convergence normale entraîne la convergence simple : le domaine de $S$ est $[0;+\infty[$. @@ On réunit les deux cas pour répondre à la première question.
+* Chaque $f_n$ est continue et la convergence est normale : $S$ est continue sur $[0;+\infty[$ (théorème 3.2.1). @@ Il y a deux hypothèses dans le théorème, on les cite toutes les deux.
+= Un majorant qui dépend encore de $x$ ne prouve que la convergence simple. Pour la convergence normale, il ne doit rester que $n$.
+## L11
+# Feuille de TD, exercice 64 d) | Rayon de convergence et somme
+. Trouver le rayon de convergence $R$ de $\sum_{n\ge0}nx^{2n}$ et calculer sa somme sur $]-R;R[$.
+! Seules les puissances paires apparaissent. Pour le rayon, on applique D'Alembert à la série numérique, $x$ compris. Pour la somme, on se ramène à $\sum ny^n$ avec $y=x^2$.
+* Pour $x\neq0$ : $\left|\frac{(n+1)x^{2n+2}}{nx^{2n}}\right|=\frac{n+1}{n}x^2\to x^2$. @@ On garde $x$ dans le quotient, car un coefficient sur deux est nul : on ne peut pas diviser par lui.
+* Si $|x|<1$, la limite est inférieure à 1 et la série converge ; si $|x|>1$, elle diverge. Donc $R=1$. @@ $x^2<1$ équivaut à $|x|<1$. Le rayon porte sur $|x|$, pas sur $x^2$.
+* Pour $|y|<1$ : $\sum_{n=0}^{\infty}y^n=\frac{1}{1-y}$. En dérivant terme à terme, $\sum_{n=1}^{\infty}ny^{n-1}=\frac{1}{(1-y)^2}$. @@ Le facteur $n$ fait penser à une dérivée. On a le droit de dériver terme à terme à l'intérieur de l'intervalle de convergence.
+* En multipliant par $y$ : $\sum_{n=0}^{\infty}ny^n=\frac{y}{(1-y)^2}$. @@ Il manquait une puissance de $y$. Le terme $n=0$ est nul, on peut l'ajouter.
+* Pour $|x|<1$, $y=x^2$ vérifie $|y|<1$, donc $\sum_{n=0}^{\infty}nx^{2n}=\frac{x^2}{(1-x^2)^2}$. @@ Avant de remplacer, on vérifie que la nouvelle valeur est dans le domaine de validité.
+= Un facteur $n$ fait penser à dériver la série géométrique ; un facteur $\frac1n$ fait penser à l'intégrer.
+## L12
+# Feuille de TD, exercice 73 (f6) | Développer une fonction en série entière
+. Développer $f(x)=\frac{x}{1+2x}$ en série entière et préciser où la formule est valable.
+! On ne calcule pas les dérivées successives. On reconnaît un développement usuel, ici $\frac{1}{1-u}$, et on remplace $u$.
+* Pour $|u|<1$ : $\frac{1}{1-u}=\sum_{n=0}^{\infty}u^n$. @@ On écrit le développement usuel avec sa condition avant de l'utiliser.
+* $\frac{1}{1+2x}=\frac{1}{1-(-2x)}$ : on prend $u=-2x$. @@ On force la forme $1-u$ : le signe passe dans $u$.
+* La condition $|-2x|<1$ équivaut à $|x|<\frac12$. @@ On traduit tout de suite la condition sur $u$ en condition sur $x$.
+* Donc $\frac{1}{1+2x}=\sum_{n=0}^{\infty}(-2)^nx^n$ pour $|x|<\frac12$. @@ $(-2x)^n=(-2)^nx^n$ : la puissance porte aussi sur le $-2$.
+* En multipliant par $x$ : $f(x)=\sum_{n=0}^{\infty}(-2)^nx^{n+1}=\sum_{n=1}^{\infty}(-2)^{n-1}x^n$ sur $\left]-\frac12;\frac12\right[$. @@ On décale l'indice pour lire le coefficient de $x^n$. Vérification : pour $n=1$, le coefficient est 1, et $f(x)\sim x$ en 0.
+= Développement usuel, changement de variable, condition sur $x$, puis remise en ordre des puissances.
+</script>
+<script type="text/plain" id="mod-al">
+## L1
+# Exercice du cours, §1.1 | Prouver qu'un ensemble est un sous-espace vectoriel
+. $F$ est l'ensemble des polynômes $P\in\mathbb{R}[X]$ tels que $P(0)=P(1)$. Montrer que $F$ est un sous-espace vectoriel de $\mathbb{R}[X]$.
+! C'est toujours le même plan : $F$ n'est pas vide, puis $x+ty\in F$ pour tous $x,y\in F$ et tout réel $t$ (proposition 1.2).
+* Le polynôme nul vérifie $0(0)=0=0(1)$, donc $0\in F$ et $F\neq\emptyset$. @@ On teste toujours le vecteur nul en premier : s'il n'y est pas, c'est fini, $F$ n'est pas un sous-espace.
+* Soient $P,Q\in F$ et $t\in\mathbb{R}$. On pose $H=P+tQ$. @@ On prend des éléments quelconques de $F$. Un exemple précis ne prouverait rien.
+* $H(0)=P(0)+tQ(0)$. @@ On calcule un seul côté de l'égalité à démontrer.
+* Or $P(0)=P(1)$ et $Q(0)=Q(1)$, donc $H(0)=P(1)+tQ(1)=H(1)$. @@ C'est ici que l'hypothèse $P,Q\in F$ est utilisée. Si elle ne sert nulle part, il y a une erreur.
+* Donc $P+tQ\in F$ : $F$ est un sous-espace vectoriel de $\mathbb{R}[X]$. @@ On a vérifié la condition d'appartenance à $F$, puis on conclut avec la proposition 1.2.
+= Phrases types : « $0\in F$ », « soient $x,y\in F$ et $t\in\mathbb{R}$ », « donc $x+ty\in F$ ».
+## L2
+# Exercice du cours, §1.4 | Linéaire ou pas, noyau et image
+. $f(x,y)=(x+y,\,x-2y,\,0)$ et $g(x,y)=(x+y,\,x-2y,\,1)$ de $\mathbb{R}^2$ dans $\mathbb{R}^3$. Montrer que $f$ est linéaire et pas $g$, puis trouver $\operatorname{Ker}f$ et $\operatorname{Im}f$.
+! Pour prouver la linéarité, on calcule $f(u+tv)$ avec des vecteurs quelconques. Pour la réfuter, un seul défaut suffit, et le plus simple à tester est $g(0)$.
+* Soient $u=(x,y)$, $v=(x',y')$ et $t\in\mathbb{R}$ : $u+tv=(x+tx',\,y+ty')$. @@ On écrit d'abord le vecteur auquel on applique $f$.
+* Première coordonnée de $f(u+tv)$ : $(x+y)+t(x'+y')$. Deuxième : $(x-2y)+t(x'-2y')$. Troisième : $0$. Donc $f(u+tv)=f(u)+tf(v)$ et $f$ est linéaire. @@ Dans chaque coordonnée, on regroupe ce qui vient de $u$ et ce qui est multiplié par $t$.
+* $g(0,0)=(0,0,1)\neq(0,0,0)$ : $g$ n'est pas linéaire. @@ Une application linéaire envoie toujours 0 sur 0.
+* $(x,y)\in\operatorname{Ker}f\iff x+y=0$ et $x-2y=0$. En soustrayant, $3y=0$, donc $y=0$ puis $x=0$ : $\operatorname{Ker}f=\{0\}$ et $f$ est injective. @@ Chercher un noyau, c'est résoudre $f(u)=0$.
+* Tout vecteur de $\operatorname{Im}f$ s'écrit $(a,b,0)$. Réciproquement, $f\left(\frac{2a+b}{3},\frac{a-b}{3}\right)=(a,b,0)$. @@ Il faut deux inclusions. Pour la seconde, on trouve un antécédent en résolvant $x+y=a$ et $x-2y=b$.
+* Donc $\operatorname{Im}f=\{(a,b,0)\ /\ a,b\in\mathbb{R}\}\neq\mathbb{R}^3$ : $f$ n'est pas surjective. @@ Par exemple $(0,0,1)$ n'a pas d'antécédent.
+= Noyau : résoudre $f(u)=0$. Image : décrire les $f(u)$, puis vérifier que chacun de ces vecteurs a bien un antécédent.
+## L3
+# Exercice du cours, §1.5 | Prouver qu'une famille est libre
+. $P_1,\dots,P_n$ sont des polynômes non nuls avec $\deg P_1<\deg P_2<\dots<\deg P_n$. Montrer que la famille $(P_1,\dots,P_n)$ est libre.
+! On part d'une combinaison nulle et on montre que tous les coefficients sont nuls. Ici, on les élimine un par un, en commençant par le plus haut degré.
+* Soient $t_1,\dots,t_n$ des réels tels que $t_1P_1+\dots+t_nP_n=0$. @@ C'est la première phrase de toute preuve de liberté.
+* Soit $d=\deg P_n$. Les polynômes $P_1,\dots,P_{n-1}$ sont de degré strictement inférieur à $d$. @@ On cherche un terme qui n'apparaît que dans un seul des polynômes, pour isoler son coefficient.
+* Le coefficient de $X^d$ dans la somme est donc $t_na$, où $a\neq0$ est le coefficient dominant de $P_n$. @@ Seul $P_n$ contient du $X^d$.
+* La somme est le polynôme nul, donc $t_na=0$, et $t_n=0$ car $a\neq0$. @@ Un polynôme est nul quand tous ses coefficients sont nuls.
+* Il reste $t_1P_1+\dots+t_{n-1}P_{n-1}=0$. On recommence : $t_{n-1}=0$, et ainsi de suite jusqu'à $t_1=0$. @@ La situation est la même avec un polynôme de moins : c'est une récurrence.
+* Tous les $t_i$ sont nuls : la famille est libre. @@ On conclut avec la définition.
+= Phrase de départ : « soient $t_1,\dots,t_n$ tels que $t_1e_1+\dots+t_ne_n=0$ ». Phrase d'arrivée : « donc $t_1=\dots=t_n=0$ ».
+## L4
+# Exercice du cours, §1.7 | Utiliser le théorème du rang dans une équivalence
+. $E$ est de dimension $n\ge1$. Montrer qu'il existe $f\in\operatorname{End}(E)$ avec $\operatorname{Ker}f=\operatorname{Im}f$ si et seulement si $n$ est pair.
+! « Si et seulement si » : il y a deux preuves à faire. Dans un sens, on utilise le théorème du rang. Dans l'autre, on doit construire un exemple de $f$.
+* Sens direct. On suppose que $f$ existe : $\dim\operatorname{Ker}f=\dim\operatorname{Im}f$. @@ On annonce le sens traité et ce qu'on suppose.
+* Théorème du rang : $n=\dim\operatorname{Ker}f+\dim\operatorname{Im}f=2\dim\operatorname{Ker}f$, donc $n$ est pair. @@ Dès qu'un noyau et une image apparaissent ensemble en dimension finie, on pense à ce théorème.
+* Réciproque. On suppose $n=2k$ et on prend une base $(e_1,\dots,e_{2k})$ de $E$. @@ Pour prouver l'existence, on construit. Une application linéaire est fixée par les images d'une base.
+* On définit $f$ par $f(e_i)=e_{k+i}$ pour $i\le k$ et $f(e_i)=0$ pour $i>k$. @@ On envoie la première moitié de la base sur la seconde, et la seconde sur 0.
+* $\operatorname{Im}f$ est engendrée par les $f(e_i)$ : $\operatorname{Im}f=\operatorname{Vect}(e_{k+1},\dots,e_{2k})$, de dimension $k$. @@ L'image est toujours engendrée par les images des vecteurs d'une base.
+* $e_{k+1},\dots,e_{2k}$ sont dans $\operatorname{Ker}f$, donc $\operatorname{Im}f\subset\operatorname{Ker}f$. De plus $\dim\operatorname{Ker}f=2k-k=k$, donc $\operatorname{Ker}f=\operatorname{Im}f$. @@ Une inclusion et la même dimension suffisent pour prouver une égalité de sous-espaces.
+= Pour prouver $F=G$ en dimension finie : montrer $F\subset G$ et $\dim F=\dim G$. C'est plus court que deux inclusions.
+## L5
+# Exercice du cours, §2.2 | Calculer les puissances d'une matrice par récurrence
+. $A(x)=\begin{pmatrix}\cos x&-\sin x\\\sin x&\cos x\end{pmatrix}$. Montrer que $A(x)A(y)=A(x+y)$, puis calculer $A(x)^n$ pour $n\in\mathbb{N}$ et $A(x)^{-1}$.
+! On calcule le produit coefficient par coefficient, puis on reconnaît des formules de trigonométrie. Pour la puissance $n$, on fait une récurrence.
+* Première ligne de $A(x)A(y)$ : $\cos x\cos y-\sin x\sin y$ et $-\cos x\sin y-\sin x\cos y$. @@ Ligne de la première matrice fois colonne de la seconde.
+* Seconde ligne : $\sin x\cos y+\cos x\sin y$ et $-\sin x\sin y+\cos x\cos y$. @@ On écrit les quatre coefficients sans sauter de calcul.
+* Ce sont $\cos(x+y)$, $-\sin(x+y)$, $\sin(x+y)$ et $\cos(x+y)$ : donc $A(x)A(y)=A(x+y)$. @@ On reconnaît les formules d'addition, et deux matrices sont égales si tous leurs coefficients le sont.
+* Montrons $A(x)^n=A(nx)$. Pour $n=0$ : $A(x)^0=I_2=A(0)$. @@ Une récurrence commence par le premier rang. Ici $\cos0=1$ et $\sin0=0$.
+* Si $A(x)^n=A(nx)$, alors $A(x)^{n+1}=A(nx)A(x)=A(nx+x)=A((n+1)x)$. @@ On utilise l'hypothèse de récurrence, puis la formule du produit.
+* Enfin $A(x)A(-x)=A(0)=I_2$, donc $A(x)$ est inversible et $A(x)^{-1}=A(-x)$. @@ Pour des matrices carrées, $AB=I_n$ suffit pour dire que $B$ est l'inverse de $A$.
+= Récurrence : premier rang, « on suppose la propriété vraie au rang $n$ », on la montre au rang $n+1$, conclusion.
+## L6
+# Exercice du cours, §2.5 | Écrire une matrice dans de nouvelles bases
+. $f:\mathbb{R}^3\to\mathbb{R}^2$ a pour matrice $A=\begin{pmatrix}2&-1&1\\3&2&-3\end{pmatrix}$ dans les bases canoniques $(u_1,u_2,u_3)$ et $(v_1,v_2)$. Trouver sa matrice $\tilde A$ dans les bases $\tilde u_1=u_2+u_3$, $\tilde u_2=u_1+u_3$, $\tilde u_3=u_1+u_2$ et $\tilde v_1=v_1+v_2$, $\tilde v_2=v_1-v_2$.
+! Les colonnes de $\tilde A$ sont les $f(\tilde u_j)$ écrits avec $\tilde v_1$ et $\tilde v_2$. On vérifie d'abord que ce sont des bases, puis on calcule colonne par colonne.
+* Si $\alpha\tilde u_1+\beta\tilde u_2+\gamma\tilde u_3=0$, alors $\beta+\gamma=0$, $\alpha+\gamma=0$ et $\alpha+\beta=0$, d'où $\alpha=\beta=\gamma=0$. @@ On lit les coefficients de $u_1$, $u_2$ et $u_3$. Les deux premières égalités donnent $\alpha=\beta=-\gamma$, et la troisième donne $-2\gamma=0$.
+* Trois vecteurs libres en dimension 3 forment une base. De même $\tilde v_1$ et $\tilde v_2$ ne sont pas colinéaires : c'est une base de $\mathbb{R}^2$. @@ En dimension $n$, pour $n$ vecteurs, il suffit de montrer que la famille est libre.
+* $f(\tilde u_1)=f(u_2)+f(u_3)=\begin{pmatrix}0\\-1\end{pmatrix}$, $f(\tilde u_2)=\begin{pmatrix}3\\0\end{pmatrix}$, $f(\tilde u_3)=\begin{pmatrix}1\\5\end{pmatrix}$. @@ Par linéarité, on additionne les colonnes de $A$. Ces résultats sont encore dans l'ancienne base $(v_1,v_2)$.
+* $\begin{pmatrix}a\\b\end{pmatrix}=\frac{a+b}{2}\tilde v_1+\frac{a-b}{2}\tilde v_2$. @@ On résout une fois pour toutes $\alpha+\beta=a$ et $\alpha-\beta=b$.
+* $f(\tilde u_1)=-\frac12\tilde v_1+\frac12\tilde v_2$, $f(\tilde u_2)=\frac32\tilde v_1+\frac32\tilde v_2$, $f(\tilde u_3)=3\tilde v_1-2\tilde v_2$. @@ On applique la formule précédente aux trois vecteurs.
+* Donc $\tilde A=\begin{pmatrix}-\frac12&\frac32&3\\\frac12&\frac32&-2\end{pmatrix}$. @@ On range les coordonnées en colonnes. C'est le même résultat que la formule $Q^{-1}AP$ du théorème 2.4.
+= Une matrice se lit toujours en colonnes : la colonne $j$ contient l'image du $j$-ème vecteur, écrite dans la base d'arrivée.
+## L7
+# Exercice du cours, §2.6 | Montrer qu'un déterminant est nul sans le calculer
+. $p<n$, $A$ est une matrice à $n$ lignes et $p$ colonnes, $B$ une matrice à $p$ lignes et $n$ colonnes. Montrer que $\det(AB)=0$.
+! Attention : $A$ et $B$ ne sont pas carrées, donc $\det A$ et $\det B$ n'existent pas. On montre plutôt que $AB$ n'est pas inversible, en trouvant $X\neq0$ avec $ABX=0$.
+* $AB$ est une matrice carrée d'ordre $n$, donc $\det(AB)$ a bien un sens. @@ On vérifie les tailles : $(n,p)$ fois $(p,n)$ donne $(n,n)$.
+* $B$ représente une application linéaire de $\mathbb{R}^n$ dans $\mathbb{R}^p$, de rang au plus $p$. @@ L'image est contenue dans $\mathbb{R}^p$, qui est de dimension $p$.
+* Théorème du rang : $\dim\operatorname{Ker}B=n-\operatorname{Rg}B\ge n-p\ge1$. @@ C'est ici que sert l'hypothèse $p<n$.
+* Il existe donc $X\in\mathbb{R}^n$, $X\neq0$, avec $BX=0$. @@ Un sous-espace de dimension au moins 1 contient un vecteur non nul.
+* Alors $(AB)X=A(BX)=A\cdot0=0$ avec $X\neq0$ : l'endomorphisme de matrice $AB$ n'est pas injectif. @@ On utilise l'associativité du produit.
+* Donc $AB$ n'est pas inversible, et $\det(AB)=0$ (théorème 2.6). @@ Pour une matrice carrée : inversible si et seulement si le déterminant est non nul.
+= $\det(AB)=\det A\det B$ n'est valable que pour des matrices carrées. Sinon, on raisonne sur le noyau ou sur le rang.
+## L8
+# Exercice du cours, chapitre 3 | Trouver un rang sans pivot
+. $a,b,c$ sont trois réels non tous nuls et $A=\begin{pmatrix}a^2&ab&ac\\ab&b^2&bc\\ac&bc&c^2\end{pmatrix}$. Calculer le rang de $A$.
+! Avant de lancer des calculs, on regarde les colonnes. Ici, elles se ressemblent. On encadre ensuite le rang : au plus 1, puis au moins 1.
+* On pose $V=\begin{pmatrix}a\\b\\c\end{pmatrix}$. Les colonnes de $A$ sont $C_1=aV$, $C_2=bV$ et $C_3=cV$. @@ On met en facteur ce qui est commun à chaque colonne : $a$, puis $b$, puis $c$.
+* Donc $\operatorname{Vect}(C_1,C_2,C_3)\subset\operatorname{Vect}(V)$, qui est de dimension au plus 1 : $\operatorname{Rg}A\le1$. @@ Le rang est la dimension de l'espace engendré par les colonnes.
+* L'un des réels $a$, $b$, $c$ est non nul, donc l'un des termes diagonaux $a^2$, $b^2$, $c^2$ est non nul. @@ C'est ici que sert l'hypothèse « non tous nuls ».
+* Donc $A\neq0$ et $\operatorname{Rg}A\ge1$. @@ Seule la matrice nulle est de rang 0.
+* Conclusion : $\operatorname{Rg}A=1$. @@ On réunit les deux inégalités.
+= Pour prouver $\operatorname{Rg}A=r$ : montrer $\operatorname{Rg}A\le r$, puis $\operatorname{Rg}A\ge r$.
+## L9
+# Matrice B du cours, chapitre 4 | Trouver les valeurs propres et les vecteurs propres
+. $B=\begin{pmatrix}5&-3&2\\6&-4&4\\4&-4&5\end{pmatrix}$. Trouver ses valeurs propres et ses espaces propres.
+! Toujours en deux temps : les valeurs propres sont les racines de $P(X)=\det(B-XI_3)$, puis on résout $(B-\lambda I_3)u=0$ pour chacune.
+* Développement suivant la première ligne : $P(X)=(5-X)\left[(-4-X)(5-X)+16\right]+3\left[6(5-X)-16\right]+2\left[-24-4(-4-X)\right]$. @@ On fait attention aux signes $+,-,+$ : le $-3$ devient $+3$.
+* $P(X)=(5-X)(X^2-X-4)+3(14-6X)+2(4X-8)$. @@ On simplifie chaque crochet séparément avant de développer.
+* $P(X)=-X^3+6X^2-11X+6$. @@ Vérification rapide : le coefficient de $X^2$ est la trace, $5-4+5=6$.
+* $P(1)=-1+6-11+6=0$, puis $P(X)=(1-X)(2-X)(3-X)$ : les valeurs propres sont $1$, $2$ et $3$. @@ On cherche une racine évidente ($1$, $-1$, $2$), puis on factorise.
+* Pour $\lambda=1$, la troisième ligne donne $x-y+z=0$ et la première $4x-3y+2z=0$. On trouve $y=2z$ et $x=z$ : $E_1=\operatorname{Vect}(1,2,1)$. @@ On résout $(B-I_3)u=0$. On remplace $x=y-z$ dans la première équation.
+* Pour $\lambda=2$ : $3(x-y)+2z=0$ et $4(x-y)+3z=0$, donc $z=0$ et $x=y$ : $E_2=\operatorname{Vect}(1,1,0)$. @@ Les deux équations contiennent $x-y$ : on le traite comme une seule inconnue.
+* Pour $\lambda=3$ : $2x-2y+z=0$ et $2x-3y+2z=0$, donc $y=2x$ et $z=2x$ : $E_3=\operatorname{Vect}(1,2,2)$. @@ Vérification sur la première ligne : $5-6+4=3=3\times1$.
+= On vérifie toujours un vecteur propre en calculant $Bu$ : on doit retrouver $\lambda u$. Et un vecteur propre n'est jamais nul.
+## L10
+# Exercice du cours, chapitre 4 | Prouver qu'une matrice n'est pas diagonalisable
+. $\lambda,a,b,c$ sont des réels et $A=\begin{pmatrix}\lambda&a&b\\0&\lambda&c\\0&0&\lambda\end{pmatrix}$. Montrer que $A$ est diagonalisable si et seulement si $a=b=c=0$.
+! Il y a deux sens. Le sens facile est immédiat. Dans l'autre, on remarque qu'il n'y a qu'une seule valeur propre, ce qui force la matrice diagonale.
+* Si $a=b=c=0$, alors $A=\lambda I_3$ est déjà diagonale, donc diagonalisable. @@ On commence par le sens le plus simple.
+* Réciproquement, on suppose $A$ diagonalisable. $A$ est triangulaire, donc $P(X)=(\lambda-X)^3$. @@ Le déterminant d'une matrice triangulaire est le produit de sa diagonale : aucun développement à faire.
+* La seule valeur propre de $A$ est donc $\lambda$. @@ Les valeurs propres sont exactement les racines de $P$.
+* Il existe $M$ inversible telle que $M^{-1}AM$ soit diagonale, avec des valeurs propres de $A$ sur la diagonale : $M^{-1}AM=\lambda I_3$. @@ La diagonale ne peut contenir que des valeurs propres, et il n'y en a qu'une.
+* Donc $A=M(\lambda I_3)M^{-1}=\lambda MM^{-1}=\lambda I_3$. @@ $\lambda I_3$ commute avec toutes les matrices : c'est ce qui rend ce calcul possible.
+* En comparant les coefficients : $a=b=c=0$. @@ Deux matrices égales ont les mêmes coefficients.
+= À réutiliser : une matrice avec une seule valeur propre $\lambda$ est diagonalisable seulement si elle est déjà égale à $\lambda I_n$.
+## L11
+# Exercice du cours, chapitre 2 | Calculer un inverse avec Cayley-Hamilton
+. $A=\begin{pmatrix}1&0&2\\0&-1&1\\1&-2&0\end{pmatrix}$. Montrer que $A^3-A=4I_3$, puis que $A$ est inversible, et calculer $A^{-1}$.
+! Le cours demande de calculer $A^3$ à la main. Cayley-Hamilton l'évite : on calcule $P$, on écrit $P(A)=0$, puis on isole $I_3$.
+* $P(X)=\det(A-XI_3)=(1-X)\left[(-1-X)(-X)+2\right]+2\left[0-(-1-X)\right]$. @@ On développe suivant la première ligne, qui contient un zéro.
+* $P(X)=(1-X)(X^2+X+2)+2(1+X)=-X^3+X+4$. @@ Vérification : pas de terme en $X^2$, et la trace vaut bien $1-1+0=0$.
+* Cayley-Hamilton : $P(A)=-A^3+A+4I_3=0$, donc $A^3-A=4I_3$. @@ La constante $4$ devient $4I_3$ : on ne peut pas additionner un nombre et une matrice.
+* On factorise : $A\cdot\frac14(A^2-I_3)=I_3$. @@ On cherche à écrire $A$ fois quelque chose $=I_3$ : ce quelque chose est l'inverse.
+* Donc $A$ est inversible et $A^{-1}=\frac14(A^2-I_3)$. @@ Pour une matrice carrée, un inverse d'un seul côté suffit.
+* $A^2=\begin{pmatrix}3&-4&2\\1&-1&-1\\1&2&0\end{pmatrix}$, donc $A^{-1}=\frac14\begin{pmatrix}2&-4&2\\1&-2&-1\\1&2&-1\end{pmatrix}$. @@ On contrôle une ligne : première ligne de $A$ fois première colonne de $A^{-1}$ : $\frac14(2+0+2)=1$.
+= Dès qu'on a un polynôme annulateur dont le terme constant est non nul, on isole $I_n$, on factorise $A$ et on lit l'inverse.
+## L12
+# Application du théorème 5.4 | Vérifier une décomposition de Dunford et l'utiliser
+. $A=\begin{pmatrix}2&1&0\\0&2&0\\0&0&3\end{pmatrix}$. Donner sa décomposition de Dunford et calculer $A^n$ pour $n\ge1$.
+! On propose un couple $(\Delta,N)$, puis on vérifie les trois conditions : $\Delta$ diagonalisable, $N$ nilpotente, $\Delta N=N\Delta$. L'unicité fait le reste.
+* On pose $\Delta=\begin{pmatrix}2&0&0\\0&2&0\\0&0&3\end{pmatrix}$ et $N=\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix}$ : $A=\Delta+N$. @@ On essaie la diagonale d'un côté et le reste de l'autre. Ce choix ne marche pas toujours : il faut tout vérifier.
+* $\Delta$ est diagonale, donc diagonalisable, et $N^2=0$, donc $N$ est nilpotente. @@ Ce sont les deux premières conditions.
+* $\Delta N=\begin{pmatrix}0&2&0\\0&0&0\\0&0&0\end{pmatrix}=N\Delta$. @@ C'est la condition qu'on oublie. Elle marche ici parce que le $1$ relie deux lignes qui ont la même valeur propre $2$.
+* Par unicité (théorème 5.4), c'est la décomposition de Dunford de $A$. @@ Un couple qui vérifie les trois conditions est forcément le bon.
+* Comme $\Delta$ et $N$ commutent, le binôme donne $A^n=\Delta^n+n\Delta^{n-1}N$. @@ Les termes suivants contiennent $N^2=0$. Sans la commutation, la formule du binôme serait fausse.
+* Donc $A^n=\begin{pmatrix}2^n&n2^{n-1}&0\\0&2^n&0\\0&0&3^n\end{pmatrix}$. @@ Vérification avec $n=1$ : on retrouve $A$.
+= Piège : pour $\begin{pmatrix}1&1\\0&2\end{pmatrix}$, « diagonale + reste » ne commute pas. Cette matrice a deux valeurs propres distinctes : elle est diagonalisable, et sa partie nilpotente est nulle.
+</script>
 <script src="algebre.js"></script>
 <script>
 {
@@ -1687,6 +1952,19 @@ for(const line of ($('#cours'+sfx).textContent+'\n'+$('#td'+sfx).textContent).sp
   else if(k==='~'){const[t,why]=v.split(' @@ ');c.steps[c.steps.length-1].bad.push({t:TX(t),why:TX(why||'')})}
 }}
 for(const l of STEPS)l.cards=l.cards||[];
+// Démonstrations modèles : # source | titre, . énoncé, ! méthode, * étape @@ pourquoi, = à retenir
+{let lv,m;
+for(const line of ($('#mod'+sfx)?.textContent||'').split('\n')){
+  const l=line.trim();if(!l)continue;
+  if(l.startsWith('##')){lv=STEPS.find(s=>s.id===l.slice(2).trim());lv.mods=[];continue}
+  const k=l[0],v=l.slice(1).trim();
+  if(k==='#'){const[src,title]=v.split(' | ');m={src,title,txt:[],how:'',steps:[],end:''};lv.mods.push(m)}
+  else if(k==='.')m.txt.push(TX(v));
+  else if(k==='!')m.how=TX(v);
+  else if(k==='*'){const[t,why]=v.split(' @@ ');m.steps.push({t:TX(t),why:TX(why||'')})}
+  else if(k==='=')m.end=TX(v);
+}}
+for(const l of STEPS)l.mods=l.mods||[];
 return {LV,QS,BOSS,STEPS};
 }
 let LV,QS,BOSS,STEPS;
@@ -1753,12 +2031,16 @@ function useSubj(id){
 }
 
 // Vues
+const modHtml=m=>`<article class="lc k-mod"><p class="tag">Exemple rédigé · ${esc(m.src)}</p><h4>${esc(m.title)}</h4>
+  ${m.txt.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="how"><b>Comment s'y prendre.</b> ${esc(m.how)}</p>
+  <ol class="steps-pf">${m.steps.map(s=>`<li>${esc(s.t)}<p class="pq"><b>Pourquoi ?</b> ${esc(s.why)}</p></li>`).join('')}</ol>
+  <p class="how"><b>À retenir.</b> ${esc(m.end)}</p></article>`;
 const V={
 home(){
   const nx=nextStep();
   app.innerHTML=`<section class="hero"><div>
   <h1>${esc(SB.name)}</h1>
-  <p class="lead">${SB.lead} Chaque étape commence par la leçon, ses démonstrations et des exercices de la feuille de TD à refaire pas à pas, puis un quiz : trois vies, et les bonnes réponses enchaînées multiplient les points.</p>
+  <p class="lead">${SB.lead} Chaque étape commence par la leçon, avec une démonstration modèle entièrement rédigée, puis des démonstrations et des exercices de la feuille de TD à refaire pas à pas, puis un quiz : trois vies, et les bonnes réponses enchaînées multiplient les points.</p>
   <div class="stats"><div><b>${S.xp}</b><span>XP · ${rank()}</span></div><div><b>${totalStars()}/${STEPS.length*3}</b><span>étoiles</span></div><div><b>${S.best}</b><span>record du défi chrono</span></div></div>
   <div class="row"><button class="btn" data-go="recap" data-i="${Math.max(nx,0)}">${nx<0?'Tout est à 3 étoiles : rejouer l\'étape 1':'Continuer : étape '+(nx+1)}</button><button class="btn ghost" data-go="boss">Défi chrono</button></div>
   </div>${SB.hero}</section>
@@ -1773,6 +2055,7 @@ recap(){
   <p class="lead">Lis le cours, refais les démonstrations et les exercices de TD, puis passe au quiz. Démonstrations faites : <b>${demoDone(l)}/${P.length}</b> · exercices de TD résolus : <b>${tdDone(l)}/${T.length}</b>.</p>
   <div class="row top"><button class="btn" data-go="play">Passer au quiz (${nq} questions)</button>${P.length?`<button class="btn ghost" data-go="proof" data-i="${first(P)}">Faire une démonstration</button>`:''}${T.length?`<button class="btn ghost" data-go="proof" data-i="${first(T)}">Faire un exercice de TD</button>`:''}</div>
   <h3>L'essentiel</h3><ul class="recap">${l.recap.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+  ${l.mods.length?`<h3>Démonstration modèle</h3><p class="lead">Lis cet exemple entièrement rédigé avant de faire les démonstrations. Sur ta copie, écris les étapes numérotées ; les « Pourquoi ? » sont là pour t'expliquer.</p><div class="cards">${l.mods.map(modHtml).join('')}</div>`:''}
   <h3>Le cours</h3><div class="cards">${l.cards.map((c,i)=>c.kind==='td'?'':card(c,i)).join('')}</div>
   ${T.length?`<h3>Exercices de la feuille de TD</h3><div class="cards">${l.cards.map((c,i)=>c.kind==='td'?card(c,i):'').join('')}</div>`:''}
   <div class="row"><button class="btn" data-go="play">Passer au quiz (${nq} questions)</button><button class="btn ghost" data-go="home">Retour au parcours</button></div></section>`;
@@ -1782,6 +2065,7 @@ proof(){
   app.innerHTML=`<section class="play pf"><div class="hud"><button class="btn ghost sm" data-go="recap" data-i="${R.lv}">Retour à la leçon</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${st.length}" aria-valuenow="${R.k}"><i style="width:${R.k/st.length*100}%"></i></div><span class="pts">étape ${Math.min(R.k+1,st.length)} sur ${st.length}</span></div>
   <p class="kick">${td?'Exercice de TD':'Démonstration'} · leçon ${R.lv+1} · ${esc(l.title)}</p><h2 class="pt">${esc(c.title)}</h2>
   <div class="stmt">${c.txt.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+  ${l.mods.length?`<details class="modbox"${R.mo?' open':''}><summary>Voir la démonstration modèle de la leçon</summary>${l.mods.map(modHtml).join('')}</details>`:''}
   <h3>${td?'Correction':'Preuve'}</h3><ol class="steps-pf">${st.slice(0,R.k).map(s=>`<li>${esc(s.t)}</li>`).join('')}</ol>
   ${R.k<st.length?(cur.bad.length?`<p class="ask">Quelle est l'étape suivante ?</p><div class="opts one">${R.opts.map((o,i)=>{const t=o<0?cur.t:cur.bad[o].t,tried=R.tried.includes(i);return`<button class="opt${tried?' bad':''}" data-pf="${i}" ${tried?'disabled':''}><kbd>${'ABCD'[i]}</kbd><span>${esc(t)}</span></button>`}).join('')}</div>${R.why?`<div class="fb lose" role="status"><b>Pas tout à fait.</b><p>${esc(R.why)}</p></div>`:''}`
   :`<div class="row"><button class="btn" data-go="pnext">Étape suivante</button></div>`)+`<p class="giveup"><button class="lnk" data-go="pall">Je bloque : voir ${td?'toute la correction':'toute la preuve'}</button></p>`
@@ -1920,6 +2204,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.cd)cd(b.dataset.cd);
   else if(b.dataset.go)go(b.dataset.go,b.dataset.i);
 });
+document.addEventListener('toggle',e=>{if(e.target.matches?.('.modbox')&&R)R.mo=e.target.open},true);
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   const k=e.key.toLowerCase();
@@ -1928,7 +2213,7 @@ document.addEventListener('keydown',e=>{
     else if(k==='enter'||k===' '){e.preventDefault();next()}
   }else if(view==='proof'&&R.k<STEPS[R.lv].cards[R.ci].steps.length){
     if(R.opts.length){let i='abcd'.indexOf(k);if(i<0)i='1234'.indexOf(k);if(k.length===1&&i>=0&&i<R.opts.length){e.preventDefault();pfPick(i)}}
-    else if(k==='enter'&&!e.target.closest('button')){e.preventDefault();go('pnext')}
+    else if(k==='enter'&&!e.target.closest('button,summary')){e.preventDefault();go('pnext')}
   }else if(view==='boss'){
     if(k===SB.a.k||k==='arrowleft'){e.preventDefault();cd(SB.a.v)}
     else if(k===SB.b.k||k==='arrowright'){e.preventDefault();cd(SB.b.v)}
