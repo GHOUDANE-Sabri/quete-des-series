@@ -126,8 +126,9 @@ button{font:inherit;color:inherit}
 .lc.k-mod{border-left-color:#ffb27a;background:rgba(255,178,122,.06)}
 .lc.k-mod .steps-pf li{animation:none}
 .lc .how{margin:12px 0;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.18)}
-.lc .how b,.lc .pq b{color:#ffb27a;font-weight:600}
-.lc .pq{margin:4px 0 0;font-size:15px;color:var(--dim)}
+.lc .how b,.pq b,.cx .det b{color:#ffb27a;font-weight:600}
+.pq{margin:4px 0 0;font-size:15px;color:var(--dim)}
+.fb .pq{line-height:1.9}.fb .pq b{display:inline;font-family:inherit;font-size:inherit;line-height:inherit}.self .pq{margin:8px 0 6px 36px}
 .modbox{margin:14px 0}
 .modbox summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#ffb27a;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .modx{border:1px solid rgba(255,178,122,.4);border-radius:14px;padding:0 14px}
@@ -147,7 +148,7 @@ button{font:inherit;color:inherit}
 .ask{font-weight:600;color:var(--y);margin:14px 0 10px}
 .opts.one{grid-template-columns:minmax(0,1fr)}
 .pf .opt{line-height:1.8}
-.steps-pf.still li{animation:none;overflow-x:auto;overflow-y:hidden}
+.steps-pf.still{padding-left:0;counter-reset:st}.steps-pf.still li{animation:none;overflow-x:auto;overflow-y:hidden;list-style:none;position:relative;padding-left:34px;counter-increment:st}.steps-pf.still li::before{content:counter(st)'.';position:absolute;left:4px;top:6px;font:700 22px/1.4 Caveat,cursive;color:var(--y)}
 label.ask{display:block}
 .fb.mid{border-color:var(--b);background:rgba(154,215,255,.08)}
 .fb.mid>b{color:var(--b)}
@@ -191,6 +192,8 @@ label.ask{display:block}
 .cx .bx{padding:10px 14px;border-radius:10px;margin:12px 0}
 .cx .met{background:rgba(0,0,0,.2)}.cx .res{background:rgba(255,217,90,.13)}.cx .att{background:rgba(255,154,168,.13)}
 .cx .qn{color:var(--y)}
+.cx .det{margin:0 0 14px;padding:4px 0 6px 14px;border-left:2px solid rgba(255,178,122,.45);font-size:15px;color:var(--dim);overflow-x:auto;overflow-y:hidden}
+.cx li .det{margin:4px 0 0}
 .cx-f{display:block;width:100%;max-width:460px;min-height:48px;padding:10px 14px;margin:6px 0 0;border:2px solid rgba(242,238,227,.3);border-radius:12px;background:rgba(0,0,0,.28);color:#fff;font:400 17px/1.4 Inter,sans-serif}
 .cx-f::placeholder{color:var(--dim)}
 .cx-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
@@ -2224,6 +2227,7 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;font-size:13px;color:var
 <script src="algebre.js"></script>
 <script src="redaction.js"></script>
 <script src="cahier.js"></script>
+<script src="detail.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2259,6 +2263,8 @@ for(const line of ($('#cours'+sfx).textContent+'\n'+$('#td'+sfx).textContent).sp
   else if(k==='~'){const[t,why]=v.split(' @@ ');c.steps[c.steps.length-1].bad.push({t:TX(t),why:TX(why||'')})}
 }}
 for(const l of STEPS)l.cards=l.cards||[];
+// Explications détaillées (detail.js) : une par étape, clé = matière + cours/TD + leçon + rang
+for(const l of STEPS){let n=0,m=0;for(const c of l.cards){const td=c.kind==='td',d=(window.DET||{})[(sfx?'a':'s')+(td?'t':'c')+l.id+'.'+(td?++m:++n)];if(d)c.steps.forEach((s,i)=>s.d=TX(d[i]||''))}}
 // Démonstrations modèles : # source | titre, . énoncé, ! méthode, * étape @@ pourquoi, = à retenir
 {let lv,m;
 for(const line of ($('#mod'+sfx)?.textContent||'').split('\n')){
@@ -2341,6 +2347,7 @@ function useSubj(id){
 // Le premier modèle est ouvert, les suivants se déplient ; openM retient ce que l'élève a ouvert ou fermé
 const openM={};
 const modsHtml=l=>`<div class="cards">${l.mods.length<2?l.mods.map(modHtml).join(''):l.mods.map((m,i)=>`<details class="modx" data-m="${l.id}.${i}"${openM[subj+l.id+'.'+i]??!i?' open':''}><summary>${esc(m.title)}</summary>${modHtml(m)}</details>`).join('')}</div>`;
+const detHtml=s=>s.d?`<p class="pq"><b>En détail.</b> ${esc(s.d)}</p>`:'';
 const modHtml=m=>`<article class="lc k-mod"><p class="tag">Exemple rédigé · ${esc(m.src)}</p><h4>${esc(m.title)}</h4>
   ${m.txt.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="how"><b>Comment s'y prendre.</b> ${esc(m.how)}</p>
   <ol class="steps-pf">${m.steps.map(s=>`<li>${esc(s.t)}<p class="pq"><b>Pourquoi ?</b> ${esc(s.why)}</p></li>`).join('')}</ol>
@@ -2391,7 +2398,7 @@ recap(){
 },
 proof(){
   const l=STEPS[R.lv],c=l.cards[R.ci],st=c.steps,P=famOf(c),nx=P[P.indexOf(c)+1],td=c.kind==='td',txt=(S.drafts||{})[c.key]||'';
-  const cor=`<ol class="steps-pf still">${st.map(s=>`<li>${esc(s.t)}</li>`).join('')}</ol>`;
+  const cor=`<ol class="steps-pf still">${st.map(s=>`<li>${esc(s.t)}${detHtml(s)}</li>`).join('')}</ol>`;
   const after=`<div class="row">${nx?`<button class="btn" data-go="proof" data-i="${l.cards.indexOf(nx)}">${td?'Exercice suivant':'Démonstration suivante'}</button>`:`<button class="btn" data-go="play">Passer au quiz</button>`}<button class="btn ghost" data-go="recap" data-i="${R.lv}">Retour à la leçon</button></div>`;
   const gain=R.gain?' +'+R.gain+' XP':'',V3={juste:['win',td?'Juste, exercice résolu ✓':'Juste. CQFD ∎'],presque:['mid','Presque !'],a_revoir:['lose','À revoir']};
   let out='';
@@ -2407,7 +2414,7 @@ proof(){
   else if(R.self){const f=st.map(s=>RD.spot(s.t,txt)),n=f.filter(x=>x!==null).length,ok=f.filter(Boolean).length;
     out=`<div class="fb ${R.done?'win':'mid'}" id="res" role="status"><b>${R.done?(td?'Exercice validé ✓':'Démonstration validée ∎')+gain:'Compare avec la correction'}</b>
     <p>${R.note?esc(R.note)+' ':''}${n?`J'ai repéré dans ton texte les formules de <strong>${ok} étape${ok>1?'s':''} sur ${n}</strong>. `:''}Je ne peux pas juger ton raisonnement ici : lis chaque étape et coche-la si elle est dans ta copie, même écrite autrement.</p>
-    <ul class="self">${st.map((s,i)=>`<li><label><input type="checkbox" id="tk${i}" data-tick="${i}"${R.ticks[i]?' checked':''}><span>${esc(s.t)}${f[i]===null?'':f[i]?'<em class="yes">Formule repérée dans ton texte</em>':'<em>Formule pas retrouvée : vérifie cette étape</em>'}</span></label>${s.bad.length?`<details><summary>Le piège de cette étape</summary>${s.bad.map(b=>`<p><strong>Faux :</strong> ${esc(b.t)}</p><p>${esc(b.why)}</p>`).join('')}</details>`:''}</li>`).join('')}</ul>
+    <ul class="self">${st.map((s,i)=>`<li><label><input type="checkbox" id="tk${i}" data-tick="${i}"${R.ticks[i]?' checked':''}><span>${esc(s.t)}${f[i]===null?'':f[i]?'<em class="yes">Formule repérée dans ton texte</em>':'<em>Formule pas retrouvée : vérifie cette étape</em>'}</span></label>${detHtml(s)}${s.bad.length?`<details><summary>Le piège de cette étape</summary>${s.bad.map(b=>`<p><strong>Faux :</strong> ${esc(b.t)}</p><p>${esc(b.why)}</p>`).join('')}</details>`:''}</li>`).join('')}</ul>
     ${R.done?after:`<p class="note" id="left"></p><div class="row"><button class="btn" data-go="valid">Valider ma démonstration</button></div>`}
     <h4>Tu veux un avis sur ton raisonnement ?</h4><p>Copie ce message, puis colle-le dans une conversation avec Claude : il contient l'énoncé, ta copie et les consignes de correction.</p><button class="btn ghost sm" data-go="copy">Copier pour Claude</button> <span id="cp" role="status"></span></div>`}
   else if(R.peek)out=`<div class="fb mid" id="res"><b>Correction</b>${cor}<p class="note">Lis-la, puis recommence de zéro et rédige-la sans regarder pour gagner tes XP.</p><button class="btn" data-go="again">Recommencer de zéro</button></div>`;
